@@ -10,12 +10,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Expert-comptable stagiaire</title>
+<title>Mon Expert by 4rl Studios</title>
 <script>
 window.CABINET_CONFIG={
  url:"https://jkkwhabobkhhejwrbzox.supabase.co",
  key:"sb_publishable_111jRsvS29AfalqSzDWdjw_Naawii9x",
- mail:"aynsxpp21@gmail.com"
+ mail:"4rlstudios@gmail.com"
 };
 </script>
 <style>
@@ -305,7 +305,7 @@ const CAB=[
 {n:"Afrique Compta Conseil",q:"Plateau",sz:1,pr:55,rq:22,sal:1.15,sv:1.2,lr:1.1,chef:"Mme Ouédraogo",cm:"M. Sangaré"},
 {n:"Expertise Yao & Partners",q:"Deux-Plateaux",sz:1,pr:60,rq:28,sal:1.2,sv:1.25,lr:1.15,chef:"M. Yao",cm:"Mme Gnagne"},
 {n:"Cabinet N’Guessan Fiscalité",q:"Cocody",sz:1,pr:58,rq:30,sal:1.2,sv:1.3,lr:1.15,chef:"M. N’Guessan",cm:"Mme Soro"},
-{n:"Sahel Audit & Advisory",q:"Plateau",sz:2,pr:75,rq:40,sal:1.35,sv:1.4,lr:1.2,chef:"Mme Diallo",cm:"M. Touré"},
+{n:"Cabinet CLS Audit & Conseils",q:"Plateau",sz:2,pr:75,rq:40,sal:1.35,sv:1.4,lr:1.2,chef:"M. Sery",cm:"M. Touré"},
 {n:"Baobab Conseil Financier",q:"Biétry",sz:2,pr:80,rq:45,sal:1.45,sv:1.45,lr:1.22,chef:"M. Bakayoko",cm:"Mme Kamagaté"},
 {n:"Groupe Ébène Audit",q:"Plateau",sz:2,pr:88,rq:52,sal:1.55,sv:1.55,lr:1.25,chef:"Mme Ébène-Koné",cm:"M. Fofana"}
 ];
@@ -428,7 +428,7 @@ let s=load()||fresh();
 if(s.own)CAB[11]=ownCab();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(x){}cloudDirty()}
 /* ===== COMPTE EN LIGNE + SAUVEGARDE CLOUD + SUPPORT ===== */
-const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"aynsxpp21@gmail.com";
+const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"4rlstudios@gmail.com";
 const ON=/^https:\/\/\S+$/.test(CF.url||"")&&(CF.key||"").length>20;
 const AK="cabinet-acct-v1",LK="cabinet-linked-v1";
 const ov=document.getElementById("ov");
