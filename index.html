@@ -694,7 +694,7 @@ function showAuth(mode,msg,good){
   hideOv();setSt(AC.d?"pending":"ok");render();loadNews(true);
   if(AC.d)push();
  });
- showOv([h("h1",{text:"Expert-comptable stagiaire"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
+ showOv([h("h1",{text:"Mon Expert by 4rl"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
 }
 
 function showForgot(em0){
@@ -1827,7 +1827,7 @@ function ctcH(){
   return h;
  }
  let h=ctAllBtn();
- if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vous : expert-comptable stagiaire, au bas de l’organigramme.</p>'}
+ if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vos contacts.</p>'}
  else h+='<h3>Cabinet</h3><p class="mut">Sans cabinet : ni chef ni collègues. Cherchez un poste dans Emplois.</p>';
  h+='<h3>Famille</h3>';s.ct.forEach((c,i)=>{if(c.g==="Famille")h+=ctRow(c,i)});
  h+='<h3>Amis</h3>';s.ct.forEach((c,i)=>{if(c.g==="Ami")h+=ctRow(c,i)});
