@@ -657,7 +657,7 @@ function showAuth(mode,msg,good){
   fp=field("ac_pw","Mot de passe (6 caractères minimum)",{type:"password",autocomplete:"new-password",required:true});
   fq=field("ac_pw2","Confirmer le mot de passe",{type:"password",autocomplete:"new-password",required:true});
   pws.push(fp.i,fq.i);
-  f.append(fn.n,fe.n,fp.n,fq.n,pwToggle(pws),h("p",{class:"mut",text:"Avec un e-mail ou un nom, vous pourrez retrouver votre partie sur n’importe quel téléphone. Attention : il n’y a pas de récupération de mot de passe, notez-le bien."}));
+  f.append(fn.n,fe.n,fp.n,fq.n,pwToggle(pws),h("p",{class:"mut",text:"Avec un e-mail ou un nom, vous pourrez retrouver votre partie sur n’importe quel téléphone."}));
  }
  const btn=h("button",{type:"submit",class:"ovbtn",text:sg?"Créer mon compte et jouer":"Se connecter"});
  f.append(msgEl,btn);
