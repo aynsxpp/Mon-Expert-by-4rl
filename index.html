@@ -10,12 +10,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Mon Expert by 4rl Studios</title>
+<title>Expert-comptable stagiaire</title>
 <script>
 window.CABINET_CONFIG={
  url:"https://jkkwhabobkhhejwrbzox.supabase.co",
  key:"sb_publishable_111jRsvS29AfalqSzDWdjw_Naawii9x",
- mail:"4rlstudios@gmail.com"
+ mail:"aynsxpp21@gmail.com"
 };
 </script>
 <style>
@@ -146,6 +146,46 @@ const DOM=[["cg","Comptabilité générale",0],["ca","Comptabilité approfondie"
 const dn=id=>DOM.find(d=>d[0]===id)[1];
 const PAYS=[["Côte d’Ivoire",18,25],["Sénégal",18,30],["Burkina Faso",18,27.5],["Togo",18,27],["Bénin",18,30],["Cameroun",19.25,33]];
 const B=[
+["cg",1,"Quel document regroupe toutes les écritures d’un même compte ?",["Le grand livre", "Le journal de banque", "La balance âgée", "Le bilan"],"Le grand livre regroupe les mouvements compte par compte."],
+["cg",1,"Une dette envers un fournisseur est enregistrée au compte…",["401", "411", "521", "701"],"Le compte 401 enregistre les dettes envers les fournisseurs."],
+["cg",2,"Un client retourne des marchandises déjà facturées. On enregistre…",["un avoir", "une nouvelle vente", "une provision", "un amortissement"],"L’avoir annule tout ou partie de la vente."],
+["cg",2,"Quelle écriture constate le paiement d’un salaire net par virement ?",["Débit 422, crédit 521", "Débit 661, crédit 521", "Débit 521, crédit 422", "Débit 411, crédit 521"],"On solde la dette envers le personnel (422) par la banque (521)."],
+["cg",2,"Un escompte de règlement accordé à un client est pour l’entreprise…",["une charge financière", "un produit financier", "une charge exceptionnelle", "un produit d’exploitation"],"Les escomptes accordés sont des charges financières."],
+["ca",2,"Quel montant amortit-on sur la durée d’utilité d’un bien ?",["La base amortissable (coût moins valeur résiduelle)", "Le prix de vente futur", "Le capital", "La TVA"],"On amortit la base amortissable."],
+["ca",2,"Un produit constaté d’avance est…",["un produit encaissé qui concerne un exercice futur", "une charge payée d’avance", "un impôt différé", "un emprunt"],"C’est une régularisation de fin d’exercice."],
+["ca",3,"Une charge à payer correspond à…",["une charge de l’exercice dont la facture n’est pas encore reçue", "une charge de l’exercice suivant", "un produit à recevoir", "un amortissement"],"On rattache la charge à l’exercice qui l’a engendrée."],
+["ca",3,"Un écart de conversion actif correspond à…",["une perte de change latente sur une créance ou une dette en devise", "un gain de change réalisé", "une provision pour litige", "un amortissement dérogatoire"],"On constate la perte latente sans comptabiliser le gain latent."],
+["dro",1,"Le Secrétariat permanent de l’OHADA est situé à…",["Yaoundé", "Abidjan", "Dakar", "Lomé"],"Il est à Yaoundé (la CCJA est à Abidjan)."],
+["dro",2,"Dans une SARL, la responsabilité des associés est limitée…",["à leurs apports", "à leur patrimoine entier", "à leur salaire", "à un montant fixé par l’État"],"Les associés répondent à hauteur de leurs apports."],
+["dro",2,"Quel organe approuve les comptes annuels d’une société ?",["L’assemblée générale", "Le commissaire aux comptes", "Le greffe", "La banque"],"L’assemblée générale approuve les comptes."],
+["dro",3,"Dans une société anonyme OHADA, le commissaire aux comptes est…",["obligatoire", "interdit", "facultatif toujours", "réservé aux banques"],"La SA doit désigner un commissaire aux comptes."],
+["fis",1,"La TVA que l’entreprise paie à ses fournisseurs et peut récupérer est dite…",["déductible", "collectée", "exonérée", "forfaitaire"],"On la déduit de la TVA collectée."],
+["fis",2,"Une facture de 1 180 000 FCFA TTC avec TVA à 18 % : quel montant HT ?",["1 000 000 FCFA", "1 062 000 FCFA", "1 162 000 FCFA", "900 000 FCFA"],"1 180 000 / 1,18 = 1 000 000."],
+["fis",2,"Quel impôt frappe le bénéfice des sociétés ?",["L’impôt sur les sociétés", "La TVA", "La taxe foncière", "Les droits d’enregistrement"],"C’est l’IS."],
+["fis",3,"Un acompte provisionnel d’impôt est…",["un paiement anticipé calculé sur une base de référence", "une pénalité", "un remboursement", "une exonération"],"On paie l’impôt par avance en cours d’exercice."],
+["ctr",1,"Un écart sur coût mesure…",["la différence entre coût réel et coût préétabli", "le résultat net", "la TVA", "le capital"],"Écart = réel − préétabli."],
+["ctr",2,"Si le prix de vente augmente et que les coûts restent stables, la marge…",["augmente", "diminue", "reste nulle", "disparaît"],"Plus de prix pour les mêmes coûts : plus de marge."],
+["ctr",2,"Au seuil de rentabilité (point mort), le résultat est…",["nul", "maximal", "négatif", "égal au chiffre d’affaires"],"Au point mort, résultat = 0."],
+["ctr",3,"La méthode ABC répartit les charges indirectes selon…",["les activités et leurs inducteurs de coûts", "la taille des bureaux", "le nombre d’associés", "la TVA"],"ABC = Activity Based Costing."],
+["fin",2,"Le BFR augmente quand…",["les stocks et créances clients augmentent", "les dettes fournisseurs augmentent", "le capital augmente", "les amortissements augmentent"],"Plus de stocks et de créances immobilisent de la trésorerie."],
+["fin",2,"Capitaux propres : 4 000 000 FCFA. Total des dettes : 6 000 000 FCFA. Total du passif ?",["10 000 000 FCFA", "2 000 000 FCFA", "24 000 000 FCFA", "6 000 000 FCFA"],"Passif = capitaux propres + dettes."],
+["fin",3,"Le taux de rendement interne (TRI) est le taux qui rend…",["la VAN égale à zéro", "la VAN maximale", "le BFR nul", "les amortissements nuls"],"TRI : VAN = 0."],
+["mgt",1,"Quel style de management laisse beaucoup d’autonomie à l’équipe ?",["Délégatif (laisser-faire)", "Autocratique", "Directif", "Coercitif"],"Le style délégatif laisse l’autonomie."],
+["mgt",2,"Un objectif SMART est…",["spécifique, mesurable, atteignable, réaliste et temporel", "simple, moderne, adapté, rentable et total", "strict, multiple, annuel, rare et théorique", "stable, mensuel, actuel, rapide et technique"],"SMART : Spécifique, Mesurable, Atteignable, Réaliste, Temporel."],
+["mgt",3,"La pyramide de Maslow classe…",["les besoins humains par niveaux", "les risques d’audit", "les types de budgets", "les régimes fiscaux"],"Elle hiérarchise les besoins humains."],
+["eco",1,"Quelle monnaie est utilisée dans l’UEMOA ?",["Le franc CFA (XOF)", "Le dollar", "L’euro", "Le naira"],"Le franc CFA de l’Afrique de l’Ouest."],
+["eco",2,"Le taux de croissance mesure…",["la variation du PIB sur une période", "le chômage", "la dette publique", "le taux de change"],"Croissance = évolution du PIB."],
+["eco",3,"Une balance commerciale déficitaire signifie que…",["les importations dépassent les exportations", "les exportations dépassent les importations", "le budget est excédentaire", "l’inflation est nulle"],"Importations > exportations."],
+["eng",1,"How do you say « salaire » ?",["Salary", "Salad", "Sales", "Shares"],"Salaire = salary."],
+["eng",2,"« Audit trail » signifie…",["piste d’audit", "audit interne", "lettre de mission", "rapport annuel"],"Audit trail = piste d’audit."],
+["eng",3,"What does « going concern » mean ?",["continuité d’exploitation", "chiffre d’affaires", "dépréciation", "capital social"],"Going concern = continuité d’exploitation."],
+["mis",2,"Un client vous remet des factures sans TVA alors que son activité y est soumise. Que faites-vous ?",["Lui signaler l’anomalie et demander des factures conformes", "Les enregistrer sans rien dire", "Ajouter la TVA vous-même sans l’en informer", "Les détruire"],"On alerte le client et on régularise."],
+["mis",3,"Pour une mission de présentation des comptes, la lettre de mission précise…",["l’étendue du travail, les responsabilités et les honoraires", "uniquement les honoraires", "le salaire de l’expert", "le capital du client"],"Elle encadre toute la mission."],
+["ifrs",2,"Quelle norme traite des contrats de location ?",["IFRS 16", "IAS 2", "IAS 7", "IFRS 3"],"IFRS 16 : contrats de location."],
+["ifrs",3,"Le modèle de reconnaissance du revenu d’IFRS 15 comporte combien d’étapes ?",["5", "3", "7", "2"],"Il comporte cinq étapes."],
+["aud",2,"Le contrôle interne vise notamment à…",["maîtriser les risques et fiabiliser l’information financière", "augmenter les salaires", "remplacer l’audit externe", "calculer la TVA"],"Il sécurise les opérations et l’information."],
+["aud",2,"Quel est le rôle du comité d’audit ?",["Superviser l’information financière, le contrôle interne et l’audit", "Recruter les comptables", "Fixer les prix", "Gérer la paie"],"Il supervise le dispositif de contrôle."],
+["aud",3,"Les procédures analytiques consistent à…",["comparer des ratios et des tendances pour repérer les anomalies", "recompter les stocks", "confirmer les soldes bancaires", "relire les statuts"],"Analyse de ratios et de variations."],
 ["cg",1,"Un compte de charges (classe 6) s’augmente au…",["débit","crédit","bilan","hors comptabilité"],"Les charges augmentent au débit."],
 ["cg",2,"La balance générale sert à vérifier que…",["le total des débits égale le total des crédits","les ventes augmentent","la TVA est payée","les stocks sont exacts"],"C’est le contrôle de l’égalité débit/crédit."],
 ["cg",2,"Quelle pièce justifie une vente à un client ?",["La facture","Le bon de commande interne","Le relevé bancaire","Le contrat de travail"],"La facture est la pièce justificative de la vente."],
@@ -157,7 +197,7 @@ const B=[
 ["fis",2,"Une exonération de TVA signifie que l’opération…",["n’est pas soumise à la TVA","est soumise à un taux majoré","doit être déclarée à l’étranger","est interdite"],"L’opération sort du champ de la taxe."],
 ["fis",3,"Quelle charge est en principe déductible du résultat fiscal ?",["Les charges engagées dans l’intérêt de l’exploitation","Les amendes pénales","Les dépenses personnelles du dirigeant","Les dons sans justificatif"],"Seules les charges de l’exploitation, justifiées, sont déductibles."],
 ["ctr",2,"Un budget flexible s’adapte…",["au niveau d’activité réel","aux salaires seulement","aux impôts seulement","au capital"],"Il est recalculé selon l’activité réelle."],
-["ctr",3,"Marge sur coût variable de 40 % et charges fixes de 2 000 000 FCFA : seuil de rentabilité en chiffre d’affaires ?",["5 000 000 FCFA","800 000 FCFA","2 000 000 FCFA","4 000 000 FCFA"],"2 000 000 / 0,40 = 5 000 000 FCFA."],
+["ctr",3,"Marge sur coût variable de 40 % et charges fixes de 2 000 000 FCFA : seuil de rentabilité en chiffre d’affaires ?",["5 000 000 FCFA","800 000 FCFA","2 000 000 FCFA","4 000 000 FCFA"],"SR = CF ÷ T/MCV = 2 000 000 ÷ 0,40 = 5 000 000 FCFA."],
 ["fin",2,"Le taux d’actualisation sert à…",["ramener des flux futurs à leur valeur actuelle","calculer la TVA","mesurer l’inflation","fixer les salaires"],"Actualiser = ramener à aujourd’hui."],
 ["fin",3,"Un ratio de liquidité générale inférieur à 1 signifie…",["que l’actif circulant ne couvre pas les dettes à court terme","que l’entreprise est très rentable","que les stocks sont élevés","que le capital est élevé"],"Risque de tension de trésorerie."],
 ["mgt",2,"La matrice d’Eisenhower sert à…",["prioriser selon l’urgence et l’importance","calculer un budget","recruter","fixer les prix"],"Elle classe les tâches urgentes et importantes."],
@@ -305,7 +345,7 @@ const CAB=[
 {n:"Afrique Compta Conseil",q:"Plateau",sz:1,pr:55,rq:22,sal:1.15,sv:1.2,lr:1.1,chef:"Mme Ouédraogo",cm:"M. Sangaré"},
 {n:"Expertise Yao & Partners",q:"Deux-Plateaux",sz:1,pr:60,rq:28,sal:1.2,sv:1.25,lr:1.15,chef:"M. Yao",cm:"Mme Gnagne"},
 {n:"Cabinet N’Guessan Fiscalité",q:"Cocody",sz:1,pr:58,rq:30,sal:1.2,sv:1.3,lr:1.15,chef:"M. N’Guessan",cm:"Mme Soro"},
-{n:"Cabinet CLS Audit & Conseils",q:"Plateau",sz:2,pr:75,rq:40,sal:1.35,sv:1.4,lr:1.2,chef:"M. Sery",cm:"M. Touré"},
+{n:"Sahel Audit & Advisory",q:"Plateau",sz:2,pr:75,rq:40,sal:1.35,sv:1.4,lr:1.2,chef:"Mme Diallo",cm:"M. Touré"},
 {n:"Baobab Conseil Financier",q:"Biétry",sz:2,pr:80,rq:45,sal:1.45,sv:1.45,lr:1.22,chef:"M. Bakayoko",cm:"Mme Kamagaté"},
 {n:"Groupe Ébène Audit",q:"Plateau",sz:2,pr:88,rq:52,sal:1.55,sv:1.55,lr:1.25,chef:"Mme Ébène-Koné",cm:"M. Fofana"}
 ];
@@ -315,7 +355,7 @@ const LOC=[["Abobo",.5,0],["Yopougon",.55,2],["Treichville",.7,5],["Marcory",.9,
 const POST=[["Assistante comptable",120000,.6],["Collaborateur",200000,1],["Comptable senior",330000,1.6],["Chef de mission",520000,2.4],["Expert-comptable associé",850000,3.6]];
 const COMP=["SOTRACI","Agro Ivoire","Lagune Textile","Pharma Plus","Bâtir CI","Transport Sahel","Cacao Export","Telecom Afrique","Banque Atlantique","Hôtel Ébène","Brasserie Nord","Énergie Verte"],DGN=["M. Bamba","Mme Koffi","M. Sidibé","Mme Tano","M. Gbagbo","Mme Doumbia","M. Aka","Mme Ouattara"],EXN=["M. Kacou","Mme Dosso","M. Zadi","Mme N’Dri","M. Cissé","Mme Fadiga"];
 const LV=["A1","A2","B1","B2","C1","C2"];
-const CERT=[["IFRS (certification)",3500000,40,"",6],["Auditeur interne certifié (CIA)",3000000,50,"",8],["Audit des systèmes d’information (CISA)",2800000,55,"",8],["Gestion de projet (PMP)",2000000,38,"B1",6],["ACCA",4000000,60,"B2",10],["CFA niveau 1",3500000,55,"B2",10],["Commissaire aux comptes (aptitude CAC)",3200000,60,"B1",10],["CMA (comptabilité de gestion)",3000000,50,"B2",8],["CPA (comptable agréé, États-Unis)",4500000,62,"B2",12],["Gestion des risques (FRM)",3800000,58,"B2",10],["Fiscalité internationale",2600000,55,"B1",8],["Lutte anti-blanchiment (CAMS)",2200000,48,"B1",6],["Data et IA pour comptables",1800000,40,"",5],["Droit OHADA approfondi",1500000,45,"",5]];
+const CERT=[["IFRS (certification)",2500000,40,"",6],["Auditeur interne certifié (CIA)",3000000,50,"",8],["Audit des systèmes d’information (CISA)",2800000,55,"",8],["Gestion de projet (PMP)",2000000,38,"B1",6],["ACCA",4000000,60,"B2",10],["CFA niveau 1",3500000,55,"B2",10],["Commissaire aux comptes (aptitude CAC)",3200000,60,"B1",10],["CMA (comptabilité de gestion)",3000000,50,"B2",8],["CPA (comptable agréé, États-Unis)",4500000,62,"B2",12],["Gestion des risques (FRM)",3800000,58,"B2",10],["Fiscalité internationale",2600000,55,"B1",8],["Lutte anti-blanchiment (CAMS)",2200000,48,"B1",6],["Data et IA pour comptables",1800000,40,"",5],["Droit OHADA approfondi",1500000,45,"",5]];
 const FRD=["Un client veut que vous gonfliez ses stocks pour obtenir un crédit bancaire","Un dirigeant vous demande de dissimuler des ventes pour payer moins d’impôt","Un fournisseur propose une commission pour valider des factures fictives","Un client vous demande d’antidater des écritures","Un cadre vous propose de falsifier un rapport d’audit"];
 const CY=[["Sénégal","Dakar",0,0,1],["Burkina Faso","Ouagadougou",0,0,1],["Togo","Lomé",0,0,1],["Bénin","Cotonou",0,0,1],["Mali","Bamako",0,0,1],["Niger","Niamey",0,0,1],["Guinée-Bissau","Bissau",0,0,0],["Ghana","Accra",0,0,0],["Nigéria","Lagos",0,0,0],["Sierra Leone","Freetown",0,0,0],["Libéria","Monrovia",0,0,0],["Cap-Vert","Praia",0,0,0],["Gambie","Banjul",0,0,0],["Guinée","Conakry",0,0,1],
 ["Cameroun","Douala",90000,1,1],["Gabon","Libreville",100000,1,1],["Congo","Brazzaville",100000,1,1],["RD Congo","Kinshasa",120000,1,1],["Tchad","N’Djamena",110000,1,1],["Rwanda","Kigali",90000,1,1],["Kenya","Nairobi",130000,1,0],["Éthiopie","Addis-Abeba",180000,1,0],["Tanzanie","Dar es Salaam",130000,1,0],["Ouganda","Kampala",120000,1,0],["Maroc","Casablanca",120000,1,1],["Tunisie","Sfax",150000,1,1],["Algérie","Oran",150000,1,1],["Égypte","Alexandrie",140000,1,0],["Afrique du Sud","Durban",160000,2,0],["Maurice","Port-Louis",110000,1,1],["Madagascar","Antananarivo",100000,1,1],["Mozambique","Maputo",130000,1,0],["Angola","Luanda",150000,1,0],["Zambie","Lusaka",120000,1,0],
@@ -326,7 +366,7 @@ const SNM=["Adeyemi","Mensah","Dubois","Okafor","Haddad","Lindqvist","Moreau","R
 const TPL=[n=>n+" & Associés",n=>"Cabinet "+n+" Audit",n=>n+" Conseil International",n=>"Groupe "+n+" Expertise",n=>"Atlas "+n+" Partners",n=>"Fiduciaire "+n,n=>n+" Financial Advisory"];
 const INT=CY.map((y,i)=>{const tr=y[3],en=y[4]?["B1","B2","B2","C1"][tr]:["B2","C1","C1",i%3?"C1":"C2"][tr];return[TPL[(i*3)%7](SNM[(i*5)%SNM.length]),y[1],y[0],y[2]>0?1:0,[56,64,72,80][tr]+(i%5)*2,Math.round(([2.2,3,4.4,5.8][tr]+(i%4)*.25)*10)/10,en,[0,1,1,2][tr],tr>=2?1:(tr===1?i%2:0),[1.35,1.5,2.1,2.7][tr]]});
 CAB[11]={n:"",q:"",sz:0,pr:0,rq:99,sal:1,sv:1,lr:1,chef:"",cm:""};
-INT.forEach((o,i)=>CAB.push({n:o[0],q:o[1]+" · "+o[2],sz:CY[i][3]>=2?2:1,pr:60+CY[i][3]*10,rq:o[4],sal:o[5],sv:1,lr:1.3+CY[i][3]*.1,chef:["M. ","Mme ","Dr ","Mme ","M. "][i%5]+SNM[(i*5+11)%SNM.length],cm:"Mme "+SNM[(i*7+3)%SNM.length],cx:o[9],intl:1}));
+INT.forEach((o,i)=>CAB.push({n:o[0],q:o[1]+" · "+o[2],sz:CY[i][3]>=2?2:1,pr:60+CY[i][3]*10,rq:o[4],sal:o[5],sv:1,lr:1.3+CY[i][3]*.1,chef:["M. ","Mme ","Dr ","Mme ","M. "][i%5]+SNM[(i*5+11)%SNM.length],cm:"Mme "+SNM[(i*7+3)%SNM.length],cx:o[9],intl:1,en:CY[i][4]?0:1}));
 const LOCX=[];
 [["Cabinet Gnagne Expertise","Bouaké",1,38,25,1.0,"M. Gnagne"],["Ivoire Audit Conseil","Yamoussoukro",1,42,30,1.05,"Mme Kouamé"],["Fiduciaire du Bandama","Bouaké",0,22,0,.85,"M. Brou"],["Cabinet Soro & Cie","Korhogo",0,24,5,.9,"M. Soro"],["Lagune Compta Services","Abidjan · Marcory",1,45,32,1.1,"Mme Aka"],["Cabinet Bakayoko Finance","Abidjan · Cocody",2,62,45,1.35,"M. Bakayoko"],["San Pedro Audit Port","San Pedro",1,48,35,1.15,"Mme Gbané"],["Cabinet Zadi & Associés","Daloa",0,26,8,.9,"M. Zadi"],["Cabinet Tchimou Gestion","Abidjan · Treichville",1,40,28,1.05,"Mme Tchimou"]].forEach(c=>{LOCX.push(CAB.length);CAB.push({n:c[0],q:c[1],sz:c[2],pr:c[3],rq:c[4],sal:c[5],sv:1,lr:1.05,chef:c[6],cm:c[2]?"Mme Yapi":""})});
 const VISA={};CY.forEach(y=>{if(y[2])VISA[y[0]]=y[2]});
@@ -374,7 +414,8 @@ const lvl=c=>c<12?1:c<35?2:3;
 const app=document.getElementById("app");
 let armed=false,armT=null;
 function mk(d,l,t,opts,x){const o=sh(opts.slice());return{d:d,l:l,t:t,o:o,c:o.indexOf(opts[0]),x:x,a:-1}}
-function entryQ(){
+function entryQ(){let q;for(let i=0;i<10;i++){q=entryQ0();if(new Set(q.o).size===q.o.length)return q}return q}
+function entryQ0(){
  const i=rnd(OPS.length),op=OPS[i];let a,b;
  do{a=rnd(OPS.length)}while(a===i);
  do{b=rnd(OPS.length)}while(b===i||b===a);
@@ -403,10 +444,21 @@ function genMarge(){const a=(2+rnd(8))*1000000,v=a+(1+rnd(8))*1000000;return mk(
 function genTVAnet(){const d=(1+rnd(6))*50000,c=d+(1+rnd(6))*50000;return mk("cg",2,"TVA collectée : "+money(c)+". TVA déductible : "+money(d)+". Quelle TVA due à l’État ?",uniq([c-d,c,d,c+d]).map(money),"TVA due = "+money(c)+" − "+money(d)+" = "+money(c-d)+".")}
 function genLiq(){const ac=(2+rnd(8))*1000000,d=(1+rnd(6))*1000000,r=x=>pc((Math.round(x*100)/100).toFixed(2));return mk("fin",2,"Actif circulant : "+money(ac)+". Dettes à court terme : "+money(d)+". Quelle liquidité générale ?",uniq([r(ac/d),r(d/ac),r((ac+d)/d),r(ac/(ac+d))]),"Liquidité générale = actif circulant / dettes à court terme = "+r(ac/d)+".")}
 function genVAN(){const I=(1+rnd(5))*1000000,F=Math.round(I*(1.1+rnd(30)/100)),tx=[10,20][rnd(2)]/100,v=Math.round(F/(1+tx)-I);return mk("fin",3,"Investissement : "+money(I)+". Flux dans un an : "+money(F)+". Taux d’actualisation : "+tx*100+" %. Quelle VAN ?",uniq([money(v),money(-v),money(F-I),money(Math.round(F/(1+tx)))]),"VAN = "+money(F)+" / "+(1+tx)+" − "+money(I)+" = "+money(v)+".")}
+function genSR(){const ca=(4+rnd(12))*1000000,tt=[.3,.4,.5,.6][rnd(4)],cv=Math.round(ca*(1-tt)),F=Math.round(ca*tt*(.4+rnd(5)/10)/10000)*10000,sr=Math.round(F/tt);
+ return mk("ctr",3,"Chiffre d’affaires : "+money(ca)+". Charges variables : "+money(cv)+". Charges fixes : "+money(F)+". Quel seuil de rentabilité (SR) en valeur ? (SR = charges fixes ÷ T/MCV)",uniq([sr,Math.round(F*tt),Math.round(F/(1-tt)),F+cv]).map(money),"MCV = CA − CV = "+money(ca-cv)+" ; T/MCV = "+Math.round(tt*100)+" % ; SR = CF ÷ (T/MCV) = "+money(F)+" ÷ "+pc(tt)+" = "+money(sr)+".")}
+function genTTC(){const ht=(2+rnd(40))*50000,r=[18,18,19.25][rnd(3)];const tt=Math.round(ht*(1+r/100));return mk("fis",2,"Une facture de "+money(ht)+" HT avec une TVA de "+pc(r)+" %. Quel montant TTC ?",uniq([tt,ht,Math.round(ht*r/100),Math.round(ht*(1+r/50))]).map(money),"TTC = HT × (1 + "+pc(r)+" %) = "+money(tt)+".")}
+function genMarque(){const pa=(2+rnd(20))*10000,pv=Math.round(pa*(1.2+rnd(8)/10)/1000)*1000,tm=Math.round((pv-pa)/pv*1000)/10,tx=Math.round((pv-pa)/pa*1000)/10;
+ return mk("ctr",2,"Prix d’achat : "+money(pa)+". Prix de vente : "+money(pv)+". Quel taux de marque ?",uniq([pc(tm)+" %",pc(tx)+" %",pc(Math.round(pa/pv*1000)/10)+" %",pc(Math.round((pv-pa)*10/1000)/10)+" %"]),"Taux de marque = (PV − PA) ÷ PV = "+pc(tm)+" %.")}
+function genDSO(){const ca=(6+rnd(20))*1000000,cr=Math.round(ca*(.1+rnd(5)/20)/10000)*10000,j=Math.round(cr/ca*360);
+ return mk("fin",2,"Chiffre d’affaires TTC annuel : "+money(ca)+". Créances clients : "+money(cr)+". Quel délai moyen de paiement des clients (année de 360 jours) ?",uniq([j+" jours",Math.round(ca/cr)+" jours",Math.round(cr/ca*30)+" jours",(j+30)+" jours"]),"Délai = créances ÷ CA TTC × 360 = "+j+" jours.")}
+function genDegr(){const v=(2+rnd(15))*500000,d=Math.round(v/5*1.75);return mk("ca",3,"Matériel de "+money(v)+" amorti en dégressif sur 5 ans (coefficient 1,75). Quelle dotation la première année ?",uniq([d,Math.round(v/5),Math.round(v*1.75),Math.round(v/5*1.25)]).map(money),"Taux dégressif = 20 % × 1,75 = 35 % ; dotation = "+money(v)+" × 35 % = "+money(d)+".")}
 function make(d,L){
+ if(d==="fis"&&Math.random()<.25)return genTTC();
+ if(d==="ca"&&Math.random()<.2)return genDegr();
+ if(d==="fin"&&Math.random()<.2)return genDSO();
  if(d==="fin"&&Math.random()<.5)return[genLiq,genVAN][rnd(2)]();
  if(d==="fis"&&Math.random()<.6)return Math.random()<.5?genTVA():genIS();
- if(d==="ctr"&&Math.random()<.5)return genSeuil();
+ if(d==="ctr"&&Math.random()<.65)return[genSR,genSR,genSeuil,genMarque][rnd(4)]();
  if(d==="cg"&&Math.random()<.45)return[entryQ,entryQ,genMarge,genTVAnet][rnd(4)]();
  if(d==="ca"&&Math.random()<.5)return[genAmort,genCUMP,genRes][rnd(3)]();
  const pool=B.filter(b=>b[0]===d&&b[1]<=L);
@@ -428,7 +480,7 @@ let s=load()||fresh();
 if(s.own)CAB[11]=ownCab();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(x){}cloudDirty()}
 /* ===== COMPTE EN LIGNE + SAUVEGARDE CLOUD + SUPPORT ===== */
-const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"4rlstudios@gmail.com";
+const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"aynsxpp21@gmail.com";
 const ON=/^https:\/\/\S+$/.test(CF.url||"")&&(CF.key||"").length>20;
 const AK="cabinet-acct-v1",LK="cabinet-linked-v1";
 const ov=document.getElementById("ov");
@@ -633,7 +685,7 @@ function showAuth(mode,msg,good){
   hideOv();setSt(AC.d?"pending":"ok");render();loadNews(true);
   if(AC.d)push();
  });
- showOv([h("h1",{text:"Mon Expert by 4rl Studios"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
+ showOv([h("h1",{text:"Expert-comptable stagiaire"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
 }
 
 function showForgot(em0){
@@ -885,7 +937,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1104,7 +1156,7 @@ function ctAllBtn(){
  return pbt("ctall",0,0,"Prendre des nouvelles de tout le monde (25 énergie, "+money(30000)+")",done||s.ap<25||s.cash<30000)+(done?'<p class="mut" style="margin:.1rem 0">Déjà fait cette semaine.</p>':"");
 }
 /* --- patrimoine : voitures et investissements --- */
-const CARS=[["Toyota Yaris d’occasion",4500000],["Toyota Corolla",9500000],["Hyundai Tucson",16000000],["Toyota Prado",32000000],["Mercedes Classe C",38000000],["Range Rover",75000000],["Porsche Cayenne",95000000]];
+const CARS=[["Moto Yamaha 125",1200000],["Scooter Honda PCX",1800000],["Tricycle utilitaire",2500000],["Toyota Yaris d’occasion",4500000],["Suzuki Alto",5200000],["Hyundai i10",6800000],["Kia Picanto",7000000],["Dacia Sandero",8000000],["Renault Logan",8500000],["Toyota Corolla",9500000],["Peugeot 208",10000000],["Honda Civic",12000000],["Volkswagen Golf",13000000],["Renault Zoe (électrique)",14000000],["Nissan Qashqai",15000000],["Hyundai Tucson",16000000],["Kia Sportage",17000000],["Toyota RAV4",22000000],["Peugeot 508",22000000],["Toyota Hilux (pick-up)",24000000],["Ford Ranger (pick-up)",26000000],["Mitsubishi Pajero",28000000],["Audi A4",30000000],["Toyota Prado",32000000],["BMW Série 3",34000000],["Mercedes Classe C",38000000],["Tesla Model 3",38000000],["Lexus ES",42000000],["BMW Série 5",48000000],["Audi A6",50000000],["Mercedes Classe E",52000000],["Toyota Land Cruiser",52000000],["Range Rover",75000000],["Porsche Cayenne",95000000],["Mercedes Classe S",110000000],["Porsche 911",130000000],["Bentley Bentayga",190000000],["Ferrari Roma",270000000],["Rolls-Royce Ghost",280000000]];
 const INVT=[["Obligations d’État (UEMOA)",.0012,.001,"faible"],["Immobilier (parts et terrains)",.002,.006,"modéré"],["Fonds actions BRVM",.0025,.018,"élevé"],["Parts d’une entreprise locale",.0035,.03,"très élevé"],["Crypto-actifs",.004,.06,"extrême"]];
 function bi(){if(!s.bi)s.bi={cars:[],inv:[],n:1};return s.bi}
 function patTotal(){const b=s.bi;if(!b)return 0;return b.cars.reduce((a,c)=>a+(+c.v||0),0)+b.inv.reduce((a,v)=>a+(+v.v||0),0)}
@@ -1117,7 +1169,7 @@ function patH(){
  const b=bi(),A=s.ph.pia||500000;
  let h='<p class="mut">Vos biens et placements comptent dans votre patrimoine et sont visibles sur votre profil.</p>';
  h+='<section><h2>Mes voitures</h2>'+(b.cars.length?b.cars.map(c=>'<p>🚗 <b>'+esc(c.n)+'</b><br><span class="mut">Valeur : '+money(c.v)+' (achetée '+money(c.p)+')</span></p>'+pbt("pcs",c.id,0,"Vendre pour "+money(Math.round(c.v*.9)),false)).join(""):'<p class="mut">Aucune voiture.</p>')+'</section>';
- h+='<section><h2>Acheter une voiture</h2><p class="mut">Une voiture perd de la valeur chaque semaine et demande un peu d’entretien.</p>'+CARS.map((c,i)=>pbt("pcar",0,i,c[0]+" · "+money(c[1]),s.cash<c[1])).join("")+'</section>';
+ h+='<section><h2>Acheter une voiture</h2><p class="mut">Une voiture perd de la valeur chaque semaine et demande un peu d’entretien.</p>'+'<div class="g">'+CARS.map((c,i)=>pbt("pcar",0,i,c[0]+" · "+money(c[1]),s.cash<c[1])).join("")+'</div>'+'</section>';
  h+='<section><h2>Mes investissements</h2>'+(b.inv.length?b.inv.map(v=>{const g=v.a?((v.v-v.a)/v.a*100):0;return'<p><b>'+esc((INVT[v.t]||["?"])[0])+'</b><br>Investi : '+money(v.a)+' · Valeur : '+money(v.v)+' <b style="color:'+(g>=0?"var(--ok)":"var(--ko)")+'">('+(g>=0?"+":"")+g.toFixed(1)+' %)</b></p>'+pbt("pis",v.id,0,"Vendre pour "+money(Math.round(v.v*.99)),false)}).join(""):'<p class="mut">Aucun investissement.</p>')+'</section>';
  h+='<section><h2>Investir</h2><div class="chips">'+[100000,500000,2000000,10000000].map(a=>'<button class="chip'+(A===a?" on":"")+'" data-a="pia" data-k="'+a+'">'+fmt(a)+'</button>').join("")+'</div>'+INVT.map((t,i)=>pbt("pinv",0,i,t[0]+" · risque "+t[3]+" · "+money(A),s.cash<A)).join("")+'<p class="mut">Les rendements varient chaque semaine : on peut gagner comme perdre.</p></section>';
  return h;
@@ -1156,7 +1208,7 @@ function amiH(){
  let h='<p class="mut">Ajoutez un ami avec son nom de joueur exact, puis discutez avec lui.</p><input id="am_q" type="text" placeholder="Nom de joueur" autocomplete="off" autocapitalize="none" style="width:100%;font-size:16px;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-bottom:.3rem">'+pbt("amadd",0,0,"Envoyer une demande d’ami",false);
  if(AM.msg)h+='<p class="ovmsg" style="margin:.2rem 0">'+esc(AM.msg)+'</p>';
  if(AM.inc.length)h+='<section><h2>Demandes reçues</h2>'+AM.inc.map((n,i)=>'<p><b>'+esc(n)+'</b></p>'+pbt("amok",0,i,"Accepter",false)+pbt("amno",1,i,"Refuser",false)).join("")+'</section>';
- h+='<section><h2>Mes amis</h2>'+(AM.fr.length?AM.fr.map((f,i)=>'<p><b>'+esc(f.n)+'</b>'+(f.u?' <span style="color:#fff;background:#d33;border-radius:999px;padding:0 .4rem;font-size:.8rem">'+f.u+'</span>':'')+'</p>'+pbt("amchat",0,i,"💬 Discuter",false)+pbt("amprof",0,i,"Voir le profil",false)+pbt("amno",2,i,"Retirer",false)).join(""):'<p class="mut">Aucun ami pour l’instant.</p>')+'</section>';
+ h+='<section><h2>Mes amis</h2>'+(AM.fr.length?AM.fr.map((f,i)=>'<p><b>'+esc(f.n)+'</b>'+(f.u?' <span style="color:#fff;background:#d33;border-radius:999px;padding:0 .4rem;font-size:.8rem">'+f.u+'</span>':'')+'</p>'+pbt("amchat",0,i,"💬 Discuter",false)+pbt("amsend",0,i,"💸 Envoyer de l’argent",false)+pbt("amprof",0,i,"Voir le profil",false)+pbt("amno",2,i,"Retirer",false)).join(""):'<p class="mut">Aucun ami pour l’instant.</p>')+'</section>';
  if(AM.out.length)h+='<p class="mut">Demandes envoyées : '+AM.out.map(esc).join(", ")+'</p>';
  return h;
 }
@@ -1178,6 +1230,8 @@ function amiAct(a,g,k){
   return true;
  }
  if(a==="amchat"){const f=AM.fr[k];if(f)showChat(f.n);return true}
+ if(a==="amsend"){const f=AM.fr[k];if(f)showSend(f.n);return true}
+ if(a==="amrep"){const n=s.nt.find(x=>x.id===+k);if(n)showChat(n.f);return true}
  if(a==="amprof"){
   const f=AM.fr[k];if(!f)return true;
   rpc("search_players",{p_token:AC.t,p_q:f.n}).then(r=>{
@@ -1193,10 +1247,12 @@ function showChat(name){
  let last=0,box=h("div",{id:"ch_box",style:"height:55vh;overflow:auto;border:1px solid var(--line);border-radius:.6rem;padding:.5rem;background:var(--card)"});
  const inp=h("input",{id:"ch_in",type:"text",maxlength:"500",placeholder:"Votre message",autocomplete:"off",style:"flex:1;font-size:16px;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)"});
  const err=h("p",{class:"ovmsg",text:""});
- const add=m=>{
+ const seen=new Set();
+ const add=(m,loc)=>{
+  if(m.i&&seen.has(m.i))return;if(m.i)seen.add(m.i);
   const mine=m.f===1;
   box.appendChild(h("div",{style:"display:flex;justify-content:"+(mine?"flex-end":"flex-start")+";margin:.25rem 0"},[h("div",{style:"max-width:80%;padding:.4rem .65rem;border-radius:.8rem;background:"+(mine?"var(--acc)":"var(--bg)")+";color:"+(mine?"#fff":"var(--ink)")+";border:1px solid var(--line);white-space:pre-wrap;word-break:break-word",text:m.b})]));
-  last=Math.max(last,m.i||0);
+  if(!loc)last=Math.max(last,m.i||0);
  };
  const poll=()=>{
   if(ov.hidden||!document.getElementById("ch_box")){clearInterval(chT);return}
@@ -1204,14 +1260,14 @@ function showChat(name){
    if(r.error==="invalid_token"){clearInterval(chT);expire();return}
    if(!r.ok||!(r.rows||[]).length)return;
    const atEnd=box.scrollTop+box.clientHeight>=box.scrollHeight-30;
-   r.rows.forEach(add);if(atEnd||last)box.scrollTop=box.scrollHeight;
+   r.rows.forEach(m=>add(m));if(atEnd||last)box.scrollTop=box.scrollHeight;
   });
  };
  const send=()=>{
   const b=inp.value.trim();if(!b)return;
   inp.value="";err.textContent="";
   rpc("chat_send",{p_token:AC.t,p_to:name,p_body:b}).then(r=>{
-   if(r.ok){add({f:1,b:b,i:r.id});box.scrollTop=box.scrollHeight}
+   if(r.ok){add({f:1,b:b,i:r.id},true);box.scrollTop=box.scrollHeight}
    else{inp.value=b;err.textContent=r.error==="rate"?"Trop de messages, patientez un instant.":r.error==="not_friends"?"Vous n’êtes plus amis.":errMsg(r)}
   });
  };
@@ -1220,6 +1276,78 @@ function showChat(name){
   h("button",{type:"button",class:"ovbtn alt",text:"Fermer",on:{click:()=>{clearInterval(chT);hideOv();AM.sig="";AM.ld=false;amiLoad();render()}}})]);
  clearInterval(chT);poll();chT=setInterval(poll,4000);
 }
+
+/* --- réception : messages des amis et argent reçu --- */
+function showSend(name){
+ const amt=h("input",{type:"number",inputmode:"numeric",min:"1000",max:"50000000",placeholder:"Montant en FCFA",style:"width:100%;font-size:16px;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)"});
+ const nt=h("input",{type:"text",maxlength:"140",placeholder:"Message (facultatif)",style:"width:100%;font-size:16px;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-top:.4rem"});
+ const err=h("p",{class:"ovmsg",role:"alert",text:""});
+ const go=h("button",{type:"button",class:"ovbtn",text:"Envoyer",on:{click:()=>{
+  const a=Math.round(+amt.value);
+  if(!(a>=1000&&a<=50000000)){err.textContent="Montant de 1 000 à 50 000 000 FCFA.";return}
+  if(a>s.cash){err.textContent="Compte courant insuffisant ("+money(s.cash)+").";return}
+  go.disabled=true;err.textContent="Envoi…";
+  s.cash-=a;save();
+  rpc("money_send",{p_token:AC.t,p_to:name,p_amount:a,p_note:nt.value.trim()}).then(r=>{
+   if(r.ok){note("vous envoyez "+money(a)+" à "+name+".");hideOv();render()}
+   else{s.cash+=a;save();go.disabled=false;err.textContent=r.error==="invalid_token"?"Session expirée.":r.error==="not_friends"?"Vous n’êtes pas amis.":r.error==="bad_amount"?"Montant refusé.":r.error==="limit"?"Limite de 100 000 000 FCFA par jour atteinte.":errMsg(r);render()}
+  });
+ }}});
+ showOv([h("h1",{text:"💸 Envoyer à "+name}),h("p",{class:"mut",text:"Compte courant : "+money(s.cash)+". L’argent arrive chez votre ami au plus tard quelques secondes après sa prochaine ouverture du jeu."}),amt,nt,err,go,h("button",{type:"button",class:"ovbtn alt",text:"Annuler",on:{click:hideOv}})]);
+}
+var IB={busy:false};
+async function inboxPoll(){
+ if(!ON||!AC||IB.busy||document.hidden)return;IB.busy=true;
+ try{
+  const r=await rpc("inbox_fetch",{p_token:AC.t,p_after:s.mi==null?null:s.mi});
+  if(r.error==="invalid_token"){expire();return}
+  if(r.ok){
+   const rows=r.rows||[];
+   rows.forEach(m=>{ntf("msg",m.n,m.b,{k:"pj"});tq.push("Message de "+m.n)});
+   if(rows.length)toastTick();
+   if(r.max!=null&&r.max!==s.mi){s.mi=r.max;save()}
+   if(rows.length)render();
+  }
+  const q=await rpc("money_inbox",{p_token:AC.t});
+  if(q.ok&&(q.rows||[]).length){
+   const c=await rpc("money_claim",{p_token:AC.t,p_ids:q.rows.map(x=>x.i)});
+   if(c.ok&&c.total>0){
+    s.cash+=c.total;
+    q.rows.forEach(x=>ntf("bnk","Banque","Virement reçu de "+x.n+" : +"+money(x.a)+(x.b?" ("+x.b+")":"")+"."));
+    note("vous recevez "+money(c.total)+" d’autres joueurs.");save();render();
+   }
+  }
+ }catch(e){}finally{IB.busy=false}
+}
+setInterval(inboxPoll,20000);setTimeout(inboxPoll,4000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(inboxPoll,500)});
+const GTE={"Stagiaire":"Intern","Collaborateur":"Associate","Comptable senior":"Senior accountant","Chef de mission":"Engagement manager","Manager":"Manager","Expert-comptable":"Chartered accountant"};
+const COLM_EN=[["Are you joining us for lunch at the canteen?",[["Go (−3,000 FCFA)",{r:6,md:3,cash:-3000}],["Decline",{r:-2}]]],["Can you help me finish my file before 5 pm?",[["Help (−6 energy)",{r:8,rep:1,ap:-6}],["No time",{r:-4}]]],["Did you hear what happened with the boss this morning?",[["Listen",{r:3,rep:-1}],["Change the subject",{r:-1,rep:1}]]],["We are collecting for a birthday gift, are you in?",[["Chip in 5,000 FCFA",{r:5,cash:-5000}],["I am broke",{r:-3}]]],["I made a mistake on a file. Could you not tell the boss?",[["Cover for them",{r:8,rep:-3}],["Advise them to own up",{r:-2,rep:2}]]],["Any tips for the year-end close? I am stuck.",[["Share your notes (−4 energy)",{r:5,ap:-4}],["Say you are struggling too",{r:1}]]],["The boss needs someone for an urgent file this weekend…",[["Volunteer (−8 energy)",{rep:4,md:-5,ap:-8}],["Let it pass",{rep:-2}]]],["I am counting on you to finish the client file by Thursday.",[["Confirm (−4 energy)",{rep:2,ap:-4}],["Ask for more time",{rep:-2,md:2}]]],["Good work on the last file. Keep it up.",[["Thank them",{rep:1,md:3}],["Say it was teamwork",{rep:2,r:2}]]],["Client meeting tomorrow at 8 am, please dress sharply.",[["Be there (−5 energy)",{rep:3,ap:-5}],["Claim a conflict",{rep:-4}]]]];
+const VME=[["Message sent: NAME replies with a smile.","NAME replies with a GIF and a “thanks!”.","NAME is busy but promises a coffee.","NAME writes back at length: it feels good.","NAME puts a heart on your message."],["Call: NAME is glad to hear from you.","Short call: NAME tells you about the day.","NAME picks up at once and makes you laugh.","NAME calls back later and the chat is warm.","The call with NAME runs long: great mood."],["You check in on NAME: the conversation does you good.","NAME confides a worry: you comfort them.","You share a meal with NAME: the relationship grows.","NAME thanks you for thinking of them.","You spend time with NAME: good memories."]];
+const VBE=[["Message to the boss: they appreciate your reactivity.","The boss replies “received”: short but positive.","The boss reads your progress update and nods."],["Call with the boss: they note your commitment.","The boss thanks you for calling and gives you advice.","The boss is in a hurry but values your initiative."],["You drop by the office: they appreciate the effort.","The boss offers you a coffee and explains expectations.","You meet a client in the boss’s office: good impression."]];
+const TRN=[
+[/^Après discussion avec les associés.*?\(\+(\d+) %\)\./,m=>"After discussing with the partners, we agree to raise your pay (+"+m[1]+" %). The updated contract is ready to sign."],
+[/^Nous avons étudié votre demande/,()=>"We reviewed your request: we are keeping the proposed terms. The contract is still waiting for your signature."],
+[/^Votre CDD arrive à terme/,()=>"Your fixed-term contract is ending: we are happy with your work and offer you a permanent contract on the same terms. It is effective now."],
+[/^Votre CDD est renouvelé/,()=>"Your fixed-term contract is renewed for 12 months."],
+[/^Le chef du cabinet met fin à votre stage chez (.*?)\. Cherchez/,m=>"The head of the firm has ended your internship at "+m[1]+". Look for another firm under Jobs."],
+[/^Bonne nouvelle : (.*?) vous propose un poste\. Répondez avant la semaine (\d+)/,m=>"Good news: "+m[1]+" is offering you a position. Reply before week "+m[2]+"."],
+[/^Nous ne donnons pas suite à votre candidature : votre niveau/,()=>"We will not proceed with your application: your level is still insufficient for this position."],
+[/^Nous ne donnons pas suite à votre candidature/,()=>"We will not proceed with your application: other profiles were selected."],
+[/^Votre proposition de poste a expiré/,()=>"Your job offer has expired."],
+[/^Je ne suis pas satisfait/,()=>"I am not satisfied with your work. Pull yourself together quickly."],
+[/^Promotion : vous devenez (.*?)\.$/,m=>"Promotion: you are now "+(GTE[m[1]]||m[1])+"."],
+[/^Vous remplissez les conditions du DECOFI/,()=>"You meet the DECOFI requirements (70 % competence, 50 weeks, 95 files): you may take the DECOFI (Studies tab) or keep progressing in the firm."],
+[/^De nouvelles offres/,()=>"New openings (local firms, firms abroad, conferences) are available."],
+[/^Après discussion, nous acceptons de revaloriser votre salaire de (\d+) %/,m=>"After discussion, we agree to raise your salary by "+m[1]+" %."],
+[/^Nous ne pouvons pas donner suite à votre demande d’augmentation/,()=>"We cannot grant your pay-rise request for now."]];
+function trEN(t){for(const r of TRN){const m=String(t).match(r[0]);if(m)return r[1](m)}return t}
+function jobEN(){return !!(s&&s.job>=0&&CAB[s.job]&&CAB[s.job].en===1)}
+function ctEN(c){return jobEN()&&!!c&&(c.g==="Cabinet"||c.g==="Réseau")}
+function lendOK(c,a){return ctEN(c)?c.n+" agrees to lend you "+money(a)+". Remember to pay it back.":c.n+" accepte de vous prêter "+money(a)+". Pensez à rembourser."}
+function lendNo(c,a,w){return ctEN(c)?c.n+" declines to lend you "+(a?money(a):"money")+(w?": the relationship is not strong enough yet.":": not this time."):c.n+" refuse de vous prêter "+(a?money(a):"de l’argent")+(w?" : la relation n’est pas assez solide.":" : pas ce coup-ci.")}
+function vm(c,k){return(ctEN(c)?VME:VM)[k][rnd(5)].split("NAME").join(c.n)}
+function vb(k){const A=(jobEN()?VBE:[["Message au chef : il apprécie votre réactivité.","Le chef répond « bien reçu » : sobre mais positif.","Le chef lit votre point d’avancement et hoche la tête."],["Appel au chef : il note votre implication.","Le chef vous remercie de l’appel et vous donne un conseil.","Le chef est pressé mais apprécie votre initiative."],["Vous passez à son bureau : il apprécie l’attention.","Le chef vous offre un café et parle de ses attentes.","Vous croisez un client chez le chef : bonne impression."]]);if(k===0&&Math.random()<.15){s.rep-=1;return jobEN()?"The boss finds your message superfluous: they prefer results.":"Le chef juge votre message superflu : il préfère des résultats."}return A[k][rnd(3)]}
 
 function note(t){t=ownTxt(t);toastIf(t);s.log.unshift("Sem. "+s.day+" : "+t);s.log=s.log.slice(0,25)}
 function lim(){["rep","rel","md"].forEach(k=>s[k]=cl(Math.round(s[k]),0,100));s.cash=Math.max(0,s.cash);s.bk=Math.max(0,Math.round(s.bk||0));s.ap=cl(s.ap,0,100)}
@@ -1232,7 +1360,7 @@ function ans(k){
  if(t.q.d==="eng")s.ens=cl(s.ens+(k===t.q.c?1.5:-.3),0,100);
  s.c=cl(s.c+(k===t.q.c?[.25,.35,.5][t.q.l-1]*(s.md<25?.5:1):-.05),0,100);
 }
-function ntf(a,f,t,x){t=ownTxt(t);toastIf(t);s.nid=(s.nid||0)+1;s.nt.unshift(Object.assign({id:s.nid,a:a,f:f,t:t,w:s.day,u:1},x||{}));s.nt=s.nt.slice(0,40)}
+function ntf(a,f,t,x){t=ownTxt(t);if(a==="job"&&jobEN())t=trEN(t);toastIf(t);s.nid=(s.nid||0)+1;s.nt.unshift(Object.assign({id:s.nid,a:a,f:f,t:t,w:s.day,u:1},x||{}));s.nt=s.nt.slice(0,40)}
 function unread(a){return s.nt.filter(n=>n.u&&(!a||n.a===a)).length}
 function sal(){if(s.own)return 0;return s.job>=0?Math.round((180000+Math.round(s.c)*4000)*(.8+s.rep/250)*CAB[s.job].sal*GM[(s.ctr&&s.ctr.st!==1&&s.ctr.g===s.gr&&s.gr>0)?s.gr-1:(s.gr||0)]*(1+(s.nb||0)/100)*(1+.04*s.cv.ce.length)):0}
 function fired(){
@@ -1418,14 +1546,31 @@ function endExam(){
 function annex(op){
  return'<details'+(op?" open":"")+'><summary>Annexes fiscales (valeurs simplifiées du jeu)</summary><table><tr><th>Pays</th><th>TVA</th><th>IS</th></tr>'+PAYS.map(p=>'<tr><td>'+p[0]+'</td><td>'+pc(p[1])+' %</td><td>'+pc(p[2])+' %</td></tr>').join("")+'</table><p class="mut">Taux de référence du jeu : vérifiez les lois de finances en vigueur dans la vraie vie.</p></details>';
 }
+const QTM=new WeakMap();
+function qSecs(q,ex){return(ex?[40,55,70]:[20,30,40])[q.l-1]+(/=/.test(q.x||"")?20:0)}
+function qtHtml(q,act){let o=QTM.get(q);if(!o){o={t0:Date.now(),d:qSecs(q,act==="xans")*1000};QTM.set(q,o)}return'<div style="margin:.3rem 0"><div class="bar"><u id="qtb" style="width:100%"></u></div><small class="mut" id="qtt"></small></div>'}
+function rtHtml(r){let o=QTM.get(r);if(!o){o={t0:Date.now(),d:480000};QTM.set(r,o)}return'<div style="margin:.3rem 0"><div class="bar"><u id="qtb" style="width:100%"></u></div><small class="mut" id="qtt"></small></div>'}
+function qtTick(){
+ const el=document.getElementById("qtb");if(!el||!s)return;
+ let q=null,red=false;
+ if(s.ex){if(s.ex.st==="q")q=s.ex.qs[s.ex.i];else if(s.ex.st==="r"){q=s.ex.rd[s.ex.ri];red=true}}
+ else if(s.cur>=0&&s.tk[s.cur])q=s.tk[s.cur].q;
+ if(!q||(!red&&q.a>=0))return;
+ const o=QTM.get(q);if(!o)return;
+ const left=o.d-(Date.now()-o.t0),tt=document.getElementById("qtt");
+ el.style.width=Math.max(0,left/o.d*100)+"%";
+ if(tt)tt.textContent="⏱ "+(left>=60000?Math.floor(left/60000)+" min "+String(Math.max(0,Math.ceil(left/1000)%60)).padStart(2,"0")+" s":Math.max(0,Math.ceil(left/1000))+" s");
+ if(left<=0){if(red)submitRed();else if(s.ex)examAns(-2);else ans(-2);save();render()}
+}
+setInterval(qtTick,250);
 function qHtml(q,act){
  let h=(q.d==="fis"?annex(true):"")+'<p class="mut">'+dn(q.d)+' · niveau '+q.l+'</p><p>'+q.t+'</p>';
- h+='<div class="g">';q.o.forEach((o,k)=>{
+ if(q.a<0)h+=qtHtml(q,act);h+='<div class="g">';q.o.forEach((o,k)=>{
   let cls="";
   if(q.a>=0){if(k===q.c)cls=" ok";else if(k===q.a)cls=" ko"}
   h+='<button class="opt'+cls+'" data-a="'+act+'" data-k="'+k+'"'+(q.a>=0?" disabled":"")+'>'+o+'</button>';
  });
- h+='</div>';if(q.a>=0)h+='<p>'+(q.a===q.c?"Bonne réponse. ":"Mauvaise réponse. ")+q.x+'</p>';
+ h+='</div>';if(q.a>=0)h+='<p>'+(q.a===-2?"Temps écoulé. ":q.a===q.c?"Bonne réponse. ":"Mauvaise réponse. ")+q.x+'</p>';
  return h;
 }
 function screen(t,p,btn,a){return'<h1>'+t+'</h1><p>'+p+'</p><button class="btn" data-a="'+a+'">'+btn+'</button>'}
@@ -1435,7 +1580,7 @@ function examHtml(){
   const q=e.qs[e.i];
   return'<h1>DECOFI</h1><section><h2>Épreuve écrite : question '+(e.i+1)+' sur '+e.qs.length+'</h2>'+qHtml(q,"xans")+(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="xnext">'+(e.i+1<e.qs.length?"Question suivante":"Passer aux rédactions")+'</button>':"")+'</section>';
  }
- if(e.st==="r")return'<h1>DECOFI</h1><section><h2>Rédaction '+(e.ri+1)+' sur 2</h2><p>'+e.rd[e.ri].t+'</p><textarea id="txt" rows="9" aria-label="Votre rédaction"></textarea><button class="btn" data-a="xred">Valider la rédaction</button><p class="mut">Correction simplifiée : le jeu cherche les notions clés et la longueur de votre texte.</p></section>';
+ if(e.st==="r")return'<h1>DECOFI</h1><section><h2>Rédaction '+(e.ri+1)+' sur 2</h2><p>'+e.rd[e.ri].t+'</p>'+rtHtml(e.rd[e.ri])+'<textarea id="txt" rows="9" aria-label="Votre rédaction"></textarea><button class="btn" data-a="xred">Valider la rédaction</button><p class="mut">Correction simplifiée : le jeu cherche les notions clés et la longueur de votre texte.</p></section>';
  const r=e.res;
  return'<h1>Résultats du DECOFI</h1><section><table><tr><th>Épreuve</th><th>Note /20</th></tr>'+r.by.map(b=>'<tr><td>'+b[0]+'</td><td>'+Math.round(b[1]*20)+'</td></tr>').join("")+'<tr><td>Rédaction française</td><td>'+Math.round(r.rs[0]*20)+'</td></tr><tr><td>Rédaction anglaise</td><td>'+Math.round(r.rs[1]*20)+'</td></tr></table><p>Moyenne pondérée : <b>'+Math.round(r.tot*20)+' / 20</b>. Il faut 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction.</p><p>'+(r.pass?"Vous êtes admis.":"Vous n’êtes pas admis. Continuez le stage et retentez plus tard.")+'</p></section><button class="btn" data-a="xend">Continuer</button>';
 }
@@ -1626,8 +1771,8 @@ function cont(i,k){
   if(c.q===s.day||c.d>0)return;
   c.q=s.day;
   const p=c.r>=th-10?cl((c.r-th)/30+.6,.2,.97):0;
-  if(Math.random()<p){s.cash+=a;c.d=a;c.dw=s.day;c.r=cl(c.r-2,0,100);c.m=c.n+" accepte de vous prêter "+money(a)+". Pensez à rembourser.";ntf("bnk","Banque","Virement reçu de "+c.n+" : +"+money(a)+".")}
-  else{c.r=cl(c.r-3,0,100);c.m=c.n+" refuse de vous prêter de l’argent"+(c.r<th?" : la relation n’est pas assez solide.":" : pas ce coup-ci.")}
+  if(Math.random()<p){s.cash+=a;c.d=a;c.dw=s.day;c.r=cl(c.r-2,0,100);c.m=lendOK(c,a);ntf("bnk","Banque","Virement reçu de "+c.n+" : +"+money(a)+".")}
+  else{c.r=cl(c.r-3,0,100);c.m=lendNo(c,0,c.r<th)}
   note(c.m);
  }else{
   if(c.d<=0||s.cash<c.d)return;
@@ -1669,7 +1814,8 @@ function msgH(){
   let b='<div class="ph-m"><b>'+n.f+'</b><p style="margin:.2rem 0">'+n.t+'</p><small class="mut">Semaine '+n.w+'</small>';
   if(n.st===0){
    if(n.k==="fam"){const w=s.cash+s.bk,v=s.ph.amv&&s.ph.amv[n.id]!==undefined?s.ph.amv[n.id]:n.am;b+='<div style="margin-top:.4rem"><label class="mut">Montant à envoyer (FCFA)</label><input id="am'+n.id+'" type="number" min="0" value="'+v+'" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.3rem 0">'+pbt("fa",n.id,0,"Envoyer ce montant (disponible : "+money(w)+")",w<=0)+pbt("fm",n.id,2,"Refuser poliment",false)+'</div>'}
-   else if(n.k==="col"){b+='<div style="margin-top:.4rem">'+COLM[n.v][1].map((o,i)=>pbt("cm",n.id,i,o[0],(o[1].cash&&s.cash<-o[1].cash)||(o[1].ap&&s.ap<-o[1].ap))).join("")+'</div>'}
+   else if(n.k==="col"){b+='<div style="margin-top:.4rem">'+(n.en?COLM_EN:COLM)[n.v][1].map((o,i)=>pbt("cm",n.id,i,o[0],(o[1].cash&&s.cash<-o[1].cash)||(o[1].ap&&s.ap<-o[1].ap))).join("")+'</div>'}
+   else if(n.k==="pj")b+='<div style="margin-top:.4rem">'+pbt("amrep",0,n.id,"Répondre dans la discussion",false)+'</div>'
    else b+='<div style="margin-top:.4rem">'+pbt("fm",n.id,0,"Répondre en blaguant",false)+pbt("fm",n.id,1,"Ignorer",false)+'</div>';
   }else b+='<p class="mut" style="margin:.3rem 0 0">'+(n.st===1?"Répondu.":n.st===2?"Refusé.":"Sans réponse : le proche l’a mal pris.")+'</p>';
   return b+'</div>';
@@ -1844,8 +1990,6 @@ const xb=(a,k,g,l,off)=>'<button class="row" data-a="'+a+'" data-k="'+k+'"'+(g!=
 function frH(){const f=s.fr;return'<section><h2>Proposition douteuse</h2><p>'+f[0]+'. Gain possible : <b>'+money(f[1])+'</b> · risque estimé : <b>'+Math.round(f[2]*100)+' %</b>. Si c’est découvert : sanction, perte de réputation et radiation possible.</p><button class="opt" data-a="fr" data-k="0">Accepter</button><button class="opt" data-a="fr" data-k="1">Refuser</button></section>'}
 function nmOk(){return!!((s.ch.nm||"").trim()&&(s.ch.ln||"").trim())}
 function pn(){return((s.ch.nm||"")+" "+(s.ch.ln||"").toUpperCase()).trim()||"Stagiaire"}
-function vm(c,k){return VM[k][rnd(5)].split("NAME").join(c.n)}
-function vb(k){const A=[["Message au chef : il apprécie votre réactivité.","Le chef répond « bien reçu » : sobre mais positif.","Le chef lit votre point d’avancement et hoche la tête."],["Appel au chef : il note votre implication.","Le chef vous remercie de l’appel et vous donne un conseil.","Le chef est pressé mais apprécie votre initiative."],["Vous passez à son bureau : il apprécie l’attention.","Le chef vous offre un café et parle de ses attentes.","Vous croisez un client chez le chef : bonne impression."]];if(k===0&&Math.random()<.15){s.rep-=1;return"Le chef juge votre message superflu : il préfère des résultats."}return A[k][rnd(3)]}
 function keepCt(){const J=CAB[s.job]?CAB[s.job].n:"un ancien cabinet",o=[];let kept=0;
  s.ct.forEach(c=>{if(c.g!=="Cabinet"){o.push(c);return}
   const r=c.boss?s.rep:c.r;
@@ -1856,7 +2000,7 @@ function jobRoll(){if(s.day<s.jo.t)return;
  ntf("job","Emplois","De nouvelles offres (cabinets locaux, cabinets à l’étranger, conférences) sont disponibles.")}
 function colMsg(){if(s.job<0||s.own||Math.random()>=.5||s.nt.filter(n=>n.k==="col"&&n.st===0).length>=3)return;
  const v=rnd(COLM.length),L=s.ct.map((c,i)=>i).filter(i=>v>=7?s.ct[i].boss:s.ct[i].g==="Cabinet"&&!s.ct[i].boss);
- if(!L.length)return;const i=L[rnd(L.length)];ntf("msg",s.ct[i].n,COLM[v][0],{k:"col",st:0,fi:i,v:v})}
+ if(!L.length)return;const i=L[rnd(L.length)];const en=jobEN();ntf("msg",s.ct[i].n,(en?COLM_EN:COLM)[v][0],{k:"col",st:0,fi:i,v:v,en:en?1:0})}
 function pNeg(x){return cl(.82-x/35+(s.c-40)/220+(s.rep-50)/250+.03*s.cv.ce.length+(s.day-s.cf<=8?.12:0)-.04*((s.nb||0)/10),.04,.9)}
 function xz(a,k,g){const d=s.doc,pr=d.pp>0&&s.day>=d.pp;
  if(a==="pp"){if(d.pp>0||s.cash<75000||s.ap<4)return;s.cash-=75000;s.ap-=4;d.pp=s.day+3;note("demande de passeport déposée : prêt semaine "+d.pp+".")}
@@ -1876,11 +2020,11 @@ function xz(a,k,g){const d=s.doc,pr=d.pp>0&&s.day>=d.pp;
   c.r=cl(c.r,0,100);if(s.ph.amv)delete s.ph.amv[n.id]}
  else if(a==="cq"){const c=s.ct[+g];if(!c||c.boss||c.q===s.day||c.d>0)return;
   const am=Math.max(5000,Math.min(1000000,Math.round(+(s.ph.aq||30000)))),th=Math.min(95,25+am/2500);c.q=s.day;const p=c.r>=th-10?cl((c.r-th)/30+.6,.2,.97):0;
-  if(Math.random()<p){s.cash+=am;c.d=am;c.dw=s.day;c.r=cl(c.r-2,0,100);c.m=c.n+" accepte de vous prêter "+money(am)+". Pensez à rembourser.";ntf("bnk","Banque","Virement reçu de "+c.n+" : +"+money(am)+".")}
-  else{c.r=cl(c.r-3,0,100);c.m=c.n+" refuse de vous prêter "+money(am)+(c.r<th?" : la relation n’est pas assez solide.":" : pas ce coup-ci.")}
+  if(Math.random()<p){s.cash+=am;c.d=am;c.dw=s.day;c.r=cl(c.r-2,0,100);c.m=lendOK(c,am);ntf("bnk","Banque","Virement reçu de "+c.n+" : +"+money(am)+".")}
+  else{c.r=cl(c.r-3,0,100);c.m=lendNo(c,am,c.r<th)}
   note(c.m)}
  else if(a==="bc"){const am=Math.round(+(s.ph.bkm||0));if(!(am>0))return;if(g==="d"){if(am>s.cash)return;s.cash-=am;s.bk+=am;note("dépôt sur le livret : "+money(am)+".")}else{if(am>s.bk)return;s.bk-=am;s.cash+=am;note("retrait du livret : "+money(am)+".")}}
- else if(a==="cm"){const n=s.nt.find(x=>x.id===+g);if(!n||n.st!==0)return;const o=COLM[n.v][1][k],e=o[1];
+ else if(a==="cm"){const n=s.nt.find(x=>x.id===+g);if(!n||n.st!==0)return;const o=(n.en?COLM_EN:COLM)[n.v][1][k],e=o[1];
   if((e.cash&&s.cash<-e.cash)||(e.ap&&s.ap<-e.ap))return;
   const c=s.ct[n.fi];s.cash+=e.cash||0;s.ap+=e.ap||0;s.rep+=e.rep||0;s.md+=e.md||0;if(c&&!c.boss)c.r=cl(c.r+(e.r||0),0,100);if(e.r)s.rel+=Math.round(e.r/2);
   n.st=1;note((c?c.n+" : ":"")+o[0].toLowerCase()+".")}

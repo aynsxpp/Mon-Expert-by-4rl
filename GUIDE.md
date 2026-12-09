@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 13)
+# Cabinet : guide d'installation (version 1.5)
 
 ## Contenu du dossier
 
@@ -11,13 +11,19 @@
 | `4-annonces.sql` | Annonces de mise à jour affichées sur l'accueil du jeu. |
 | `5-profils.sql` | Photo, entreprise, pays et certifications dans les profils des joueurs. |
 | `7-amis-et-biens.sql` | Amis, discussion, et biens (voitures, placements) visibles sur le profil. |
+| `8-argent-et-messages.sql` | Recevoir les messages des amis et l'argent qu'un ami vous envoie. |
 | `6-profils-fiables.sql` | Profils complets pour tous les joueurs, même ceux qui n'ont pas encore mis le jeu à jour. |
 
-## Mise à jour d'un site déjà en ligne (les comptes existants sont conservés)
+## Mettre en ligne et mettre à jour (GitHub + Vercel)
 
-1. Supabase → SQL Editor : collez et lancez `2-mot-de-passe-oublie.sql`, puis `3-classement.sql` (copier-coller direct, sans retaper).
-2. Netlify → votre site → **Deploys** → glissez le dossier `site` sur la zone de dépôt. Le lien reste le même.
-3. Les parties déjà créées continuent : rien n'est perdu, les nouveautés s'ajoutent automatiquement.
+Les fichiers du jeu sont à la racine du dossier : `index.html`, `manifest.webmanifest` et les icônes.
+
+1. **GitHub** : ouvrez votre dépôt, cliquez **Add file > Upload files**, glissez tous les fichiers du zip (ils remplacent les anciens), puis **Commit changes**.
+2. **Vercel** redéploie tout seul en une minute, à la même adresse. Rechargez la page deux fois pour voir la nouvelle version.
+3. **Supabase** (une seule fois pour cette version) : SQL Editor, New query, collez le contenu de `8-argent-et-messages.sql`, puis Run. Sans cette étape, l'envoi d'argent et la réception de messages hors discussion ne marchent pas.
+4. Les parties déjà créées continuent : rien n'est perdu.
+
+Les fichiers `.sql` peuvent rester dans le dépôt, ils ne sont pas utilisés par le site.
 
 ## Activer l'e-mail « mot de passe oublié » (Brevo, gratuit, 300 e-mails par jour)
 
@@ -55,4 +61,13 @@ Supabase → Table Editor → `players` : nom, e-mail, patrimoine, dernière sau
 2. Pour annoncer quelque chose : Supabase → **Table Editor** → table `announcements` → **Insert row**, remplissez `title` (titre) et `body` (texte), puis enregistrez.
 3. Les joueurs voient l'annonce sur l'accueil avec un bouton « Compris » (en quelques minutes, ou à la prochaine ouverture du jeu). Pour la retirer, décochez `active`.
 
-Les changements du jeu lui-même (nouvelles fonctions) demandent toujours de glisser le dossier `site` sur Netlify. Chaque nouvelle version que je vous donne contiendra aussi sa propre fenêtre « ce qui change » sur l'accueil.
+Les changements du jeu lui-même (nouvelles fonctions) demandent de remplacer `index.html` dans GitHub. Chaque nouvelle version contient aussi sa propre fenêtre « ce qui change » sur l'accueil.
+
+## Nouveautés de la version 1.5
+
+- **Recevoir** : les messages des amis arrivent dans l'application Messages (vérification toutes les 20 secondes), et l'argent envoyé arrive sur le compte courant (Amis > Envoyer de l'argent : de 1 000 à 50 000 000 FCFA par envoi, 100 000 000 FCFA par jour, amis seulement).
+- **Discussion** : un message plus ancien n'est plus perdu quand vous répondez en même temps.
+- **Patrimoine** : 39 voitures, motos et utilitaires.
+- **Dossiers** : 40 nouvelles questions, 5 nouveaux calculs, et le seuil de rentabilité (SR = charges fixes divisé par T/MCV).
+- **Chrono** : dossiers 20, 30 ou 40 secondes selon le niveau (20 secondes de plus pour un calcul) ; DECOFI 40, 55 ou 70 secondes par question et 8 minutes par rédaction. Temps écoulé = réponse fausse.
+- **Anglais** : dans un pays non francophone, le chef, les collègues et les contacts professionnels écrivent en anglais. La famille et les amis restent en français.
