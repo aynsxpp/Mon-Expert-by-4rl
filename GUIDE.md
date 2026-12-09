@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 1.5)
+# Cabinet : guide d'installation (version 1.6)
 
 ## Contenu du dossier
 
@@ -71,3 +71,15 @@ Les changements du jeu lui-même (nouvelles fonctions) demandent de remplacer `i
 - **Dossiers** : 40 nouvelles questions, 5 nouveaux calculs, et le seuil de rentabilité (SR = charges fixes divisé par T/MCV).
 - **Chrono** : dossiers 20, 30 ou 40 secondes selon le niveau (20 secondes de plus pour un calcul) ; DECOFI 40, 55 ou 70 secondes par question et 8 minutes par rédaction. Temps écoulé = réponse fausse.
 - **Anglais** : dans un pays non francophone, le chef, les collègues et les contacts professionnels écrivent en anglais. La famille et les amis restent en français.
+
+## Nouveautés de la version 1.6
+
+Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comptes et sauvegardes conservés).
+
+- **Avocats** : une fraude découverte mène devant le juge. Vous choisissez un avocat (niveau 1 à 5, honoraires de 250 000 à 8 000 000 FCFA selon la compétence) ou vous vous défendez seul. Procès perdu : un tiers du patrimoine est saisi ; trois défaites : radiation.
+- **Carnet d'adresses** (téléphone) : liste des avocats, avec favoris.
+- **Balises** FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.
+- **Maman** demande parfois un gros bien ; messages familiaux et amis plus variés.
+- **Grands cabinets** (Deloitte, PwC, EY, KPMG, Mazars, BDO, Grant Thornton, Baker Tilly) : certifications et anglais exigés.
+- **Certifications** : 32 au total, en liste déroulante.
+- **Début de partie** : simple choix du mode de vie (plus de ville ni de kilomètres).

@@ -84,7 +84,7 @@ section{padding:.85rem;margin-bottom:.7rem}
 .ph-b h3{margin:.7rem 0 .3rem;font-size:.9rem;color:var(--mut)}
 .ph-d{font-weight:700;margin:.2rem 0 .4rem}
 .ph-n{display:block;width:100%;text-align:left;background:rgba(255,255,255,.9);color:#111;border:0;border-radius:1rem;padding:.55rem .75rem;margin-bottom:.4rem;font-size:.9rem}
-.ph-n span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ph-n span{display:block;max-height:6.5rem;overflow-y:auto;-webkit-overflow-scrolling:touch;white-space:pre-wrap;word-break:break-word}
 .ph-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#e0261c;vertical-align:middle}
 .ph-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem .2rem;margin-top:.8rem}
 .ph-ic{position:relative;background:none;border:0;color:#fff;text-align:center;padding:0}
@@ -132,6 +132,7 @@ section{padding:.85rem;margin-bottom:.7rem}
 .pav{width:42px;height:42px;flex:none;border-radius:50%;overflow:hidden;background:#d9d4c7;display:inline-block}.pav svg{width:100%;height:100%;display:block}.pav.big{width:96px;height:96px}.rkn{min-width:2.2rem;font-weight:700;font-size:.8rem;color:var(--mut)}
 .rtm{position:fixed;top:calc(env(safe-area-inset-top,0px) + .5rem);right:.6rem;z-index:80;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-weight:700;pointer-events:none}.rtm.low{background:#b3261e;color:#fff;border-color:#b3261e}
 .pav .ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-weight:700;color:#555}
+.ph-t{max-height:11rem;overflow-y:auto;-webkit-overflow-scrolling:touch;white-space:pre-wrap;word-break:break-word}.tg{background:#b3261e;color:#fff;border-radius:.3rem;padding:0 .35rem;font-size:.7rem;font-style:normal;font-weight:700;margin-left:.3rem;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -356,6 +357,7 @@ const POST=[["Assistante comptable",120000,.6],["Collaborateur",200000,1],["Comp
 const COMP=["SOTRACI","Agro Ivoire","Lagune Textile","Pharma Plus","Bâtir CI","Transport Sahel","Cacao Export","Telecom Afrique","Banque Atlantique","Hôtel Ébène","Brasserie Nord","Énergie Verte"],DGN=["M. Bamba","Mme Koffi","M. Sidibé","Mme Tano","M. Gbagbo","Mme Doumbia","M. Aka","Mme Ouattara"],EXN=["M. Kacou","Mme Dosso","M. Zadi","Mme N’Dri","M. Cissé","Mme Fadiga"];
 const LV=["A1","A2","B1","B2","C1","C2"];
 const CERT=[["IFRS (certification)",2500000,40,"",6],["Auditeur interne certifié (CIA)",3000000,50,"",8],["Audit des systèmes d’information (CISA)",2800000,55,"",8],["Gestion de projet (PMP)",2000000,38,"B1",6],["ACCA",4000000,60,"B2",10],["CFA niveau 1",3500000,55,"B2",10],["Commissaire aux comptes (aptitude CAC)",3200000,60,"B1",10],["CMA (comptabilité de gestion)",3000000,50,"B2",8],["CPA (comptable agréé, États-Unis)",4500000,62,"B2",12],["Gestion des risques (FRM)",3800000,58,"B2",10],["Fiscalité internationale",2600000,55,"B1",8],["Lutte anti-blanchiment (CAMS)",2200000,48,"B1",6],["Data et IA pour comptables",1800000,40,"",5],["Droit OHADA approfondi",1500000,45,"",5]];
+CERT.push(["Sécurité de l’information (CISM)",2900000,55,"B1",8],["Enquêteur en fraude (CFE)",2400000,50,"B1",7],["DipIFR (normes internationales)",2200000,52,"B1",7],["CIMA (comptabilité de gestion)",3600000,58,"B2",10],["Trésorerie d’entreprise (CTP)",2600000,50,"B1",7],["Lean Six Sigma Green Belt",1700000,40,"",5],["Reporting de durabilité (ESG, ISSB)",2300000,48,"B1",6],["Évaluation d’entreprise (CVA)",3300000,60,"B2",9],["Arbitrage et médiation OHADA",1900000,46,"",5],["DSCG (expertise comptable française)",3400000,62,"",12],["Comptabilité publique et audit de l’État",1800000,42,"",6],["CFA niveau 2",3800000,62,"B2",10],["CFA niveau 3",4200000,68,"B2",12],["Consultant en management (CMC)",3000000,56,"B2",8],["Power BI et analyse de données",1500000,38,"",4],["Conformité et éthique (ICA)",2100000,48,"B1",6],["Prix de transfert (OCDE)",3100000,60,"B2",9],["Contrôle interne COSO",2000000,45,"",6]);
 const FRD=["Un client veut que vous gonfliez ses stocks pour obtenir un crédit bancaire","Un dirigeant vous demande de dissimuler des ventes pour payer moins d’impôt","Un fournisseur propose une commission pour valider des factures fictives","Un client vous demande d’antidater des écritures","Un cadre vous propose de falsifier un rapport d’audit"];
 const CY=[["Sénégal","Dakar",0,0,1],["Burkina Faso","Ouagadougou",0,0,1],["Togo","Lomé",0,0,1],["Bénin","Cotonou",0,0,1],["Mali","Bamako",0,0,1],["Niger","Niamey",0,0,1],["Guinée-Bissau","Bissau",0,0,0],["Ghana","Accra",0,0,0],["Nigéria","Lagos",0,0,0],["Sierra Leone","Freetown",0,0,0],["Libéria","Monrovia",0,0,0],["Cap-Vert","Praia",0,0,0],["Gambie","Banjul",0,0,0],["Guinée","Conakry",0,0,1],
 ["Cameroun","Douala",90000,1,1],["Gabon","Libreville",100000,1,1],["Congo","Brazzaville",100000,1,1],["RD Congo","Kinshasa",120000,1,1],["Tchad","N’Djamena",110000,1,1],["Rwanda","Kigali",90000,1,1],["Kenya","Nairobi",130000,1,0],["Éthiopie","Addis-Abeba",180000,1,0],["Tanzanie","Dar es Salaam",130000,1,0],["Ouganda","Kampala",120000,1,0],["Maroc","Casablanca",120000,1,1],["Tunisie","Sfax",150000,1,1],["Algérie","Oran",150000,1,1],["Égypte","Alexandrie",140000,1,0],["Afrique du Sud","Durban",160000,2,0],["Maurice","Port-Louis",110000,1,1],["Madagascar","Antananarivo",100000,1,1],["Mozambique","Maputo",130000,1,0],["Angola","Luanda",150000,1,0],["Zambie","Lusaka",120000,1,0],
@@ -379,7 +381,11 @@ function svN(v){return v<=1.05?"bienveillant":v<=1.3?"exigeant":"très exigeant"
 const PERS=[["Maman","Famille",80],["Séry (grand frère)","Famille",65],["Tantie Adjoua","Famille",60],["Kader (cousin)","Famille",50],["Désiré (ami d’enfance)","Ami",55],["Nadège (amie)","Ami",50]];
 const TZ=["Alors, on ne répond plus aux anciens ? 😅","Toujours au bureau jusqu’à minuit, l’expert-comptable ?","On te voit moins : le travail t’a avalé ?","J’ai parlé de toi à un ami : il cherche un bon comptable.","C’est quand le prochain repas en famille ? On t’attend !","Tu as vu les nouvelles ? Il paraît que les barèmes changent…","Alors, l’expert-comptable, tu as oublié ta famille ?","On t’a vu en costume… tu te prends pour le président ?","Toujours dans tes bilans ? Réponds-moi, j’ai une blague !","Tu comptes l’argent des autres, mais le tien, tu le comptes aussi ?","Les chiffres, ça ne remplace pas un bon maquis !","Quand est-ce que tu m’invites à manger ?","J’ai dit à tout le quartier que tu es bientôt expert-comptable. Ne me fais pas honte !"];
 const DR={4:.0035,8:.0045,12:.0055};
-const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"]];
+const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"],["adr","📒","Carnet d’adresses","#a2845e"]];
+const LAW=[["Me Kouadio Brou","Défense pénale générale",1],["Me Awa Sylla","Procédure pénale",2],["Me Rachel Amon","Droit commercial OHADA",2],["Me Jean-Marc Ettien","Contentieux fiscal",3],["Me Boubacar Cissé","Droit pénal des affaires",3],["Me Hamed Traoré","Criminalité économique",4],["Me Désiré Gnahoré","Fraude comptable et fiscale",4],["Me Fatoumata Diabaté","Fraude, blanchiment et corruption",5],["Me Estelle Mbaye","Droit financier international",5]];
+const LPR=[0,250000,600000,1500000,3500000,8000000];
+const BIG=[["un petit camion pour son commerce",9000000],["un terrain à Bingerville",12000000],["la rénovation complète de la maison familiale",7500000],["un véhicule pour la famille",6000000],["une boutique au marché de Treichville",15000000],["un grand congélateur et un groupe électrogène pour son commerce",3500000]];
+[["Deloitte Côte d’Ivoire","Abidjan · Plateau","M. Kouyaté",82,2.1,4,"C1"],["PwC Côte d’Ivoire","Abidjan · Plateau","Mme Diomandé",80,2.05,4,"C1"],["EY Côte d’Ivoire","Abidjan · Plateau","M. Sangaré",79,2,3,"B2"],["KPMG Côte d’Ivoire","Abidjan · Plateau","Mme Coulibaly",78,1.95,3,"B2"],["Mazars Côte d’Ivoire","Abidjan · Cocody","M. Yéo",70,1.7,2,"B2"],["BDO Côte d’Ivoire","Abidjan · Marcory","Mme Ouédraogo",66,1.55,2,"B2"],["Grant Thornton Côte d’Ivoire","Abidjan · Plateau","M. Diallo",68,1.6,2,"B2"],["Baker Tilly Côte d’Ivoire","Abidjan · Cocody","Mme Tano",64,1.5,2,"B1"]].forEach(c=>{LOCX.push(CAB.length);CAB.push({n:c[0],q:c[1],sz:2,pr:90+Math.round(c[3]/10),rq:c[3],sal:c[4],sv:1.45,lr:1.45,chef:c[2],cm:"Mme Yapi",cr:c[5],le:c[6]})});
 function orgOf(i){
  const c=CAB[i],o=[];
  const mk=(n,t,lv,boss)=>({n:n,t:t,g:"Cabinet",lv:lv,boss:boss?1:0,r:boss?50:40+rnd(20),d:0,dw:0,w:-1,q:-1,m:""});
@@ -402,6 +408,9 @@ const CT0=[["Koffi","Collègue",45],["Aïcha","Collègue",50],["Yao","Collègue"
 const FR=["les frais de scolarité de son petit frère","des médicaments","la réparation du toit","les funérailles d’un oncle","de quoi finir le mois","une cotisation familiale"];
 
 
+FR.push("l’inscription de sa fille à l’université","une opération urgente de sa tante","la caution d’un nouvel appartement","un mariage dans la famille","le réfrigérateur du magasin qui vient de tomber en panne","des frais de voyage pour une demande de visa","la rentrée scolaire de toute la fratrie","des soins dentaires");
+FRD.push("Un client vous propose de minorer ses amortissements contre une commission","Un banquier vous demande de maquiller un ratio d’endettement","Un directeur veut que vous omettiez une dette envers un proche","Un client vous demande de signer un faux certificat de conformité","Un fournisseur vous propose de gonfler une facture et de partager la différence");
+TZ.push("Tu as vu les nouvelles du quartier ? Tu es devenu trop occupé pour nous 😄","Alors, les chiffres ne te font pas encore tourner la tête ?","On t’a vu en photo avec ton costume, très sérieux !","N’oublie pas de dormir, expert-comptable 😴","Dis-moi, ton patron te laisse quand même respirer ?","Un jour tu m’aideras à faire ma déclaration d’impôts, hein ? 😁","On organise quelque chose ce week-end, tu seras libre cette fois ?","J’ai dit à tout le monde que tu es comptable. Ne me déçois pas 😂");
 const seen=[];
 const rnd=n=>Math.floor(Math.random()*n);
 const sh=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -937,7 +946,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1375,6 +1384,7 @@ function setJob(i){
 }
 function japp(i){
  if(s.own&&!sellAsk(0))return;
+ const C=CAB[i];if(C.cr&&(s.cv.ce.length<C.cr||!s.cv.en||LV.indexOf(s.cv.en)<LV.indexOf(C.le))){note("candidature impossible chez "+C.n+" : il faut "+C.cr+" certifications et un anglais "+C.le+".");return}
  if(s.job===i||s.ap2.length>=3||s.ap2.some(a=>a.c===i)||s.of2.some(o=>o.c===i))return;
  s.ap2.push({c:i,w:s.day,rw:s.day+1+rnd(4)});
  note("candidature envoyée à "+CAB[i].n+" : réponse dans quelques semaines.");
@@ -1416,11 +1426,28 @@ function teaseMsg(){
  const i=f[rnd(f.length)];
  ntf("msg",s.ct[i].n,TZ[rnd(TZ.length)],{k:"tz",st:0,fi:i});
 }
+function tgH(n){return n.tg?' <em class="tg">'+n.tg+'</em>':""}
+function lawPw(k){const t=s.tr||{g:0},sk=k<0?0:LAW[k][2];return cl(.1+sk*.15-(t.g/2e7)*.25+(s.rep-50)/400,.04,.92)}
+function lawFav(k){s.lf=s.lf||[];const j=s.lf.indexOf(k);if(j>=0)s.lf.splice(j,1);else s.lf.push(k)}
+function lawyer(k){const t=s.tr;if(!t||!(k===-1||LAW[k]))return;const pr=k<0?0:LPR[LAW[k][2]];if(pr>s.cash+s.bk)return;
+ const u=Math.min(pr,s.cash);s.cash-=u;s.bk-=pr-u;const w0=wealth(),win=Math.random()<lawPw(k),nm=k<0?"seul":LAW[k][0];s.ev=null;s.tr=null;
+ if(win){s.rep=Math.min(100,s.rep+3);note("procès gagné ("+nm+") : vous êtes relaxé.");ntf("msg","Tribunal","Le juge vous relaxe : les preuves sont insuffisantes. Défenseur : "+nm+".",{k:"trb",tg:"TRIBUNAL",st:1})}
+ else{const q=2/3;s.cash=Math.round(s.cash*q);s.bk=Math.round(s.bk*q);(s.dat||[]).forEach(d=>d.a=Math.round((+d.a||0)*q));const b=s.bi;if(b){b.cars.forEach(c=>c.v=Math.round((+c.v||0)*q));b.inv.forEach(v=>v.v=Math.round((+v.v||0)*q))}
+  s.df=(s.df||0)+1;const lost=Math.max(0,w0-wealth());note("procès perdu ("+nm+") : un tiers de votre patrimoine saisi (−"+money(lost)+"), défaite "+s.df+"/3.");
+  ntf("msg","Tribunal","Le juge vous condamne : un tiers de votre patrimoine est saisi (−"+money(lost)+"). Défaite "+s.df+" sur 3 avant radiation.",{k:"trb",tg:"TRIBUNAL",st:1});if(s.df>=3)s.out=true}
+ lim()}
+function trH(){const t=s.tr,fv=s.lf||[],ord=LAW.map((_,i)=>i).sort((a,b)=>(fv.indexOf(b)>=0)-(fv.indexOf(a)>=0));
+ return'<section><h2>Devant le juge</h2><p>'+t.a+'. Si vous perdez : <b>un tiers de votre patrimoine</b> est saisi et c’est une défaite de plus ('+(s.df||0)+'/3 avant radiation). Un avocat plus compétent coûte plus cher mais augmente vos chances.</p><button class="opt" data-a="lw" data-k="-1">Me défendre seul (gratuit) · chances '+Math.round(lawPw(-1)*100)+' %</button>'+ord.map(i=>{const l=LAW[i],pr=LPR[l[2]];return'<button class="opt" data-a="lw" data-k="'+i+'"'+(pr>s.cash+s.bk?" disabled":"")+'>'+(fv.indexOf(i)>=0?"★ ":"")+l[0]+' · '+l[1]+' · niveau '+l[2]+'/5 · '+money(pr)+' · chances '+Math.round(lawPw(i)*100)+' %</button>'}).join("")+'</section>'}
+function adrH(){const fv=s.lf||[],G={};s.ct.forEach(c=>{G[c.g]=(G[c.g]||0)+1});
+ return'<section><h2>Avocats</h2><p class="mut">Gardez leurs coordonnées : si une fraude est découverte, un bon avocat augmente vos chances devant le juge. Les honoraires dépendent du niveau de compétence. ★ = favori (proposé en premier).</p>'+LAW.map((l,i)=>'<div class="ph-m"><b>'+(fv.indexOf(i)>=0?"★ ":"")+l[0]+'</b><p style="margin:.2rem 0">'+l[1]+' · niveau '+l[2]+'/5 · honoraires '+money(LPR[l[2]])+'</p>'+pbt("lf",0,i,fv.indexOf(i)>=0?"Retirer des favoris":"Ajouter aux favoris",false)+'</div>').join("")+'</section><section><h2>Mes contacts</h2><p>'+Object.keys(G).map(k=>k+' : '+G[k]).join(" · ")+'</p><p class="mut">Les fiches détaillées sont dans l’application Contacts.</p></section>'}
 function famWeek(){
  if(s.nt.filter(n=>n.k==="fam"&&n.st===0).length>=2||Math.random()>=famP())return;
- const f=s.ct.map((c,i)=>i).filter(i=>s.ct[i].g==="Famille"),w=s.cash+s.bk;
- const i=f[rnd(f.length)],a=Math.round(cl(w*(.04+Math.random()*.08),10000,150000)/5000)*5000;
- ntf("msg",s.ct[i].n,"J’ai besoin de "+money(a)+" pour "+FR[rnd(FR.length)]+". Peux-tu m’aider ?",{k:"fam",st:0,fi:i,am:a});
+ const f=s.ct.map((c,i)=>i).filter(i=>s.ct[i].g==="Famille"),w=s.cash+s.bk,mi=s.ct.findIndex(c=>c.n==="Maman");
+ if(mi>=0&&w>=3000000&&Math.random()<.1){const b=BIG[rnd(BIG.length)],a=Math.round(Math.min(b[1],w*.6)/50000)*50000;
+  ntf("msg",s.ct[mi].n,"Mon fils, ma fille… j’ai un grand besoin : "+b[0]+". Cela représente environ "+money(a)+". Je sais que c’est beaucoup, mais je n’ai personne d’autre vers qui me tourner. Si tu peux m’aider, même en partie, Dieu te le rendra.",{k:"fam",st:0,fi:mi,am:a});return}
+ const i=f[rnd(f.length)],a=Math.round(cl(w*(.04+Math.random()*.08),10000,150000)/5000)*5000,r=FR[rnd(FR.length)],m=money(a),n=s.ct[i].n;
+ const T=["J’ai besoin de "+m+" pour "+r+". Peux-tu m’aider ?","Bonsoir, je me permets de t’écrire : il me manque "+m+" pour "+r+". Tu peux dépanner ?","Petit service : "+m+" pour "+r+". Je te rends dès que possible.","Ça fait longtemps ! Je suis un peu serré en ce moment : "+m+" pour "+r+". Tu peux faire un geste ?","Je n’aime pas demander, mais c’est pour "+r+" : "+m+". Merci d’avance."];
+ ntf("msg",n,T[rnd(T.length)],{k:"fam",st:0,fi:i,am:a});
 }
 function fmsg(id,k){
  const n=s.nt.find(x=>x.id===id);
@@ -1490,7 +1517,7 @@ function nextWeek(){
  if(J&&!s.own&&s.rep<=0)fired();
  s.ap=Math.min(100,s.ap+[55,70,80][s.nf]);s.ok=0;s.ko=0;s.tk=s.job>=0?newTasks(s.c):[];s.off=pick(OFF,4);s.vie={co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)};s.used=[];
  const r=Math.random();
- if(s.job>=0&&r<.07){s.ev="fr";s.fr=mkFr()}else if(s.job>=0&&r<.5+(50-s.rel)/250){s.ev="pal";s.evd=rnd(PAL.length)}
+ if(s.job>=0&&r<.07){s.ev="fr";s.fr=mkFr();ntf("msg","Contact discret","Une proposition discrète vous attend : "+s.fr[0]+". Gain annoncé : "+money(s.fr[1])+". C’est une fraude : risque de procès.",{k:"frd",tg:"FRAUDE",st:1})}else if(s.job>=0&&r<.5+(50-s.rel)/250){s.ev="pal";s.evd=rnd(PAL.length)}
  famWeek();
 }
 function trainCost(){return 80000+Math.round(s.c)*3000}
@@ -1735,7 +1762,7 @@ function crH(){
   ch("ol",EPN,"Boucles d’oreille")+mu("ax",ACC.map(a=>a[0]),"Accessoires (plusieurs possibles)")+mu("tt",TT.map(a=>a[0]),"Tatouages (plusieurs possibles)")+ch("ik",INK.map(a=>a[0]),"Encre des tatouages")+ch("ot",(f?OF:OH).map(o=>o[0]),"Tenue de départ")+ch("oc",OC.map(sw),"Couleur de la tenue")];
  return'<h1>Votre personnage · '+(P+1)+'/3</h1><div style="display:flex;gap:.8rem;align-items:flex-start;flex-wrap:wrap"><div style="flex:none;margin:0 auto">'+av(c,0,160)+'</div><div style="flex:1;min-width:15rem">'+pg[P]+'</div></div><div class="g2" style="margin-top:.8rem">'+(P>0?'<button class="row" style="text-align:center" data-a="cp" data-k="'+(P-1)+'">Précédent</button>':"<span></span>")+(P<2?'<button id="nx" class="btn" style="margin:0" data-a="cp" data-k="'+(P+1)+'"'+(!nmOk()?" disabled":"")+'>Suivant</button>':'<button class="btn" style="margin:0" data-a="c2"'+(!nmOk()?" disabled":"")+'>Choisir mon logement</button>')+'</div>';
 }
-function lgH(){return'<h1>Où habiter ?</h1><p class="mut">Cabinet au Plateau : plus vous habitez loin, plus le transport coûte. Coût total par semaine indiqué.</p><div class="g3">'+MD.map((m,mi)=>'<section><h2>Vie '+m+'</h2>'+QU.map((u,i)=>u[1]===mi?'<button class="row" data-a="q" data-k="'+i+'">'+u[0]+' · '+u[2]+' km · '+money(tw(i))+'</button>':"").join("")+'</section>').join("")+'</div>'}
+function lgH(){return'<h1>Mode de vie</h1><p class="mut">Choisissez votre niveau de vie : il fixe vos charges de la semaine (logement, internet, eau, transport, etc.). Vous pourrez changer plus tard.</p><div class="g3">'+MD.map((m,mi)=>{const i=QU.findIndex(u=>u[1]===mi);return'<section><h2>Vie '+m+'</h2><button class="row" data-a="q" data-k="'+i+'">Charges : '+money(tw(i))+' par semaine</button></section>'}).join("")+'</div>'}
 function barH(n,v,x){return'<div style="margin:.25rem 0"><small>'+n+' · <b>'+x+'</b></small><i class="bar"><u style="width:'+v+'%"></u></i></div>'}
 function bkR(){return s.bk<500000?.002:s.bk<2000000?.003:.004}
 function famP(){const w=s.cash+s.bk;return w<100000?0:Math.min(.4,.08+w/6e6)}
@@ -1811,13 +1838,13 @@ function msgH(){
  const L=s.nt.filter(n=>n.a==="msg");
  if(!L.length)return'<p class="mut">Aucun message pour l’instant.</p>';
  return L.map(n=>{
-  let b='<div class="ph-m"><b>'+n.f+'</b><p style="margin:.2rem 0">'+n.t+'</p><small class="mut">Semaine '+n.w+'</small>';
+  let b='<div class="ph-m"><b>'+n.f+'</b>'+tgH(n)+'<p class="ph-t" style="margin:.2rem 0">'+n.t+'</p><small class="mut">Semaine '+n.w+'</small>';
   if(n.st===0){
    if(n.k==="fam"){const w=s.cash+s.bk,v=s.ph.amv&&s.ph.amv[n.id]!==undefined?s.ph.amv[n.id]:n.am;b+='<div style="margin-top:.4rem"><label class="mut">Montant à envoyer (FCFA)</label><input id="am'+n.id+'" type="number" min="0" value="'+v+'" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.3rem 0">'+pbt("fa",n.id,0,"Envoyer ce montant (disponible : "+money(w)+")",w<=0)+pbt("fm",n.id,2,"Refuser poliment",false)+'</div>'}
    else if(n.k==="col"){b+='<div style="margin-top:.4rem">'+(n.en?COLM_EN:COLM)[n.v][1].map((o,i)=>pbt("cm",n.id,i,o[0],(o[1].cash&&s.cash<-o[1].cash)||(o[1].ap&&s.ap<-o[1].ap))).join("")+'</div>'}
    else if(n.k==="pj")b+='<div style="margin-top:.4rem">'+pbt("amrep",0,n.id,"Répondre dans la discussion",false)+'</div>'
    else b+='<div style="margin-top:.4rem">'+pbt("fm",n.id,0,"Répondre en blaguant",false)+pbt("fm",n.id,1,"Ignorer",false)+'</div>';
-  }else b+='<p class="mut" style="margin:.3rem 0 0">'+(n.st===1?"Répondu.":n.st===2?"Refusé.":"Sans réponse : le proche l’a mal pris.")+'</p>';
+  }else if(!n.tg)b+='<p class="mut" style="margin:.3rem 0 0">'+(n.st===1?"Répondu.":n.st===2?"Refusé.":"Sans réponse : le proche l’a mal pris.")+'</p>';
   return b+'</div>';
  }).join("");
 }
@@ -1841,7 +1868,7 @@ function jobH(){
  if(s.ap2.length)h+='<h3>Candidatures en cours</h3>'+s.ap2.map(a=>'<p>'+CAB[a.c].n+' · réponse attendue vers la semaine '+a.rw+'</p>').join("");
  h+='<h3>Cabinets qui recrutent · renouvelés vers la semaine '+s.jo.t+'</h3>'+s.jo.l.map(i=>{const c=CAB[i];
   const n=orgOf(i).length,mine=s.job===i,bus=s.ap2.some(a=>a.c===i)||s.of2.some(o=>o.c===i);
-  return'<section><b>'+c.n+'</b><p class="mut" style="margin:.1rem 0">'+SZ[c.sz]+' · '+c.q+' · '+n+' personnes · chef '+svN(c.sv)+'</p>'+barH("Réputation du cabinet",c.pr,c.pr+" / 100")+'<p class="mut" style="margin:.2rem 0">Compétence conseillée : '+c.rq+' % · salaire indicatif : '+money(Math.round((180000+4000*s.c)*c.sal/1000)*1000)+' par mois · apprentissage ×'+pc(c.lr)+'</p>'+(mine?'<p><b>Votre cabinet actuel</b></p>':pbt("jp",0,i,bus?"Candidature en cours ou proposition reçue":"Postuler",bus||s.ap2.length>=3))+'</section>';
+  return'<section><b>'+c.n+'</b><p class="mut" style="margin:.1rem 0">'+SZ[c.sz]+' · '+c.q+' · '+n+' personnes · chef '+svN(c.sv)+'</p>'+barH("Réputation du cabinet",c.pr,c.pr+" / 100")+'<p class="mut" style="margin:.2rem 0">Compétence conseillée : '+c.rq+' %'+(c.cr?' · '+c.cr+' certifications et anglais '+c.le+' exigés':'')+' · salaire indicatif : '+money(Math.round((180000+4000*s.c)*c.sal/1000)*1000)+' par mois · apprentissage ×'+pc(c.lr)+'</p>'+(mine?'<p><b>Votre cabinet actuel</b></p>':pbt("jp",0,i,bus?"Candidature en cours ou proposition reçue":"Postuler",bus||s.ap2.length>=3))+'</section>';
  }).join("");
  return h;
 }
@@ -1853,10 +1880,10 @@ function phH(){
  if(!A){
   const ns=s.nt.slice(0,5);
   return'<div class="ph"><div class="ph-s">'+st+'<div class="ph-b"><p class="ph-d">Notifications</p>'
-   +(ns.length?ns.map(n=>'<button class="ph-n" data-a="pa" data-g="'+n.a+'"><b>'+ic(n.a)+' '+n.f+'</b>'+(n.u?' <i class="ph-dot"></i>':'')+'<br><span>'+n.t+'</span></button>').join(""):'<p style="color:#ffffffcc;margin:.2rem 0 .6rem">Aucune notification.</p>')
+   +(ns.length?ns.map(n=>'<button class="ph-n" data-a="pa" data-g="'+n.a+'"><b>'+ic(n.a)+' '+n.f+'</b>'+(n.u?' <i class="ph-dot"></i>':'')+tgH(n)+'<br><span>'+n.t+'</span></button>').join(""):'<p style="color:#ffffffcc;margin:.2rem 0 .6rem">Aucune notification.</p>')
    +'<div class="ph-g">'+APPS.map(x=>'<button class="ph-ic" data-a="pa" data-g="'+x[0]+'"><span class="ph-i" style="background:'+x[3]+'">'+x[1]+'</span><small>'+x[2]+'</small>'+(unread(x[0])?'<em class="ph-bd">'+unread(x[0])+'</em>':"")+'</button>').join("")+'</div></div></div></div>';
  }
- const inner=p.a==="ctc"?ctcH():p.a==="msg"?msgH():p.a==="bnk"?bnkH():p.a==="job"?jobH():p.a==="act"?actH():p.a==="per"?persoH():p.a==="car"?carH():p.a==="cls"?clsH():p.a==="pat"?patH():p.a==="ami"?amiH():jrnH();
+ const inner=p.a==="ctc"?ctcH():p.a==="msg"?msgH():p.a==="bnk"?bnkH():p.a==="job"?jobH():p.a==="act"?actH():p.a==="per"?persoH():p.a==="car"?carH():p.a==="cls"?clsH():p.a==="pat"?patH():p.a==="ami"?amiH():p.a==="adr"?adrH():jrnH();
  return'<div class="ph"><div class="ph-s ph-a">'+st+'<div class="ph-h"><button data-a="pb">‹ '+(p.a==="ctc"&&p.s>=0?"Contacts":"Accueil")+'</button><b>'+A[2]+'</b></div><div class="ph-b">'+inner+'</div></div></div>';
 }
 function dget(){return s.dr=s.dr||{ot:s.ch.ot,oc:s.ch.oc,hr:s.ch.hr,hc:s.ch.hc,bd:s.ch.bd||0,ol:s.ch.ol,lp:s.ch.lp||0,es:s.ch.es||0,ik:s.ch.ik||0,ax:s.ch.ax.slice(),tt:s.ch.tt.slice()}}
@@ -1956,7 +1983,7 @@ function ownWeek(){const o=s.own;if(!o)return;
 }
 function xa(a,k,g){const o=s.own;
  if(a==="fr"){const f=s.fr;s.ev=null;if(k===1){s.rep=Math.min(100,s.rep+2);note("vous refusez une proposition frauduleuse.");return}
-  if(Math.random()<f[2]){const pen=Math.min(s.cash,f[1]*2);s.cash-=pen;s.rep=Math.max(1,s.rep-40);s.md-=25;if(f[1]>=5e6||Math.random()<.35){s.out=true;note("fraude découverte.")}else note("fraude découverte : sanction de "+money(pen)+".")}
+  if(Math.random()<f[2]){s.rep=Math.max(1,s.rep-25);s.md-=20;s.ev="tr";s.tr={a:f[0],g:f[1]};ntf("msg","Police économique","Vous êtes convoqué devant le juge pour : "+f[0]+". Choisissez un avocat dans votre carnet d’adresses ou défendez-vous seul.",{k:"trb",tg:"FRAUDE",st:1});note("fraude découverte : vous êtes convoqué devant le juge.")}
   else{s.cash+=f[1];note("fraude non détectée : +"+money(f[1])+".")}lim();return}
  if(a==="bn"){s.bld=1;return}
  if(a==="bld0"){s.bld=0;return}
@@ -2082,7 +2109,7 @@ function studyH(){
  let h='<section><h2>Matières et formation</h2><ul style="columns:2">'+DOM.map(d=>'<li>'+d[1]+(s.c>=d[2]?"":" (à partir de "+d[2]+" %)")+'</li>').join("")+'</ul>';
  h+='<p class="mut">Formation : 20 énergie, une toutes les 2 semaines au plus.</p><button class="row" data-a="train"'+(can?"":" disabled")+'>Suivre une formation : '+money(trainCost())+', +2 % de compétence</button>'+annex(false)+'</section><div class="g3">';
  h+='<section><h2>Anglais · niveau '+(s.cv.en||"non évalué")+'</h2><p class="mut">Échelle A1 à C2. Test payant toutes les 4 semaines.</p>'+xb("eT",0,undefined,"Passer le test · 50 000 FCFA, 10 énergie",s.cash<50000||s.ap<10||s.day-s.cv.ew<4)+xb("eC",0,undefined,"Cours d’anglais · 30 000 FCFA, 15 énergie",s.cash<30000||s.ap<15)+'</section>';
- h+='<section><h2>Certifications</h2>'+(s.cv.cp?'<p class="mut">En préparation : '+CERT[s.cv.cp.i][0]+' (résultat semaine '+s.cv.cp.e+')</p>':"")+CERT.map((c,i)=>{const got=s.cv.ce.some(x=>x.i===i),okE=!c[3]||(s.cv.en&&LV.indexOf(s.cv.en)>=LV.indexOf(c[3]));return got?'<p style="margin:.2rem 0">✅ '+c[0]+'</p>':xb("ce",i,undefined,c[0]+' · '+money(c[1])+' · compétence '+c[2]+' %'+(c[3]?' · anglais '+c[3]:'')+' · 30 énergie',!!s.cv.cp||s.cash<c[1]||s.c<c[2]||!okE||s.ap<30)}).join("")+'</section></div>';
+ h+='<section><h2>Certifications</h2>'+(s.cv.cp?'<p class="mut">En préparation : '+CERT[s.cv.cp.i][0]+' (résultat semaine '+s.cv.cp.e+')</p>':"")+'<details style="margin:.3rem 0"><summary class="row">Choisir une certification ('+CERT.length+')</summary><div style="max-height:20rem;overflow-y:auto;-webkit-overflow-scrolling:touch">'+CERT.map((c,i)=>{const got=s.cv.ce.some(x=>x.i===i),okE=!c[3]||(s.cv.en&&LV.indexOf(s.cv.en)>=LV.indexOf(c[3]));return got?'<p style="margin:.2rem 0">✅ '+c[0]+'</p>':xb("ce",i,undefined,c[0]+' · '+money(c[1])+' · compétence '+c[2]+' %'+(c[3]?' · anglais '+c[3]:'')+' · 30 énergie',!!s.cv.cp||s.cash<c[1]||s.c<c[2]||!okE||s.ap<30)}).join("")+'</div></details></section></div>';
  if(s.ec)return h+'<section><h2>DECOFI</h2><p>Vous êtes expert-comptable.</p></section>';
  if(s.c>=70){
   h+='<section><h2>Le DECOFI</h2><p>'+(s.job>=0?"Vous pouvez vous présenter au DECOFI ou continuer à progresser dans le cabinet.":"Il faut un cabinet pour vous présenter au DECOFI.")+'</p><ul><li>Compétence : '+s.c.toFixed(1).replace(".",",")+' % sur 70 % requis</li><li>Dossiers traités : '+s.n+' sur 95 requis</li><li>Stage : '+s.stg+' semaines sur 50 requises</li><li>Frais : '+money(FEE)+' et 30 énergie</li></ul>';
@@ -2095,7 +2122,7 @@ function studyH(){
 function render(){
  toastTick();histSync();ctrShowIfNew();let h="";
  if(s.won){app.innerHTML=screen("Vous êtes expert-comptable !","Vous avez réussi le DECOFI à la semaine "+s.day+", après "+s.stg+" semaines de stage et "+s.n+" dossiers traités.","Recommencer une carrière","restart");return}
- if(s.out){app.innerHTML=screen("Carrière brisée","L’enveloppe acceptée a été découverte : vous êtes radié de la profession à la semaine "+s.day+".","Recommencer","restart");return}
+ if(s.out){app.innerHTML=screen("Carrière brisée","Trois défaites devant le juge ou une corruption découverte : vous êtes radié de la profession à la semaine "+s.day+".","Recommencer","restart");return}
  if(s.lose){app.innerHTML=screen(s.lose[0],s.lose[1],"Recommencer","restart");return}
  if(s.intro){app.innerHTML=screen("Félicitations, vous venez d’obtenir votre DESCOGEF !","Vous entrez dans un cabinet comme <b>expert-comptable stagiaire</b>. Le temps avance par semaines : vous avez <b>100 points d’énergie</b> à dépenser entre dossiers, formation, collègues, chef du cabinet, sorties et petits boulots. Votre <b>téléphone</b> reçoit vos messages, vos offres d’emploi et celles de la banque. Si le chef se fâche, il vous renvoie et vous devrez trouver un autre cabinet. Objectif : le DECOFI. Conditions : <b>70 % de compétence</b>, <b>50 semaines de stage</b> et <b>au moins 95 dossiers traités</b>. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction. Après le DECOFI, vous pourrez ouvrir votre propre cabinet. En attendant : certifications, tests d’anglais, conférences dans l’UEMOA et offres de cabinets à l’étranger (passeport et visa).","Entrer au cabinet","go");return}
  if(s.crea===1){app.innerHTML=crH();return}if(s.crea===2){app.innerHTML=lgH();return}if(s.ex){app.innerHTML=examHtml();return}if(s.bld){app.innerHTML=bldH();return}
@@ -2104,7 +2131,7 @@ function render(){
  if(s.tab===6)h+=homeH();else if(s.tab!==9)h+='<div class="stats">'
   +'<div><small>Stage</small><b>Année '+an+', sem. '+jr+'</b></div>'+bar("Énergie",s.ap,s.ap+" / 100")+bar("Compétence",s.c,s.c.toFixed(1).replace(".",",")+" %")
   +'<div><small>Trésorerie</small><b>'+money(s.cash)+'</b>'+(s.bk?'<small>Livret '+money(s.bk)+'</small>':'')+'</div>'+bar(oc("Chef du cabinet"),s.rep,s.rep+" %")+bar(oc("Collègues"),s.rel,s.rel+" %")+bar("Moral",s.md,s.md+" %")+'<div><small>Dossiers traités</small><b>'+s.n+'</b></div></div>';
- if(s.ev==="pal")h+=palH();if(s.ev==="fr")h+=frH();
+ if(s.ev==="pal")h+=palH();if(s.ev==="fr")h+=frH();if(s.ev==="tr")h+=trH();
  if(s.ev==="cor")h+='<section><h2>Décision</h2><p>Un client vous glisse une enveloppe de 400 000 FCFA pour « faciliter » la présentation de ses comptes.</p><button class="opt" data-a="cor1">Accepter l’enveloppe</button><button class="opt" data-a="cor0">Refuser</button></section>';
  h+=tabsH();
  if(s.tab===6)h+=ambH();
@@ -2140,6 +2167,8 @@ app.addEventListener("click",ev=>{
  if(a==="go"){s.intro=false;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
  else if(XB.indexOf(a)>=0)xz(a,k,g);
  else if(XA.indexOf(a)>=0)xa(a,k,g);
+ else if(a==="lw")lawyer(k);
+ else if(a==="lf")lawFav(k);
  else if(a==="open")s.cur=k;
  else if(a==="back")s.cur=-1;
  else if(a==="ans")ans(k);
