@@ -2686,9 +2686,14 @@ function render(){try{ensureFamily()}catch(e){}
   const canD=canDelegate(),tgs=canD?delegateTargets():[];
   h+='<section><h2>Dossier '+(s.cur+1)+'</h2>'+qHtml(q,"ans");
   if(q.a<0&&canD&&tgs.length&&!s.ev){
-   h+='<div style="margin-top:.75rem;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)">';
-   h+='<p class="mut" style="margin:0 0 .35rem">Déléguer ce dossier (selon votre grade) :</p>';
-   h+='<div class="chips">'+tgs.slice(0,6).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+s.cur+'">→ '+esc(tg.n)+'</button>').join("")+'</div>';
+   h+='<div style="margin-top:.75rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)">';
+   h+='<p class="mut" style="margin:0 0 .4rem">Déléguer ce dossier (selon votre grade)</p>';
+   h+='<label class="mut" style="display:block;margin-bottom:.25rem">Choisir la personne</label>';
+   h+='<select id="dlgSel" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-bottom:.45rem">';
+   h+='<option value="">— Sélectionner —</option>';
+   tgs.forEach((tg,j)=>{h+='<option value="'+j+'">'+esc(tg.n)+(tg.own?' (équipe)':' (collègue)')+'</option>'});
+   h+='</select>';
+   h+='<button class="btn" data-a="dlggo" data-k="'+s.cur+'">Déléguer le dossier</button>';
    h+='</div>';
   }
   h+=(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="back">Retour aux dossiers</button>':'<button class="row" style="margin-top:.5rem" data-a="back">Revenir aux dossiers sans répondre</button>')+'</section>';
@@ -2697,9 +2702,6 @@ function render(){try{ensureFamily()}catch(e){}
   const canD=canDelegate(),tgs=canD?delegateTargets():[];
   s.tk.forEach((t,i)=>{
    h+='<button class="row" data-a="open" data-k="'+i+'"'+(t.done||s.ap<EN[t.q.l-1]||s.ev?" disabled":"")+'>Dossier '+(i+1)+' : '+dn(t.q.d)+' (niveau '+t.q.l+') — '+(t.done?(t.dlg?"délégué à "+esc(t.dlg)+" · ":"")+(t.q.a===t.q.c?"réussi":"raté"):EN[t.q.l-1]+" énergie")+'</button>';
-   if(!t.done&&canD&&tgs.length&&!s.ev){
-    h+='<div class="chips" style="margin:.15rem 0 .4rem">'+tgs.slice(0,4).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+i+'">Déléguer → '+esc(tg.n)+'</button>').join("")+'</div>';
-   }
   });
   if(!canD&&s.job>=0&&!s.own)h+='<p class="mut">Stagiaire : vous devez traiter vos dossiers vous-même (délégation à partir de Collaborateur).</p>';
 
@@ -2733,6 +2735,11 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="ans")ans(k);
  else if(a==="msn"){msnAct(+k===1);}
  else if(a==="dlg"){doDelegate(+g,k);}
+ else if(a==="dlggo"){
+  const sel=document.getElementById("dlgSel");
+  if(!sel||sel.value===""){note("choisissez d’abord la personne à qui déléguer.");return}
+  doDelegate(+sel.value,k);
+ }
  else if(a==="next")nextWeek();
  else if(a==="train")train();
  else if(a==="act")act(g,k);
