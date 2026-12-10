@@ -10,12 +10,12 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Mon Expert by 4rl</title>
+<title>Expert-comptable stagiaire</title>
 <script>
 window.CABINET_CONFIG={
  url:"https://jkkwhabobkhhejwrbzox.supabase.co",
  key:"sb_publishable_111jRsvS29AfalqSzDWdjw_Naawii9x",
- mail:"4rlstudios@gmail.com"
+ mail:"aynsxpp21@gmail.com"
 };
 </script>
 <style>
@@ -133,6 +133,18 @@ section{padding:.85rem;margin-bottom:.7rem}
 .rtm{position:fixed;top:calc(env(safe-area-inset-top,0px) + .5rem);right:.6rem;z-index:80;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-weight:700;pointer-events:none}.rtm.low{background:#b3261e;color:#fff;border-color:#b3261e}
 .pav .ini{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-weight:700;color:#555}
 .ph-t{max-height:11rem;overflow-y:auto;-webkit-overflow-scrolling:touch;white-space:pre-wrap;word-break:break-word}.tg{background:#b3261e;color:#fff;border-radius:.3rem;padding:0 .35rem;font-size:.7rem;font-style:normal;font-weight:700;margin-left:.3rem;vertical-align:middle}
+.mdl{font-size:1.55rem;line-height:1}
+.ph-r.g1{border-color:#d4af37;background:linear-gradient(90deg,rgba(212,175,55,.22),transparent)}
+.ph-r.g2{border-color:#a8a9ad;background:linear-gradient(90deg,rgba(168,169,173,.25),transparent)}
+.ph-r.g3{border-color:#cd7f32;background:linear-gradient(90deg,rgba(205,127,50,.22),transparent)}
+.pod{display:flex;align-items:flex-end;justify-content:center;gap:.4rem;margin:.4rem 0 .7rem}
+.pod>div{flex:1;min-width:0;text-align:center;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .2rem;background:var(--card)}
+.pod .p1{padding-bottom:1.2rem;border-color:#d4af37;box-shadow:0 0 0 2px rgba(212,175,55,.25)}
+.pod .p2{padding-bottom:.7rem;border-color:#a8a9ad}
+.pod .p3{border-color:#cd7f32}
+.pod .mdl{font-size:2rem}
+.tuic{font-size:3rem;text-align:center;line-height:1.1;margin:.2rem 0}
+.tul{margin:.4rem 0;padding-left:1.1rem}.tul li{margin:.4rem 0}
 </style>
 </head>
 <body>
@@ -489,7 +501,7 @@ let s=load()||fresh();
 if(s.own)CAB[11]=ownCab();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(x){}cloudDirty()}
 /* ===== COMPTE EN LIGNE + SAUVEGARDE CLOUD + SUPPORT ===== */
-const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"4rlstudios@gmail.com";
+const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"aynsxpp21@gmail.com";
 const ON=/^https:\/\/\S+$/.test(CF.url||"")&&(CF.key||"").length>20;
 const AK="cabinet-acct-v1",LK="cabinet-linked-v1";
 const ov=document.getElementById("ov");
@@ -615,7 +627,7 @@ function mailHref(){
 function supportBlock(){
  const note=h("p",{class:"mut",role:"status",text:""});
  return h("section",{},[
-  h("h2",{text:"Contact, support et suggestions"}),
+  h("h2",{text:"Contact, support et suggestions"}),h("button",{type:"button",class:"ovbtn alt",text:"📖 Revoir le tutoriel",on:{click:()=>showTuto(0)}}),
   h("p",{class:"mut",text:"Un souci, une idée, un bug ? Écrivez-moi, je lis tous les messages."}),
   h("a",{class:"ovbtn",href:mailHref(),text:"✉ Écrire un e-mail"}),
   h("p",{class:"mut",style:"margin:.3rem 0"},["Adresse : ",h("b",{text:MAIL,style:"user-select:all"})]),
@@ -657,7 +669,7 @@ function showAuth(mode,msg,good){
   fp=field("ac_pw","Mot de passe (6 caractères minimum)",{type:"password",autocomplete:"new-password",required:true});
   fq=field("ac_pw2","Confirmer le mot de passe",{type:"password",autocomplete:"new-password",required:true});
   pws.push(fp.i,fq.i);
-  f.append(fn.n,fe.n,fp.n,fq.n,pwToggle(pws),h("p",{class:"mut",text:"Avec un e-mail ou un nom, vous pourrez retrouver votre partie sur n’importe quel téléphone."}));
+  f.append(fn.n,fe.n,fp.n,fq.n,pwToggle(pws),h("p",{class:"mut",text:"Avec un e-mail ou un nom, vous pourrez retrouver votre partie sur n’importe quel téléphone. Attention : il n’y a pas de récupération de mot de passe, notez-le bien."}));
  }
  const btn=h("button",{type:"submit",class:"ovbtn",text:sg?"Créer mon compte et jouer":"Se connecter"});
  f.append(msgEl,btn);
@@ -694,7 +706,7 @@ function showAuth(mode,msg,good){
   hideOv();setSt(AC.d?"pending":"ok");render();loadNews(true);
   if(AC.d)push();
  });
- showOv([h("h1",{text:"Mon Expert by 4rl"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
+ showOv([h("h1",{text:"Expert-comptable stagiaire"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
 }
 
 function showForgot(em0){
@@ -888,10 +900,18 @@ function clsLoad(){
   if(s.ph&&s.ph.a==="cls")render();
  });
 }
+const MEDAL={1:["🥇","or","1re place"],2:["🥈","argent","2e place"],3:["🥉","bronze","3e place"]};
+function rk(r){const m=MEDAL[r];return m?'<span class="mdl" role="img" aria-label="'+m[2]+' : médaille d’'+(r===3?"bronze":m[1])+'">'+m[0]+'</span>':(r?"n°"+r:"")}
+function podH(R){
+ if(!R||!R.length)return"";
+ const T=R.filter(p=>p.r>=1&&p.r<=3);if(!T.length)return"";
+ const c=p=>{const e=AC&&p.n===AC.n,q=e?{a:s.ch}:prof(p),a2=q.a?avHtml(q.a,56):'<span class="ini">'+esc((p.n||"?").charAt(0).toUpperCase())+'</span>';
+  return'<div class="p'+p.r+'"><div>'+rk(p.r)+'</div><span class="pav" style="display:block;margin:.2rem auto">'+a2+'</span><b style="font-size:.85rem">'+esc(p.n)+(e?" (vous)":"")+'</b><br><small>'+money(e?wealth():p.w)+'</small></div>'};
+ return'<div class="pod">'+[2,1,3].map(r=>T.find(p=>p.r===r)).filter(Boolean).map(c).join("")+'</div>'}
 function pRow(p,i,src){
  const e=AC&&p.n===AC.n,q=e?{a:s.ch,g:GT[Math.max(0,Math.min(5,s.ec?5:(s.gr||0)))]||"",em:(jobPlace()||{}).n||""}:prof(p);
  const av2=q.a?avHtml(q.a,40):'<span class="ini">'+esc((p.n||"?").charAt(0).toUpperCase())+'</span>';
- return'<button class="row ph-r" data-a="clsp" data-g="'+src+'" data-k="'+i+'"><span class="rkn">'+(p.r?"n°"+p.r:"")+'</span><span class="pav">'+av2+'</span><span style="flex:1;min-width:0"><b>'+esc(p.n)+(e?" (vous)":"")+'</b><br><small class="mut">'+esc(q.g||"")+(q.em?" · "+esc(q.em):"")+'</small></span><span><b>'+money(e?wealth():p.w)+'</b></span></button>';
+ return'<button class="row ph-r'+(p.r>=1&&p.r<=3?" g"+p.r:"")+'" data-a="clsp" data-g="'+src+'" data-k="'+i+'"><span class="rkn">'+rk(p.r)+'</span><span class="pav">'+av2+'</span><span style="flex:1;min-width:0"><b>'+esc(p.n)+(e?" (vous)":"")+'</b><br><small class="mut">'+esc(q.g||"")+(q.em?" · "+esc(q.em):"")+'</small></span><span><b>'+money(e?wealth():p.w)+'</b></span></button>';
 }
 function clsH(){
  const mine='<section><b>Votre argent</b><br>En poche : <b>'+money(s.cash)+'</b><br>Livret : <b>'+money(s.bk||0)+'</b><br>Patrimoine total : <b>'+money(wealth())+'</b></section>';
@@ -908,10 +928,10 @@ function clsH2(){
  }
  let h=tabs;
  if(CLS.tab===0){
-  h+='<p class="mut">Patrimoine = argent en poche + épargne + dépôts − crédit + valeur de votre cabinet. Vous : <b>'+money(wealth())+'</b>'+(CLS.me&&CLS.me.r?' · votre rang : <b>n° '+CLS.me.r+'</b>':"")+'.</p>';
+  h+='<p class="mut">Patrimoine = argent en poche + épargne + dépôts − crédit + valeur de votre cabinet. Vous : <b>'+money(wealth())+'</b>'+(CLS.me&&CLS.me.r?' · votre rang : <b>'+(MEDAL[CLS.me.r]?MEDAL[CLS.me.r][0]+' ':'')+'n° '+CLS.me.r+'</b>':"")+'.</p>';
   if(CLS.err)h+='<p class="ovmsg">'+esc(CLS.err)+'</p>';
   else if(CLS.rows===null)h+='<p class="mut">Chargement…</p>';
-  else h+=CLS.rows.length?CLS.rows.map((p,i)=>pRow(p,i,"t")).join(""):'<p class="mut">Aucun joueur pour l’instant.</p>';
+  else h+=podH(CLS.rows)+(CLS.rows.length?CLS.rows.map((p,i)=>pRow(p,i,"t")).join(""):'<p class="mut">Aucun joueur pour l’instant.</p>');
   h+=pbt("clsr",0,0,"Actualiser",CLS.ld)+'<p class="mut" style="margin:.3rem 0">'+(CLS.me&&CLS.me.v===false?"Vous êtes masqué du classement.":"Votre nom apparaît dans le classement.")+'</p>'+pbt("clsv",0,0,CLS.me&&CLS.me.v===false?"M’afficher dans le classement":"Me masquer du classement",CLS.ld);
  }else{
   h+='<p class="mut">Tapez le nom du joueur recherché (2 lettres minimum).</p><input id="cls_q" type="text" value="'+esc(CLS.q)+'" autocomplete="off" autocapitalize="none" style="width:100%;font-size:16px;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-bottom:.4rem">'+pbt("clsq",0,0,"Rechercher",CLS.ld);
@@ -946,7 +966,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1827,7 +1847,7 @@ function ctcH(){
   return h;
  }
  let h=ctAllBtn();
- if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vos contacts.</p>'}
+ if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vous : expert-comptable stagiaire, au bas de l’organigramme.</p>'}
  else h+='<h3>Cabinet</h3><p class="mut">Sans cabinet : ni chef ni collègues. Cherchez un poste dans Emplois.</p>';
  h+='<h3>Famille</h3>';s.ct.forEach((c,i)=>{if(c.g==="Famille")h+=ctRow(c,i)});
  h+='<h3>Amis</h3>';s.ct.forEach((c,i)=>{if(c.g==="Ami")h+=ctRow(c,i)});
@@ -1950,13 +1970,58 @@ function lifeH(){
 function ambH(){
  return'<section><h2>Après le travail</h2><div class="g">'+s.vie.am.map(i=>row("m",i,AMB[i][0],AMB[i][1],AMB[i][2])).join("")+'</div><p class="mut">Les sorties redonnent du moral. Transport inclus.</p></section>';
 }
+/* --- tutoriel pour les nouveaux joueurs --- */
+const TUTO=[
+["🎓","Bienvenue au cabinet",["Vous êtes expert-comptable stagiaire. Votre but : progresser, réussir le DECOFI, ouvrir votre propre cabinet et bâtir votre fortune.","Le temps passe par semaines : chaque semaine est une série de choix.","Ce tutoriel se rouvre à tout moment : bouton « 📖 Tutoriel » de l’accueil, ou menu du compte."]],
+["⚡","La semaine et l’énergie",["Chaque semaine, vous disposez de 100 points d’énergie : dossiers, formations, petits boulots, sorties, tout en consomme.","Plus d’énergie ? Il ne reste qu’à appuyer sur « Semaine suivante » (bouton orange).","Une partie de l’énergie revient chaque semaine, selon votre nourriture. Un bon moral aide aussi."]],
+["📁","Les dossiers",["Chaque dossier est une question chronométrée : 20 à 40 secondes selon le niveau (20 secondes de plus pour un calcul). Temps écoulé = réponse fausse.","Réussir fait monter votre compétence et plaît à votre chef ; échouer la fait baisser.","Un dossier coûte 6, 10 ou 15 énergie selon son niveau. Plus votre compétence monte, plus de matières s’ouvrent : droit, fiscalité, audit, IFRS…"]],
+["📊","Vos jauges",["Compétence : votre niveau global. Elle ouvre les promotions, les offres et le DECOFI.","Chef et collègues : de bonnes relations vous apportent aide, promotions et contacts ; de mauvaises vous desservent auprès du patron.","Moral : trop bas, vous progressez moins vite. Pensez à vous détendre."]],
+["💰","Argent et charges",["Le compte courant reçoit votre salaire et paie vos dépenses. Le livret (application Banque) rapporte des intérêts chaque semaine.","Chaque semaine, vos charges sont prélevées : loyer, internet, eau, électricité, nourriture, transport. Elles dépendent de votre modèle de vie (onglet Perso).","Trois semaines d’impayés d’affilée : vous perdez votre logement et votre stage."]],
+["📱","Le téléphone",["Le bouton TÉLÉPHONE ouvre vos applications : Contacts, Messages, Banque, Offres et emploi, Activité, Perso, Carrière, Classement, Patrimoine, Amis, Journal, Carnet d’adresses.","Les pastilles indiquent les messages et notifications non lus.","Beaucoup d’événements se règlent depuis le téléphone : répondez-y, ils changent votre partie."]],
+["👥","Relations et famille",["Dans Contacts, écrivez, appelez, prenez des nouvelles (une action par contact et par semaine) pour entretenir la relation.","Sans nouvelles, une relation s’affaiblit. Vos proches peuvent vous demander de l’argent : vous choisissez le montant.","Une relation solide vous permet aussi de demander un prêt."]],
+["💼","Emploi et carrière",["Dans « Offres et emploi », postulez dans des cabinets d’ici ou d’ailleurs (passeport et visa pour l’étranger).","Les promotions arrivent quand votre compétence et l’appréciation du chef suffisent. Vous pouvez aussi négocier votre salaire, surtout après une conférence.","En quittant un cabinet en bons termes, vous gardez vos meilleurs contacts."]],
+["📚","Études et certifications",["L’onglet Études propose des formations qui font monter votre compétence.","Testez votre anglais (A1 à C2) : certains postes l’exigent.","Les certifications coûtent cher mais ouvrent des postes mieux payés."]],
+["🎯","Le DECOFI",["Conditions : 70 % de compétence, 50 semaines de stage et au moins 95 dossiers traités.","Épreuves chronométrées : 20 questions et 2 rédactions. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction.","Une fois admis : ouvrez votre cabinet, recrutez, décrochez des marchés, associez-vous."]],
+["⚖️","Fraudes et avocats",["Des propositions tentantes arrivent parfois : le gain et le risque sont affichés. Accepter peut vous enrichir… ou vous envoyer devant le juge.","Un bon avocat augmente vos chances ; ses honoraires dépendent de sa compétence. Perdre : un tiers de votre patrimoine est saisi, et trois défaites mènent à la radiation.","Refuser est toujours sans risque."]],
+["🏆","Classement et amis",["Votre patrimoine (argent, épargne, biens, cabinet) vous place dans le classement des joueurs.","🥇 Or pour le 1er, 🥈 argent pour le 2e, 🥉 bronze pour le 3e : le podium s’affiche en haut du classement.","Avec vos amis, vous discutez, vous recevez leurs messages et vous pouvez leur envoyer de l’argent."]],
+["💾","Compte et sauvegarde",["Créez un compte pour sauvegarder votre partie en ligne et jouer sur plusieurs appareils. Sans compte, elle reste sur cet appareil.","Le menu du compte permet de changer le mot de passe, de se déconnecter et de contacter le support."]],
+["✅","Vos premiers pas",["1. Ouvrez DOSSIERS et traitez quelques dossiers.","2. Passez à la semaine suivante, puis ouvrez le TÉLÉPHONE et lisez vos messages.","3. Entretenez un contact, puis visez 12 % de compétence pour votre première promotion.","Bonne chance, futur expert-comptable !"]]];
+var TU={sh:0};
+function showTuto(i){
+ const N=TUTO.length;i=Math.max(0,Math.min(N-1,i|0));const st=TUTO[i],last=i===N-1;
+ const fin=()=>{s.tu=1;save();hideOv();render()};
+ showOv([
+  h("div",{class:"tuic",text:st[0],"aria-hidden":"true"}),
+  h("h1",{text:st[1],style:"text-align:center"}),
+  h("div",{class:"bar"},[h("u",{style:"width:"+Math.round((i+1)/N*100)+"%"})]),
+  h("p",{class:"mut",role:"status",text:"Étape "+(i+1)+" sur "+N}),
+  h("ul",{class:"tul"},st[2].map(x=>h("li",{text:x}))),
+  h("button",{type:"button",class:"ovbtn",text:last?"Terminer":"Suivant",on:{click:()=>last?fin():showTuto(i+1)}}),
+  i>0?h("button",{type:"button",class:"ovbtn alt",text:"Précédent",on:{click:()=>showTuto(i-1)}}):null,
+  last?null:h("button",{type:"button",class:"ovbtn alt",text:"Passer le tutoriel",on:{click:fin}})]);
+}
+function tutoCheck(){
+ if(TU.sh||!s||s.intro||s.crea||s.bld||s.ex||s.tu||s.day>2||s.n>0||!ov.hidden)return;
+ TU.sh=1;setTimeout(()=>{if(ov.hidden&&!s.tu)showTuto(0)},500);
+}
+function firstH(){
+ const I=[["Traiter 3 dossiers",s.n>=3],["Passer 3 semaines",s.day>=4],["Atteindre 12 % de compétence",s.c>=12],["Passer le test d’anglais",!!(s.cv&&s.cv.en)]];
+ if(ON)I.push(["Créer un compte pour sauvegarder en ligne",!!AC]);
+ const ok=I.filter(x=>x[1]).length,show=!s.tu2&&s.day<=60&&ok<I.length;
+ return(show?'<section><h2>✅ Premiers pas ('+ok+'/'+I.length+')</h2>'+I.map(x=>'<div>'+(x[1]?"✅ ":"⬜ ")+x[0]+'</div>').join("")+pbt("tuto2",0,0,"Masquer cette liste",false)+'</section>':"")+pbt("tuto",0,0,"📖 Tutoriel : comprendre le jeu",false);
+}
+function tutoAct(a){
+ if(a==="tuto"){showTuto(0);return true}
+ if(a==="tuto2"){s.tu2=1;save();render();return true}
+ return false;
+}
 function homeH(){
  const an=Math.floor((s.day-1)/52)+1,jr=(s.day-1)%52+1,J=s.job>=0?CAB[s.job]:null,u=unread();
  const pill=(a,k,l,bg)=>'<button class="pill" style="background:'+bg+'" data-a="'+a+'" data-k="'+k+'"'+(a==="next"&&(s.cur>=0||s.ev)?" disabled":"")+'>'+l+'</button>';
  return newsH()+'<div style="display:flex;justify-content:space-between;font-weight:700"><span>Année '+an+' · sem. '+jr+'</span><span>'+money(s.cash)+(s.bk?' · livret '+money(s.bk):'')+'</span></div><div style="display:flex;gap:.8rem;align-items:center;margin:.4rem 0;flex-wrap:wrap"><div style="text-align:center;flex:none;margin:0 auto">'+av(s.ch,0,150)+'<div class="mut">'+pn()+' · '+s.n+' dossiers</div><div class="mut">'+(J?J.n:"Sans cabinet")+" · "+GT[s.gr||0]+'</div></div><div style="flex:1;min-width:14rem">'
  +barH("Compétence",s.c,s.c.toFixed(1).replace(".",",")+" %")+barH("Énergie",s.ap,s.ap+" / 100")+barH(J?oc("Chef du cabinet"):"Chef du cabinet (aucun)",s.rep,s.rep+" %")+barH(oc("Collègues"),s.rel,s.rel+" %")+barH("Moral",s.md,s.md+" %")+'</div></div>'
  +'<section style="text-align:center"><small class="mut">ACTUALITÉ</small><p style="margin:.2rem 0">'+(s.ev?"Une situation attend votre décision.":s.log[0]||"Bienvenue au cabinet.")+'</p></section>'
- +'<div class="g2">'+pill("tab",0,"DOSSIERS","#6a3d9a")+pill("tab",9,"TÉLÉPHONE"+(u?" ("+u+")":""),"#2a6f97")+pill("tab",3,"ÉTUDES","#1f7a4d")+pill("tab",5,"PERSO","#8e3b6e")+pill("tab",10,"CARRIÈRE","#7a5c1e")+(s.own?pill("tab",11,"MON CABINET","#2f6b5e"):"")+pill("next",0,"SEMAINE SUIVANTE","#e0701a")+'</div>';
+ +'<div class="g2">'+pill("tab",0,"DOSSIERS","#6a3d9a")+pill("tab",9,"TÉLÉPHONE"+(u?" ("+u+")":""),"#2a6f97")+pill("tab",3,"ÉTUDES","#1f7a4d")+pill("tab",5,"PERSO","#8e3b6e")+pill("tab",10,"CARRIÈRE","#7a5c1e")+(s.own?pill("tab",11,"MON CABINET","#2f6b5e"):"")+pill("next",0,"SEMAINE SUIVANTE","#e0701a")+'</div>'+firstH();
 }
 function mkRs(){return{co:COMP[rnd(COMP.length)],n:DGN[rnd(DGN.length)],t:["DG","DAF","Directeur administratif"][rnd(3)],r:15+rnd(25),z:rnd(3)}}
 function mkEx(){return{n:EXN[rnd(EXN.length)],sp:["audit","fiscalité","conseil","paie"][rnd(4)],r:15+rnd(25)}}
@@ -2159,7 +2224,7 @@ app.addEventListener("click",ev=>{
  const a=t.dataset.a,g=t.dataset.g,k=+t.dataset.k;
  if(a==="acct"){showAcct();return}
  if(clsAct(a,g,k))return;
- if(amiAct(a,g,k))return;
+ if(tutoAct(a)||amiAct(a,g,k))return;
  if(patAct(a,g,k)){save();render();return}
  if(a==="nwsok"){s.nws=(s.nws||[]).concat([g]).slice(-40);save();render();return}
  if(a==="ctr"){showContract();return}
@@ -2212,6 +2277,7 @@ app.addEventListener("click",ev=>{
  render();
 });
 app.addEventListener("input",e=>{if(e.target.id==="cn"){s.nm0=e.target.value;save()}if(/^am\d+$/.test(e.target.id)){s.ph.amv=s.ph.amv||{};s.ph.amv[e.target.id.slice(2)]=e.target.value}if(e.target.id==="aq")s.ph.aq=e.target.value;if(e.target.id==="ng")s.ph.ng=e.target.value;if(e.target.id==="nm"||e.target.id==="ln"){s.ch[e.target.id]=e.target.value;s.nmErr=0;save();const b=app.querySelector&&app.querySelector("#nx");if(b)b.disabled=!nmOk()}if(e.target.id==="bkm")s.ph.bkm=e.target.value;});
+const __r0=render;render=function(){__r0();tutoCheck()};
 boot();
 })();
 </script>
