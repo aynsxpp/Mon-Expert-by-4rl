@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 1.13)
+# Cabinet : guide d'installation (version 1.14)
 
 ## Contenu du dossier
 
@@ -28,7 +28,7 @@ Les fichiers `.sql` peuvent rester dans le dépôt, ils ne sont pas utilisés pa
 ## Activer l'e-mail « mot de passe oublié » (Brevo, gratuit, 300 e-mails par jour)
 
 1. Créez un compte gratuit sur **brevo.com**.
-2. Dans Brevo, ajoutez et **vérifiez** l'adresse expéditrice (par exemple aynsxpp21@gmail.com : Brevo envoie un e-mail de confirmation).
+2. Dans Brevo, ajoutez et **vérifiez** l'adresse expéditrice (par exemple 4rlstudios@gmail.com : Brevo envoie un e-mail de confirmation).
 3. Dans Brevo, créez une **clé API** (menu SMTP & API) et copiez-la.
 4. Dans Supabase → **Table Editor** → table `app_config` → **Insert row**, deux lignes :
    - `brevo_key` = votre clé API
@@ -84,7 +84,7 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Certifications** : 32 au total, en liste déroulante.
 - **Début de partie** : simple choix du mode de vie (plus de ville ni de kilomètres).
 
-## Nouveautés de la version 1.13
+## Nouveautés de la version 1.14
 
 - **Tutoriel pour les nouveaux** : 14 étapes (semaine et énergie, dossiers, jauges, argent, téléphone, relations, emploi, études, DECOFI, fraudes et avocats, classement, compte, premiers pas). Il s'ouvre tout seul au début d'une nouvelle partie (seulement pour un joueur qui n'a encore traité aucun dossier) et se rouvre avec le bouton « 📖 Tutoriel » de l'accueil ou depuis le menu du compte. L'étape est mémorisée dans la sauvegarde : un joueur qui a terminé ou passé le tutoriel ne le revoit pas sur un autre appareil.
 - **Premiers pas** : une liste d'objectifs sur l'accueil (3 dossiers, 3 semaines, 12 % de compétence, test d'anglais, compte en ligne), masquable.

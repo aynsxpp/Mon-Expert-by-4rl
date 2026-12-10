@@ -1,12 +1,12 @@
 {
- "name": "Expert-comptable stagiaire",
- "short_name": "Cabinet",
+ "name": "Mon Expert by 4RL",
+ "short_name": "Mon Expert",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#fefefe",
- "theme_color": "#fefefe",
+ "background_color": "#1a0a4e",
+ "theme_color": "#2b1b8a",
  "icons": [
   {
    "src": "icon-192.png",

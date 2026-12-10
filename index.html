@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cabinet">
-<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="Mon Expert">
+<meta name="theme-color" content="#2b1b8a">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Expert-comptable stagiaire</title>
+<title>Mon Expert by 4RL</title>
 <script>
 window.CABINET_CONFIG={
  url:"https://jkkwhabobkhhejwrbzox.supabase.co",
  key:"sb_publishable_111jRsvS29AfalqSzDWdjw_Naawii9x",
- mail:"aynsxpp21@gmail.com"
+ mail:"4rlstudios@gmail.com"
 };
 </script>
 <style>
@@ -590,7 +590,7 @@ let s=load()||fresh();
 if(s.own)CAB[11]=ownCab();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(x){}cloudDirty()}
 /* ===== COMPTE EN LIGNE + SAUVEGARDE CLOUD + SUPPORT ===== */
-const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"aynsxpp21@gmail.com";
+const CF=window.CABINET_CONFIG||{},MAIL=CF.mail||"4rlstudios@gmail.com";
 const ON=/^https:\/\/\S+$/.test(CF.url||"")&&(CF.key||"").length>20;
 const AK="cabinet-acct-v1",LK="cabinet-linked-v1";
 const ov=document.getElementById("ov");
@@ -1074,7 +1074,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u26",t:"Mise à jour 1.14 : Mon Expert by 4RL",l:["Identité : Mon Expert by 4RL, logo 4RL, support 4rlstudios@gmail.com.","Offres d’emploi : Voir le contrat (signer / négocier / plus tard) ou Refuser — vous n’êtes embauché qu’en signant. Délai d’expiration.","Papa apparaît dans Contacts (même sur une ancienne partie).","Envoi d’argent aux amis : messages d’erreur plus clairs, connexion requise.","Messages d’amis réels aussi dans les notifications.","Tutoriel mis à jour avec tous les systèmes récents."]},{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1234,6 +1234,13 @@ function ctrOffer(){
 function ctrSal(){return Math.round(sal())}
 function ctrAvW(){return s.ctr?s.ctr.av.reduce((a,x)=>a+x[1],0):0}
 function ctrWeek(){
+ // Offre / contrat non signé expiré
+ if(s.ctr&&s.ctr.st===0&&s.ctr.pendingJob!=null&&s.ctr.exp&&s.day>s.ctr.exp){
+  note("l’offre chez "+(s.ctr.e||"le cabinet")+" a expiré (délai dépassé).");
+  ntf("job",s.ctr.e||"Cabinet","Votre délai pour répondre à l’offre est dépassé. L’offre est annulée.");
+  s.ctr=null;
+ }
+
  const c=s.ctr;if(!c||s.job<0||s.own)return;
  const J=CAB[s.job];
  if(c.st===2&&s.day>=c.rd){
@@ -1263,7 +1270,7 @@ function showContract(){
  const art=(t,x)=>h("div",{style:"margin:.5rem 0"},[h("b",{text:t}),h("p",{style:"margin:.15rem 0",text:x})]);
  const m=h("p",{class:"ovmsg",role:"alert",text:""});
  const btns=[];
- if(c.st===0)btns.push(h("button",{type:"button",class:"ovbtn",text:"Signer le contrat",on:{click:()=>{c.st=1;c.signed=s.day;note("contrat de travail signé : "+c.t+" chez "+c.e+".");ntf("jrn","Contrat","Vous avez signé votre "+c.t+" de collaborateur chez "+c.e+".");save();hideOv();render()}}}));
+ if(c.st===0)btns.push(h("button",{type:"button",class:"ovbtn",text:"Signer le contrat",on:{click:()=>{c.st=1;c.signed=s.day;if(c.pendingJob!=null&&s.job!==c.pendingJob){setJob(c.pendingJob);c.pendingJob=null;}note("contrat de travail signé : "+c.t+" chez "+c.e+".");ntf("jrn","Contrat","Vous avez signé votre "+c.t+" chez "+c.e+".");save();hideOv();render()}}}));
  if(c.st===0&&!c.nego)btns.push(h("button",{type:"button",class:"ovbtn alt",text:"Négocier le salaire (réponse dans quelques jours)",on:{click:()=>{c.st=2;c.rd=s.day+1+rnd(2);note("vous demandez une revalorisation du salaire : la réponse arrivera dans quelques jours.");save();hideOv();render()}}}));
  if(c.st===2)btns.push(h("p",{class:"mut",text:"Votre demande de négociation est en cours d’examen. Vous recevrez la réponse par message dans quelques jours."}));
  btns.push(h("button",{type:"button",class:"ovbtn alt",text:c.st===1?"Fermer":"Décider plus tard",on:{click:()=>{hideOv();render()}}}));
@@ -1459,6 +1466,8 @@ function showChat(name){
 
 /* --- réception : messages des amis et argent reçu --- */
 function showSend(name){
+ if(!ON){alert("L’envoi d’argent nécessite la version en ligne.");return}
+ if(!AC||!AC.t){alert("Connectez-vous pour envoyer de l’argent à un ami.");return}
  const amt=h("input",{type:"number",inputmode:"numeric",min:"1000",max:"50000000",placeholder:"Montant en FCFA",style:"width:100%;font-size:16px;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink)"});
  const nt=h("input",{type:"text",maxlength:"140",placeholder:"Message (facultatif)",style:"width:100%;font-size:16px;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-top:.4rem"});
  const err=h("p",{class:"ovmsg",role:"alert",text:""});
@@ -1466,14 +1475,21 @@ function showSend(name){
   const a=Math.round(+amt.value);
   if(!(a>=1000&&a<=50000000)){err.textContent="Montant de 1 000 à 50 000 000 FCFA.";return}
   if(a>s.cash+s.bk){err.textContent="Fonds insuffisants (courant "+money(s.cash)+" + livret "+money(s.bk)+").";return}
-  go.disabled=true;err.textContent="Envoi…";
-  let left=a;const fromCash=Math.min(left,s.cash);s.cash-=fromCash;left-=fromCash;const fromBk=left;if(left>0)s.bk-=left;save();
-  rpc("money_send",{p_token:AC.t,p_to:name,p_amount:a,p_note:nt.value.trim()}).then(r=>{
-   if(r.ok){note("vous envoyez "+money(a)+" à "+name+".");hideOv();render()}
-   else{s.cash+=fromCash;s.bk+=fromBk;save();go.disabled=false;err.textContent=r.error==="invalid_token"?"Session expirée.":r.error==="not_friends"?"Vous n’êtes pas amis.":r.error==="bad_amount"?"Montant refusé.":r.error==="limit"?"Limite de 100 000 000 FCFA par jour atteinte.":errMsg(r);render()}
-  });
+  if(!AC||!AC.t){err.textContent="Session expirée : reconnectez-vous.";return}
+  go.disabled=true;err.textContent="Envoi en cours…";
+  const cashBefore=s.cash,bkBefore=s.bk;
+  let left=a;const fromCash=Math.min(left,s.cash);s.cash-=fromCash;left-=fromCash;const fromBk=left;if(left>0)s.bk-=left;save();lim();
+  rpc("money_send",{p_token:AC.t,p_to:name,p_amount:a,p_note:(nt.value||"").trim()}).then(r=>{
+   if(r&&r.ok){note("vous envoyez "+money(a)+" à "+name+".");ntf("ami","Amis","Vous avez envoyé "+money(a)+" à "+name+".");hideOv();render()}
+   else{
+    s.cash=cashBefore;s.bk=bkBefore;save();go.disabled=false;
+    const e=(r&&r.error)||"";
+    err.textContent=e==="invalid_token"?"Session expirée : reconnectez-vous.":e==="not_friends"?"Vous n’êtes plus amis avec ce joueur.":e==="bad_amount"?"Montant refusé par le serveur.":e==="limit"?"Limite journalière atteinte (100 000 000 FCFA).":e==="not_found"?"Joueur introuvable.":(r&&r.msg)||errMsg(r)||"Échec de l’envoi. Vérifiez votre connexion et que le script SQL argent est bien installé.";
+    render();
+   }
+  }).catch(x=>{s.cash=cashBefore;s.bk=bkBefore;save();go.disabled=false;err.textContent="Erreur réseau. Réessayez.";});
  }}});
- showOv([h("h1",{text:"💸 Envoyer à "+name}),h("p",{class:"mut",text:"Disponible : courant "+money(s.cash)+" + livret "+money(s.bk)+". L’argent arrive chez votre ami dès sa prochaine ouverture du jeu (ou en quelques secondes)."}),amt,nt,err,go,h("button",{type:"button",class:"ovbtn alt",text:"Annuler",on:{click:hideOv}})]);
+ showOv([h("h1",{text:"💸 Envoyer à "+name}),h("p",{class:"mut",text:"Disponible : courant "+money(s.cash)+" + livret "+money(s.bk)+". Nécessite d’être connecté. L’ami reçoit l’argent dès qu’il ouvre le jeu."}),amt,nt,err,go,h("button",{type:"button",class:"ovbtn alt",text:"Annuler",on:{click:hideOv}})]);
 }
 var IB={busy:false};
 async function inboxPoll(){
@@ -1483,7 +1499,7 @@ async function inboxPoll(){
   if(r.error==="invalid_token"){expire();return}
   if(r.ok){
    const rows=r.rows||[];
-   rows.forEach(m=>{ntf("msg",m.n,m.b,{k:"pj"});tq.push("Message de "+m.n)});
+   rows.forEach(m=>{ntf("msg",m.n,m.b,{k:"pj",friend:1});ntf("ami","Amis",m.n+" vous a écrit : "+String(m.b||"").slice(0,80),{k:"pj"});tq.push("Message de "+m.n);});
    if(rows.length)toastTick();
    if(r.max!=null&&r.max!==s.mi){s.mi=r.max;save()}
    if(rows.length)render();
@@ -1550,6 +1566,16 @@ function cashFx(d){
  document.body.appendChild(e);
  setTimeout(()=>e.remove(),1700);
 }
+
+function ensureFamily(){
+ if(!s||!s.ct)return;
+ const need=[["Papa","Famille",78],["Maman","Famille",80]];
+ need.forEach(([n,g,r])=>{
+  if(!s.ct.some(c=>c.n===n)){
+   s.ct.unshift({n:n,t:g,g:g,r:r,d:0,dw:0,w:-1,q:-1,m:"",sex:n==="Papa"?"h":"f"});
+  }
+ });
+}
 function lim(){
  ["rep","rel","md"].forEach(k=>s[k]=cl(Math.round(s[k]),0,100));
  s.cash=Math.max(0,s.cash);s.bk=Math.max(0,Math.round(s.bk||0));s.ap=cl(s.ap,0,100);
@@ -1599,15 +1625,16 @@ function japp(i){
 function jacc(i){
  const o=s.of2[i];if(!o)return;
  const C=CAB[o.c];
- setJob(o.c);
- // Créer un contrat d'embauche CDD ou CDI
- const cdi=(o.t==="CDI")||((s.rep>=60&&s.c>=20)||Math.random()<.25);
+ // Ne pas embaucher tout de suite : on ouvre le contrat (signer / négocier / plus tard)
+ const cdi=(o.t==="CDI")||(o.t!=="CDD"&&((s.rep>=60&&s.c>=20)||Math.random()<.25));
  const av=CT_AV.slice().sort(()=>Math.random()-.5).slice(0,1+rnd(2));
- s.ctr={st:0,g:s.gr||0,t:cdi?"CDI":"CDD",e:C.n,l:C.q,f:s.day,end:cdi?0:s.day+52,ess:cdi?"3 mois":"1 mois",av:av.map(x=>[x[0],x[1]]),nego:0,rd:0,shown:0,pct:0,fromOffer:1};
- note("contrat de travail reçu : "+C.n+" vous propose un "+s.ctr.t+".");
- setTimeout(()=>{if(s&&s.ctr&&s.ctr.st===0)showContract()},200);
+ const pending=o.c;
+ s.of2.splice(i,1); // retire l'offre de la liste une fois ouverte
+ s.ctr={st:0,g:s.gr||0,t:cdi?"CDI":"CDD",e:C.n,l:C.q,f:s.day,end:cdi?0:s.day+52,ess:cdi?"3 mois":"1 mois",av:av.map(x=>[x[0],x[1]]),nego:0,rd:0,shown:0,pct:0,fromOffer:1,pendingJob:pending,exp:o.exp||(s.day+3)};
+ note("offre de "+(cdi?"CDI":"CDD")+" chez "+C.n+" : lisez le contrat avant de signer.");
+ showContract();
 }
-function jref(i){s.of2.splice(i,1)}
+function jref(i){s.of2.splice(i,1);note("vous refusez l’offre d’emploi.");}
 function bankOffer(p){
  if(Math.random()<.5)return;
  const a=Math.round(cl(p*.4,20000,300000)/10000)*10000;
@@ -2187,7 +2214,7 @@ function jobH(){
  const q=(s.ph.jq||"").trim().toLowerCase();
  let h=tabs+'<p class="mut">'+(s.own?"Vous dirigez votre cabinet. Postuler ailleurs impose de l’abandonner : il serait vendu "+money(cabPrice())+" (selon sa réputation, sa taille et votre compétence).":s.job>=0?"Vous travaillez chez "+CAB[s.job].n+".":"Vous n’avez pas de cabinet : postulez.")+' Les réponses arrivent après une à quatre semaines et dépendent de votre compétence. Trois candidatures en même temps au maximum.</p>'+(s.own?pbt("sell",0,0,"Vendre mon cabinet · "+money(cabPrice()),false):"");
  h+='<label class="mut">Rechercher un cabinet local (ex. Deloitte Côte d’Ivoire, Cocody, Bouaké…)</label><input id="jobq" type="search" placeholder="Nom ou ville (Abidjan, Cocody, Deloitte…)" value="'+(s.ph.jq||"").replace(/"/g,"&quot;")+'" style="width:100%;font-size:16px;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .5rem" autocomplete="off" data-a="jq">';
- if(s.of2.length)h+='<h3>Propositions reçues</h3>'+s.of2.map((o,i)=>{const tt=o.t||"poste";return'<section><b>'+CAB[o.c].n+'</b><p class="mut" style="margin:.2rem 0">Proposition de <b>'+tt+'</b> · valable jusqu’à la semaine '+o.exp+'.</p>'+pbt("jy",0,i,"Accepter le "+tt+" et voir le contrat",false)+pbt("jn",0,i,"Refuser",false)+'</section>'}).join("");
+ if(s.of2.length)h+='<h3>Propositions reçues</h3>'+s.of2.map((o,i)=>{const tt=o.t||"poste";return'<section><b>'+CAB[o.c].n+'</b><p class="mut" style="margin:.2rem 0">Proposition de <b>'+tt+'</b> · valable jusqu’à la semaine '+o.exp+'.</p>'+pbt("jy",0,i,"Voir le contrat ("+tt+")",false)+pbt("jn",0,i,"Refuser l’offre",false)+'</section>'}).join("");
  if(s.ap2.length)h+='<h3>Candidatures en cours</h3>'+s.ap2.map(a=>'<p>'+CAB[a.c].n+' · réponse attendue vers la semaine '+a.rw+'</p>').join("");
  const shown=new Set();
  let listHtml='';
@@ -2290,20 +2317,20 @@ function ambH(){
 }
 /* --- tutoriel pour les nouveaux joueurs --- */
 const TUTO=[
-["🎓","Bienvenue au cabinet",["Vous êtes expert-comptable stagiaire. Votre but : progresser, réussir le DECOFI, ouvrir votre propre cabinet et bâtir votre fortune.","Le temps passe par semaines : chaque semaine est une série de choix.","Ce tutoriel se rouvre à tout moment : bouton « 📖 Tutoriel » de l’accueil, ou menu du compte."]],
-["⚡","La semaine et l’énergie",["Chaque semaine, vous disposez de 100 points d’énergie : dossiers, formations, petits boulots, sorties, tout en consomme.","Plus d’énergie ? Il ne reste qu’à appuyer sur « Semaine suivante » (bouton orange).","Une partie de l’énergie revient chaque semaine, selon votre nourriture. Un bon moral aide aussi."]],
-["📁","Les dossiers",["Chaque dossier est une question chronométrée : 20 à 40 secondes selon le niveau (20 secondes de plus pour un calcul). Temps écoulé = réponse fausse.","Réussir fait monter votre compétence et plaît à votre chef ; échouer la fait baisser.","Un dossier coûte 6, 10 ou 15 énergie selon son niveau. Plus votre compétence monte, plus de matières s’ouvrent : droit, fiscalité, audit, IFRS…"]],
-["📊","Vos jauges",["Compétence : votre niveau global. Elle ouvre les promotions, les offres et le DECOFI.","Chef et collègues : de bonnes relations vous apportent aide, promotions et contacts ; de mauvaises vous desservent auprès du patron.","Moral : trop bas, vous progressez moins vite. Pensez à vous détendre."]],
-["💰","Argent et charges",["Le compte courant reçoit votre salaire et paie vos dépenses. Le livret (application Banque) rapporte des intérêts chaque semaine.","Chaque semaine, vos charges sont prélevées : loyer, internet, eau, électricité, nourriture, transport. Elles dépendent de votre modèle de vie (onglet Perso).","Trois semaines d’impayés d’affilée : vous perdez votre logement et votre stage."]],
-["📱","Le téléphone",["Le bouton TÉLÉPHONE ouvre vos applications : Contacts, Messages, Banque, Offres et emploi, Activité, Perso, Carrière, Classement, Patrimoine, Amis, Journal, Carnet d’adresses.","Les pastilles indiquent les messages et notifications non lus.","Beaucoup d’événements se règlent depuis le téléphone : répondez-y, ils changent votre partie."]],
-["👥","Relations et famille",["Dans Contacts, écrivez, appelez, prenez des nouvelles (une action par contact et par semaine) pour entretenir la relation.","Sans nouvelles, une relation s’affaiblit. Vos proches peuvent vous demander de l’argent : vous choisissez le montant.","Une relation solide vous permet aussi de demander un prêt."]],
-["💼","Emploi et carrière",["Dans « Offres et emploi », postulez dans des cabinets d’ici ou d’ailleurs (passeport et visa pour l’étranger).","Les promotions arrivent quand votre compétence et l’appréciation du chef suffisent. Vous pouvez aussi négocier votre salaire, surtout après une conférence.","En quittant un cabinet en bons termes, vous gardez vos meilleurs contacts."]],
-["📚","Études et certifications",["L’onglet Études propose des formations qui font monter votre compétence.","Testez votre anglais (A1 à C2) : certains postes l’exigent.","Les certifications coûtent cher mais ouvrent des postes mieux payés."]],
-["🎯","Le DECOFI",["Conditions : 70 % de compétence, 50 semaines de stage et au moins 95 dossiers traités.","Épreuves chronométrées : 20 questions et 2 rédactions. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction.","Une fois admis : ouvrez votre cabinet, recrutez, décrochez des marchés, associez-vous."]],
-["⚖️","Fraudes et avocats",["Des propositions tentantes arrivent parfois : le gain et le risque sont affichés. Accepter peut vous enrichir… ou vous envoyer devant le juge.","Un bon avocat augmente vos chances ; ses honoraires dépendent de sa compétence. Perdre : un tiers de votre patrimoine est saisi, et trois défaites mènent à la radiation.","Refuser est toujours sans risque."]],
-["🏆","Classement et amis",["Votre patrimoine (argent, épargne, biens, cabinet) vous place dans le classement des joueurs.","🥇 Or pour le 1er, 🥈 argent pour le 2e, 🥉 bronze pour le 3e : le podium s’affiche en haut du classement.","Avec vos amis, vous discutez, vous recevez leurs messages et vous pouvez leur envoyer de l’argent."]],
-["💾","Compte et sauvegarde",["Créez un compte pour sauvegarder votre partie en ligne et jouer sur plusieurs appareils. Sans compte, elle reste sur cet appareil.","Le menu du compte permet de changer le mot de passe, de se déconnecter et de contacter le support."]],
-["✅","Vos premiers pas",["1. Ouvrez DOSSIERS et traitez quelques dossiers.","2. Passez à la semaine suivante, puis ouvrez le TÉLÉPHONE et lisez vos messages.","3. Entretenez un contact, puis visez 12 % de compétence pour votre première promotion.","Bonne chance, futur expert-comptable !"]]];
+["🎓","Bienvenue dans Mon Expert by 4RL",["Vous êtes expert-comptable stagiaire. Votre but : progresser, réussir le DECOFI, ouvrir votre propre cabinet et bâtir votre fortune.","Le temps passe par semaines : chaque semaine est une série de choix.","Ce tutoriel se rouvre à tout moment : bouton « 📖 Tutoriel » de l’accueil, ou menu du compte."]],
+["⚡","La semaine et l’énergie",["Chaque semaine, vous disposez de 100 points d’énergie : dossiers, formations, petits boulots, sorties, tout en consomme.","Plus d’énergie ? Appuyez sur « Semaine suivante » (bouton orange).","Traitez au moins 2 dossiers par semaine : sinon, à la paie, votre salaire est divisé par 3."]],
+["📁","Les dossiers",["Chaque dossier est chronométré. Temps écoulé = réponse fausse.","Réussir fait monter votre compétence ; rater la fait baisser vraiment : appliquez-vous.","Un dossier coûte 6, 10 ou 15 énergie selon son niveau. Plus de compétences = plus de matières (droit, fiscalité, audit, IFRS…)."]],
+["📊","Vos jauges",["Compétence : ouvre promotions, offres et DECOFI.","Chef et collègues : de bonnes relations aident ; de mauvaises vous desservent.","Moral : trop bas, vous progressez moins. Détendez-vous de temps en temps."]],
+["💰","Argent, banque et effets",["Le compte courant reçoit le salaire ; le livret rapporte des intérêts.","Banque : livret, dépôts à terme (montant libre), prêts (montant libre).","Quand vous gagnez ou perdez de l’argent, un +xxx ou −xxx apparaît à l’écran avec un petit son."]],
+["📱","Le téléphone",["Applications : Contacts, Messages, Banque, Offres et emploi, Activité, Perso, Carrière, Classement, Patrimoine, Amis, Journal…","Les pastilles signalent les non-lus. Les messages d’amis en ligne apparaissent aussi dans les notifications."]],
+["👥","Relations, famille et couple",["Contacts : Maman, Papa, famille, amis, collègues. Papa peut être fier de vous après une bonne semaine.","Avec un collègue de sexe opposé : inviter à sortir (≥ 40 %), se mettre en couple (≥ 70 %), avoir des enfants (prénom libre), ou rompre.","Les enfants grandissent : 52 semaines = 1 an. La famille ajoute des charges hebdomadaires."]],
+["💼","Emplois et contrats",["Local = cabinets de Côte d’Ivoire. International = Deloitte, PwC, EY… à l’étranger.","Une offre propose un CDD ou CDI : « Voir le contrat » pour lire, négocier ou signer ; « Refuser » pour décliner. Vous n’êtes embauché qu’en signant.","Sans réponse dans le délai, l’offre expire."]],
+["🏠","Patrimoine",["Véhicules, maisons (Côte d’Ivoire) et investissements (sections déroulantes).","Les maisons ont des charges chaque semaine. Les placements ont des rendements variables."]],
+["🤝","Amis en ligne",["Ajoutez un ami par son nom exact, discutez, envoyez de l’argent (connecté obligatoire).","Les messages d’amis apparaissent dans Notifications et dans Amis."]],
+["🌍","International et certifications",["Passeport, visa, anglais et certifications pour postuler à l’étranger.","Conférences UEMOA et grands réseaux (Deloitte, PwC…) dans l’onglet International."]],
+["🎯","Objectif DECOFI",["Conditions : 70 % de compétence, 50 semaines de stage, au moins 95 dossiers.","Réussite : ouvrir votre cabinet, recruter, vendre ou racheter sur le marché."]],
+["📖","Astuces",["Support : 4rlstudios@gmail.com","Sauvegardez en ligne avec un compte.","Relisez ce tutoriel quand vous voulez depuis l’accueil."]]
+];
 var TU={sh:0};
 function showTuto(i){
  const N=TUTO.length;i=Math.max(0,Math.min(N-1,i|0));const st=TUTO[i],last=i===N-1;
@@ -2520,12 +2547,12 @@ function studyH(){
  }
  return h;
 }
-function render(){
+function render(){try{ensureFamily()}catch(e){}
  toastTick();histSync();ctrShowIfNew();let h="";
  if(s.won){app.innerHTML=screen("Vous êtes expert-comptable !","Vous avez réussi le DECOFI à la semaine "+s.day+", après "+s.stg+" semaines de stage et "+s.n+" dossiers traités.","Recommencer une carrière","restart");return}
  if(s.out){app.innerHTML=screen("Carrière brisée","Trois défaites devant le juge ou une corruption découverte : vous êtes radié de la profession à la semaine "+s.day+".","Recommencer","restart");return}
  if(s.lose){app.innerHTML=screen(s.lose[0],s.lose[1],"Recommencer","restart");return}
- if(s.intro){app.innerHTML=screen("Félicitations, vous venez d’obtenir votre DESCOGEF !","Vous entrez dans un cabinet comme <b>expert-comptable stagiaire</b>. Le temps avance par semaines : vous avez <b>100 points d’énergie</b> à dépenser entre dossiers, formation, collègues, chef du cabinet, sorties et petits boulots. Votre <b>téléphone</b> reçoit vos messages, vos offres d’emploi et celles de la banque. Si le chef se fâche, il vous renvoie et vous devrez trouver un autre cabinet. Objectif : le DECOFI. Conditions : <b>70 % de compétence</b>, <b>50 semaines de stage</b> et <b>au moins 95 dossiers traités</b>. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction. Après le DECOFI, vous pourrez ouvrir votre propre cabinet. En attendant : certifications, tests d’anglais, conférences dans l’UEMOA et offres de cabinets à l’étranger (passeport et visa).","Entrer au cabinet","go");return}
+ if(s.intro){app.innerHTML=screen("Bienvenue dans <b>Mon Expert by 4RL</b>","Vous venez d’obtenir votre DESCOGEF et entrez dans un cabinet comme <b>expert-comptable stagiaire</b>. Le temps avance par semaines : vous avez <b>100 points d’énergie</b> à dépenser entre dossiers, formation, collègues, chef du cabinet, sorties et petits boulots. Votre <b>téléphone</b> reçoit vos messages, vos offres d’emploi et celles de la banque. Si le chef se fâche, il vous renvoie et vous devrez trouver un autre cabinet. Objectif : le DECOFI. Conditions : <b>70 % de compétence</b>, <b>50 semaines de stage</b> et <b>au moins 95 dossiers traités</b>. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction. Après le DECOFI, vous pourrez ouvrir votre propre cabinet. En attendant : certifications, tests d’anglais, conférences dans l’UEMOA et offres de cabinets à l’étranger (passeport et visa).","Entrer au cabinet","go");return}
  if(s.crea===1){app.innerHTML=crH();return}if(s.crea===2){app.innerHTML=lgH();return}if(s.ex){app.innerHTML=examHtml();return}if(s.bld){app.innerHTML=bldH();return}
  const an=Math.floor((s.day-1)/52)+1,jr=(s.day-1)%52+1;
  const bar=(n,v,x)=>'<div><small>'+n+'</small><b>'+x+'</b><i class="bar"><u style="width:'+v+'%"></u></i></div>';
