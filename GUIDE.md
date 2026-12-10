@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 1.15)
+# Cabinet : guide d'installation (version 1.16)
 
 ## Contenu du dossier
 
@@ -20,7 +20,7 @@ Les fichiers du jeu sont à la racine du dossier : `index.html`, `manifest.webma
 
 1. **GitHub** : ouvrez votre dépôt, cliquez **Add file > Upload files**, glissez tous les fichiers du zip (ils remplacent les anciens), puis **Commit changes**.
 2. **Vercel** redéploie tout seul en une minute, à la même adresse. Rechargez la page deux fois pour voir la nouvelle version.
-3. **Supabase** (une seule fois pour cette version) : SQL Editor, New query, collez le contenu de `8-argent-et-messages.sql`, puis Run. Sans cette étape, l'envoi d'argent et la réception de messages hors discussion ne marchent pas.
+3. **Supabase (OBLIGATOIRE pour l’argent et les messages)** : SQL Editor → New query → coller **tout** le contenu de `8-argent-et-messages.sql` → Run. Si vous voyez encore « Le serveur n’est pas encore configuré (script SQL non exécuté) », c’est que ce script n’a pas été exécuté (ou a échoué). Relancez-le.
 4. Les parties déjà créées continuent : rien n'est perdu.
 
 Les fichiers `.sql` peuvent rester dans le dépôt, ils ne sont pas utilisés par le site.
@@ -84,7 +84,7 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Certifications** : 32 au total, en liste déroulante.
 - **Début de partie** : simple choix du mode de vie (plus de ville ni de kilomètres).
 
-## Nouveautés de la version 1.15
+## Nouveautés de la version 1.16
 
 - **Tutoriel pour les nouveaux** : 14 étapes (semaine et énergie, dossiers, jauges, argent, téléphone, relations, emploi, études, DECOFI, fraudes et avocats, classement, compte, premiers pas). Il s'ouvre tout seul au début d'une nouvelle partie (seulement pour un joueur qui n'a encore traité aucun dossier) et se rouvre avec le bouton « 📖 Tutoriel » de l'accueil ou depuis le menu du compte. L'étape est mémorisée dans la sauvegarde : un joueur qui a terminé ou passé le tutoriel ne le revoit pas sur un autre appareil.
 - **Premiers pas** : une liste d'objectifs sur l'accueil (3 dossiers, 3 semaines, 12 % de compétence, test d'anglais, compte en ligne), masquable.

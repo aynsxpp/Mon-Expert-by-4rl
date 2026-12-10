@@ -371,7 +371,21 @@ const PAL=[
 ["Le patron vous félicite devant tout le monde pour un dossier.",[["Remercier l’équipe",4,3,4,0],["Prendre tout le mérite",-6,4,3,0]]],
 ["Le patron propose 30 000 FCFA pour finir un dossier urgent ce week-end.",[["Accepter",0,3,-6,30000],["Refuser poliment",0,-2,3,0]]],
 ["Le patron vous demande de former un nouveau stagiaire.",[["Accepter",3,4,-3,0],["Dire que vous êtes débordé",-2,-3,0,0]]],
-["Le patron arrive de mauvaise humeur et crie sur tout le monde.",[["Rester discret",0,0,-2,0],["Calmer le jeu avec humour",2,1,0,0],["Répondre sur le même ton",-2,-6,-4,0]]]
+["Le patron arrive de mauvaise humeur et crie sur tout le monde.",[["Rester discret",0,0,-2,0],["Calmer le jeu avec humour",2,1,0,0],["Répondre sur le même ton",-2,-6,-4,0]]],
+["Un client important appelle pour se plaindre d’un retard de livrable.",[["Prendre l’appel et calmer",3,4,-2,0],["Laisser le collègue gérant le dossier répondre",0,1,0,0],["Promettre une livraison le lendemain sans vérifier",-4,-3,1,0]]],
+["On découvre qu’un stagiaire a oublié de classer des pièces justificatives.",[["L’aider à rattraper calmement",5,2,-3,0],["Le gronder devant les autres",-6,0,-1,0],["Signaler au patron sans le prévenir",-3,1,-4,0]]],
+["Le climatiseur du open-space tombe en panne en pleine canicule.",[["Organiser un relais climatisé",4,1,3,-2000],["Travailler quand même sans se plaindre",1,2,-4,0],["Râler toute la matinée",-5,-1,-2,0]]],
+["Un associé demande un état de situation client pour demain matin.",[["Travailler tard pour le livrer",2,4,-8,0],["Négocier un délai réaliste",3,2,1,0],["Faire un état approximatif",-6,-4,2,0]]],
+["Une collègue vous invite à un baptême le week-end prochain.",[["Accepter et y aller",6,0,5,-15000],["Décliner poliment",0,0,0,0],["Accepter puis annuler au dernier moment",-4,0,-3,0]]],
+["Le cabinet reçoit un contrôle fiscal surprise sur un dossier que vous avez touché.",[["Préparer calmement les pièces",2,5,-4,0],["Paniquer et faire porter le chapeau à un autre",-10,-6,-5,0],["Demander conseil à un senior immédiatement",4,3,-1,0]]],
+["Un fournisseur de fournitures de bureau propose un « cadeau » de 50 000 FCFA pour un bon de commande gonflé.",[["Refuser net et signaler",3,5,0,0],["Accepter discrètement",-8,-8,2,50000],["Négocier un vrai rabais pour le cabinet",5,3,1,0]]],
+["Le chef annonce que les objectifs de facturation du mois ne seront pas atteints.",[["Proposer un plan de rattrapage",4,4,-2,0],["Rester silencieux",0,0,-1,0],["Critiquer l’organisation à voix haute",-7,-5,0,0]]],
+["Un nouveau logiciel de gestion des temps est imposé du jour au lendemain.",[["Se former rapidement et aider les autres",5,3,-3,0],["Résister et continuer à l’ancienne",-4,-2,0,0],["Demander une formation officielle",2,1,1,0]]],
+["Vous trouvez une erreur de TVA dans un dossier déjà transmis au client.",[["Appeler le client et corriger",3,5,-2,0],["Corriger silencieusement le fichier",1,1,0,0],["Attendre que quelqu’un s’en aperçoive",-5,-4,-3,0]]],
+["Le patron veut que tout le monde reste jusqu’à 21 h pour un closing urgent.",[["Rester et contribuer",2,4,-10,0],["Demander une compensation",1,1,-2,0],["Partir à l’heure en prétextant un empêchement",-6,-5,3,0]]],
+["Une rumeur circule que le cabinet va fusionner avec un concurrent.",[["Rester professionnel et ne pas alimenter",2,2,0,0],["Poser la question ouverte au patron",1,0,1,0],["Chercher activement un autre poste",0,-1,2,0]]],
+["Un collègue senior vous prend systématiquement de haut en réunion.",[["Répondre avec des faits et du calme",3,3,0,0],["Le confronter en privé",1,1,-1,0],["Éviter les réunions communes",-2,-1,-3,0]]],
+["Le client d’un dossier important invite l’équipe à un dîner d’affaires.",[["Y aller et rester professionnel",4,2,2,-8000],["Décliner pour rester concentrer sur le dossier",1,2,-1,0],["Y aller et boire trop",-5,-3,4,-12000]]]
 ];
 const EN=[6,10,15];
 const SK=["#f6d7b8","#e8b98a","#c68e5f","#9c6b43","#6e4529","#3f2616"],EYC=["#2b1b12","#5b3a1e","#2f5d3a","#3a5f8a"],HC=["#111111","#3b2314","#7a4a21","#c9a227","#8a1c1c","#8a8a8a","#4b2a6b","#a8325a"],OC=["#1f3a5f","#222222","#7a1c1c","#1f7a4d","#b85a12","#6a3d9a","#e8e2d0","#c2185b"];
@@ -1588,17 +1602,34 @@ function lim(){
 const elig=()=>s.job>=0&&s.stg>=50&&s.c>=70&&s.n>=95&&!s.ec;
 function doDelegate(ti,taskI){
  if(!canDelegate()){note("en tant que stagiaire, vous ne pouvez pas déléguer vos dossiers.");return}
- const t=s.tk[taskI];if(!t||t.done||s.cur>=0)return;
+ const t=s.tk[taskI];if(!t||t.done)return;
+ // Autoriser la délégation même si le dossier est ouvert (on ferme après)
  const tg=delegateTargets();
  const who=tg[ti];if(!who)return;
- // Coût énergie réduit, petit gain compétence, chance d'échec
+ // Coût énergie réduit
  const eng=Math.max(2,Math.floor((EN[t.q.l-1]||6)*.4));
  if(s.ap<eng){note("énergie insuffisante pour déléguer.");return}
  s.ap-=eng;
- const ok=Math.random()<(0.55+Math.min(s.c,80)/200+(s.rel||50)/300);
+ // Chance de succès selon le niveau de la personne et la difficulté du dossier
+ // Employé de cabinet : who.p = poste, who.k = compétence
+ // Collègue : who.c.lv = grade relatif
+ let skill=40;
+ if(who.own){
+  // p = index poste (0 junior ...), k = niveau de skill
+  skill = 25 + (who.p||0)*12 + Math.min(50,(who.k||30)/2);
+ }else if(who.c){
+  skill = 30 + (who.c.lv||0)*18 + Math.min(20,(who.c.r||40)/5);
+ }
+ const diff = (t.q.l||1)*18; // 18 / 36 / 54
+ const gap = skill - diff;
+ // Base 35% + gap/80 + compétence joueur + relation
+ let pOk = 0.35 + gap/80 + Math.min(s.c,70)/250 + (s.rel||50)/400;
+ pOk = Math.max(0.08, Math.min(0.92, pOk));
+ const ok = Math.random() < pOk;
  t.done=true;t.q.a=ok?t.q.c:(t.q.c+1)%4;t.dlg=who.n;
- if(ok){s.ok=(s.ok||0)+1;s.c=cl(s.c+.08,0,100);note("dossier délégué à "+who.n+" : traité correctement.");}
- else{s.ko=(s.ko||0)+1;s.c=cl(s.c-.12,0,100);s.rep=Math.max(0,s.rep-2);note("dossier délégué à "+who.n+" : erreur relevée. Compétence −0,12 %.");}
+ if(s.cur===taskI)s.cur=-1; // fermer le dossier si on était dedans
+ if(ok){s.ok=(s.ok||0)+1;s.c=cl(s.c+.06,0,100);note("dossier délégué à "+who.n+" : traité correctement.");}
+ else{s.ko=(s.ko||0)+1;s.c=cl(s.c-.15,0,100);s.rep=Math.max(0,s.rep-3);note("dossier délégué à "+who.n+" : erreur relevée (personne moins à l’aise sur ce niveau). Compétence −0,15 %.");}
  lim();
 }
 function canDelegate(){
@@ -1616,7 +1647,7 @@ function msnAct(ok){
  if(ok){
   if(s.ap<m.eng){note("pas assez d’énergie pour la mission ("+m.eng+" requis).");return}
   s.ap-=m.eng;s.cash+=m.share;s.rep=Math.min(100,s.rep+2);s.ok=(s.ok||0)+1;
-  note("mission « "+m.client+" » : +"+money(m.share)+" (part immédiate).");
+  note("mission « "+m.client+(m.task?" — "+m.task:"")+" » : +"+money(m.share)+" (part immédiate).");
   ntf("bnk","Banque","Part de mission reçue : +"+money(m.share)+" (« "+m.client+" »).");
   lim();
  }else{
@@ -1835,14 +1866,29 @@ function nextWeek(){
 
  const r=Math.random();
  // Missions du patron (surtout en bas de l’échelle)
- if(s.job>=0&&!s.own&&!s.ev&&s.gr<=2&&Math.random()<.28){
-  const fee=[150000,250000,400000,600000,900000][rnd(5)];
-  const share=Math.round(fee*(s.gr===0?.08:s.gr===1?.12:.16)*(0.9+Math.random()*0.2));
-  const clients=["SARL Kouassi Trading","SA Horizon BTP","ETS N’Guessan","Pharmacie du Plateau","Transivoire Logistique","Groupe Atlantique","Boutique Bamako Market","Clinique Espoir"];
-  s.msn={fee:fee,share:share,client:clients[rnd(clients.length)],eng:8+s.gr*2,day:s.day};
+ if(s.job>=0&&!s.own&&!s.ev&&s.gr<=2&&Math.random()<.26){
+  const fee=[180000,280000,450000,650000,950000,1200000,1600000][rnd(7)];
+  const share=Math.round(fee*(s.gr===0?.07:s.gr===1?.11:.15)*(0.85+Math.random()*0.25));
+  const clients=[
+   "SARL Kouassi Trading (reprise d’inventaire + régularisation TVA)",
+   "SA Horizon BTP (clôture de chantier et provision pour litiges)",
+   "ETS N’Guessan (audit d’acquisition d’un concurrent)",
+   "Pharmacie du Plateau (mise en conformité SYSCOHADA + stocks)",
+   "Transivoire Logistique (revue des contrats de leasing et IFRS 16)",
+   "Groupe Atlantique (consolidation de 3 filiales UEMOA)",
+   "Clinique Espoir (retraitement des immobilisations et amortissements)",
+   "Agro-Industries du Bandama (évaluation d’actifs biologiques)",
+   "Immo Plateau Holding (comptabilisation de SCI et TVA immobilière)",
+   "FinTech Abidjan Pay (revue des provisions et risques crédit)",
+   "École privée Les Savoirs (contrôle de gestion et budget)",
+   "Cabinet d’avocats Koné & Partners (honoraires et comptes de tiers)"
+  ];
+  const tasks=["revue documentaire + synthèse","inventaire physique + écarts","notes de synthèse pour le client","préparation des annexes et liasses","pointage des justificatifs et rapprochements"];
+  const eng=10+s.gr*3+rnd(3);
+  s.msn={fee:fee,share:share,client:clients[rnd(clients.length)],task:tasks[rnd(tasks.length)],eng:eng,day:s.day,complex:1};
   const chef=(CAB[s.job]&&CAB[s.job].chef)||"Le chef";
-  if(jobEN())ntf("job",chef,"Client assignment « "+s.msn.client+" ». Firm fee "+money(fee)+". Your immediate share if you accept: "+money(share)+" (−"+s.msn.eng+" energy).");
-  else ntf("job",chef,"Mission client « "+s.msn.client+" ». Honoraires cabinet "+money(fee)+". Votre part immédiate si vous acceptez : "+money(share)+" (−"+s.msn.eng+" énergie).");
+  if(jobEN())ntf("job",chef,"Complex client assignment « "+s.msn.client+" ». Firm fee "+money(fee)+". Your share if you accept: "+money(share)+" (−"+s.msn.eng+" energy). Deliverable: "+s.msn.task+".");
+  else ntf("job",chef,"Mission client complexe « "+s.msn.client+" ». Honoraires cabinet "+money(fee)+". Votre part si vous acceptez : "+money(share)+" (−"+s.msn.eng+" énergie). Livrable : "+s.msn.task+".");
  }
  if(s.job>=0&&r<.07){s.ev="fr";s.fr=mkFr();ntf("msg","Contact discret","Une proposition discrète vous attend : "+s.fr[0]+". Gain annoncé : "+money(s.fr[1])+". C’est une fraude : risque de procès.",{k:"frd",tg:"FRAUDE",st:1})}else if(s.job>=0&&!s.msn&&r<.5+(50-s.rel)/250){s.ev="pal";s.evd=rnd(PAL.length)}
  famWeek();
@@ -2501,8 +2547,8 @@ function keepCt(){const J=CAB[s.job]?CAB[s.job].n:"un ancien cabinet",o=[];let k
 function jobRoll(){if(s.day<s.jo.t)return;
  const locIds=[0,1,2,3,4,5,6,7,8,9,10].concat(LOCX).filter(i=>i!==s.job&&CAB[i]&&!CAB[i].intl);
  const intIds=INT.map((_,i)=>12+i).concat(typeof INTX!=="undefined"?INTX:[]).filter(i=>i!==s.job);
- s.jo={l:sh(locIds).slice(0,7),i:sh(intIds).slice(0,6),c:pick(CONF,3),t:s.day+2+rnd(2)};
- ntf("job","Emplois","De nouvelles offres (cabinets locaux, cabinets à l’étranger, conférences) sont disponibles.")}
+ s.jo={l:sh(locIds).slice(0,7),i:sh(intIds).slice(0,6),c:pick(CONF,Math.random()<.55?2:1),t:s.day+5+rnd(4)};
+ ntf("job","Emplois","Nouvelles offres de cabinets. Des conférences et séminaires sont parfois proposés (environ toutes les 5 à 9 semaines).")}
 function colMsg(){if(s.job<0||s.own||Math.random()>=.5||s.nt.filter(n=>n.k==="col"&&n.st===0).length>=3)return;
  const v=rnd(COLM.length),L=s.ct.map((c,i)=>i).filter(i=>v>=7?s.ct[i].boss:s.ct[i].g==="Cabinet"&&!s.ct[i].boss);
  if(!L.length)return;const i=L[rnd(L.length)];const en=jobEN();ntf("msg",s.ct[i].n,(en?COLM_EN:COLM)[v][0],{k:"col",st:0,fi:i,v:v,en:en?1:0})}
@@ -2637,7 +2683,15 @@ function render(){try{ensureFamily()}catch(e){}
  else if(s.job<0)h+='<section><h2>Pas de cabinet</h2><p>Vous n’avez plus de cabinet : pas de dossiers ni de salaire. Ouvrez votre téléphone, application Emplois, pour postuler.</p><button class="row" data-a="tab" data-k="9">Ouvrir le téléphone</button></section>';
  else if(s.cur>=0){
   const q=s.tk[s.cur].q;
-  h+='<section><h2>Dossier '+(s.cur+1)+'</h2>'+qHtml(q,"ans")+(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="back">Retour aux dossiers</button>':'<button class="row" data-a="back">Revenir aux dossiers sans répondre</button>')+'</section>';
+  const canD=canDelegate(),tgs=canD?delegateTargets():[];
+  h+='<section><h2>Dossier '+(s.cur+1)+'</h2>'+qHtml(q,"ans");
+  if(q.a<0&&canD&&tgs.length&&!s.ev){
+   h+='<div style="margin-top:.75rem;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)">';
+   h+='<p class="mut" style="margin:0 0 .35rem">Déléguer ce dossier (selon votre grade) :</p>';
+   h+='<div class="chips">'+tgs.slice(0,6).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+s.cur+'">→ '+esc(tg.n)+'</button>').join("")+'</div>';
+   h+='</div>';
+  }
+  h+=(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="back">Retour aux dossiers</button>':'<button class="row" style="margin-top:.5rem" data-a="back">Revenir aux dossiers sans répondre</button>')+'</section>';
  }else{
   h+='<section><h2>Dossiers de la semaine · '+CAB[s.job].n+'</h2><div class="g">';
   const canD=canDelegate(),tgs=canD?delegateTargets():[];
