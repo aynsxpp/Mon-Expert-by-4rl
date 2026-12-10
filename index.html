@@ -1074,7 +1074,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u26",t:"Mise à jour 1.14 : Mon Expert by 4RL",l:["Identité : Mon Expert by 4RL, logo 4RL, support 4rlstudios@gmail.com.","Offres d’emploi : Voir le contrat (signer / négocier / plus tard) ou Refuser — vous n’êtes embauché qu’en signant. Délai d’expiration.","Papa apparaît dans Contacts (même sur une ancienne partie).","Envoi d’argent aux amis : messages d’erreur plus clairs, connexion requise.","Messages d’amis réels aussi dans les notifications.","Tutoriel mis à jour avec tous les systèmes récents."]},{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u27",t:"Mise à jour 1.15 : ce qui change",l:["Fin de mois : moins de 2 dossiers = retenue claire sur le salaire (net ÷ 3).","Missions du patron : en bas de l’échelle, participez et touchez une part immédiate.","Délégation de dossiers : Collaborateur+ ou cabinet propriétaire ; le stagiaire doit tout traiter lui-même.","Activités collègues / chef / sorties : plus toutes les semaines (cadence type formation).","À l’étranger (pays non francophones) : contacts pro et connaissances vous parlent en anglais."]},{id:"u26",t:"Mise à jour 1.14 : Mon Expert by 4RL",l:["Identité : Mon Expert by 4RL, logo 4RL, support 4rlstudios@gmail.com.","Offres d’emploi : Voir le contrat (signer / négocier / plus tard) ou Refuser — vous n’êtes embauché qu’en signant. Délai d’expiration.","Papa apparaît dans Contacts (même sur une ancienne partie).","Envoi d’argent aux amis : messages d’erreur plus clairs, connexion requise.","Messages d’amis réels aussi dans les notifications.","Tutoriel mis à jour avec tous les systèmes récents."]},{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1539,7 +1539,7 @@ const TRN=[
 [/^Nous ne pouvons pas donner suite à votre demande d’augmentation/,()=>"We cannot grant your pay-rise request for now."]];
 function trEN(t){for(const r of TRN){const m=String(t).match(r[0]);if(m)return r[1](m)}return t}
 function jobEN(){return !!(s&&s.job>=0&&CAB[s.job]&&CAB[s.job].en===1)}
-function ctEN(c){return jobEN()&&!!c&&(c.g==="Cabinet"||c.g==="Réseau")}
+function ctEN(c){return jobEN()&&!!c&&c.g!=="Famille"&&c.g!=="Ami"}
 function lendOK(c,a){return ctEN(c)?c.n+" agrees to lend you "+money(a)+". Remember to pay it back.":c.n+" accepte de vous prêter "+money(a)+". Pensez à rembourser."}
 function lendNo(c,a,w){return ctEN(c)?c.n+" declines to lend you "+(a?money(a):"money")+(w?": the relationship is not strong enough yet.":": not this time."):c.n+" refuse de vous prêter "+(a?money(a):"de l’argent")+(w?" : la relation n’est pas assez solide.":" : pas ce coup-ci.")}
 function vm(c,k){return(ctEN(c)?VME:VM)[k][rnd(5)].split("NAME").join(c.n)}
@@ -1586,6 +1586,45 @@ function lim(){
  _prevCash=s.cash;_prevBk=s.bk;
 }
 const elig=()=>s.job>=0&&s.stg>=50&&s.c>=70&&s.n>=95&&!s.ec;
+function doDelegate(ti,taskI){
+ if(!canDelegate()){note("en tant que stagiaire, vous ne pouvez pas déléguer vos dossiers.");return}
+ const t=s.tk[taskI];if(!t||t.done||s.cur>=0)return;
+ const tg=delegateTargets();
+ const who=tg[ti];if(!who)return;
+ // Coût énergie réduit, petit gain compétence, chance d'échec
+ const eng=Math.max(2,Math.floor((EN[t.q.l-1]||6)*.4));
+ if(s.ap<eng){note("énergie insuffisante pour déléguer.");return}
+ s.ap-=eng;
+ const ok=Math.random()<(0.55+Math.min(s.c,80)/200+(s.rel||50)/300);
+ t.done=true;t.q.a=ok?t.q.c:(t.q.c+1)%4;t.dlg=who.n;
+ if(ok){s.ok=(s.ok||0)+1;s.c=cl(s.c+.08,0,100);note("dossier délégué à "+who.n+" : traité correctement.");}
+ else{s.ko=(s.ko||0)+1;s.c=cl(s.c-.12,0,100);s.rep=Math.max(0,s.rep-2);note("dossier délégué à "+who.n+" : erreur relevée. Compétence −0,12 %.");}
+ lim();
+}
+function canDelegate(){
+ // Stagiaire (gr 0) ne peut pas déléguer. Collaborateur+ ou cabinet propriétaire oui.
+ if(s.own)return true;
+ return (s.gr||0)>=1;
+}
+function delegateTargets(){
+ if(s.own&&s.own.st&&s.own.st.length)return s.own.st.map((p,i)=>({i:i,n:p.n,p:p.p,own:1}));
+ // salariés : collègues cabinet non-boss, relation ok
+ return (s.ct||[]).map((c,i)=>({i:i,n:c.n,c:c})).filter(x=>x.c&&x.c.g==="Cabinet"&&!x.c.boss&&(x.c.lv||0)<=(s.gr||0));
+}
+function msnAct(ok){
+ const m=s.msn;if(!m)return;
+ if(ok){
+  if(s.ap<m.eng){note("pas assez d’énergie pour la mission ("+m.eng+" requis).");return}
+  s.ap-=m.eng;s.cash+=m.share;s.rep=Math.min(100,s.rep+2);s.ok=(s.ok||0)+1;
+  note("mission « "+m.client+" » : +"+money(m.share)+" (part immédiate).");
+  ntf("bnk","Banque","Part de mission reçue : +"+money(m.share)+" (« "+m.client+" »).");
+  lim();
+ }else{
+  s.rep=Math.max(0,s.rep-1);
+  note("vous déclinez la mission client.");
+ }
+ s.msn=null;
+}
 function ans(k){
  const t=s.cur>=0?s.tk[s.cur]:null;
  if(!t||t.q.a>=0||s.ap<EN[t.q.l-1])return;
@@ -1770,17 +1809,42 @@ function nextWeek(){
  if(J&&!s.own&&s.day%4===1){
   let p=sal();
   const done=(s.ok||0)+(s.ko||0);
-  if(done<2){p=Math.round(p/3);note("salaire réduit (÷3) : moins de 2 dossiers traités cette semaine. Montant : "+money(p)+".");ntf("job",J.chef||"Direction","Moins de 2 dossiers traités : votre salaire du mois est divisé par 3 ("+money(p)+").");}
-  else note("salaire du mois : "+money(p)+".");
-  s.cash+=p;ntf("bnk","Banque","Virement reçu : votre salaire de "+money(p)+" est crédité sur votre compte.");bankOffer(p);
+  const full=p;
+  if(done<2){
+   p=Math.round(p/3);
+   const cut=full-p;
+   note("paie : −"+money(cut)+" retenus (moins de 2 dossiers). Net : "+money(p)+".");
+   ntf("job",J.chef||"Direction","Fin de mois : vous n’avez pas traité au moins 2 dossiers. Retenue de "+money(cut)+" sur le salaire. Net versé : "+money(p)+".");
+   ntf("bnk","Banque","Salaire net "+money(p)+" (retenue productivité "+money(cut)+").");
+  }else{
+   note("salaire du mois : "+money(p)+".");
+   ntf("bnk","Banque","Virement reçu : votre salaire de "+money(p)+" est crédité sur votre compte.");
+  }
+  s.cash+=p;lim();bankOffer(p);
  }
  phoneWeek();jobRoll();certWeek();promo();ownWeek();
  lim();
  if(J&&!s.own&&s.rep>0&&s.rep<=25&&Math.random()<.5)ntf("job",J.chef,"Je ne suis pas satisfait de votre travail. Redressez la barre rapidement.");
  if(J&&!s.own&&s.rep<=0)fired();
- s.ap=Math.min(100,s.ap+[55,70,80][s.nf]);s.ok=0;s.ko=0;s.tk=s.job>=0?newTasks(s.c):[];s.off=pick(OFF,4);s.vie={co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)};s.used=[];
+ s.ap=Math.min(100,s.ap+[55,70,80][s.nf]);s.ok=0;s.ko=0;s.tk=s.job>=0?newTasks(s.c):[];s.off=pick(OFF,4);
+ // Activités (collègues / chef / sorties) : pas chaque semaine (cadence type formation)
+ if(!s.vie||s.day-(s.vday||0)>=2+rnd(2)||Math.random()<.45){
+  s.vie={co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)};
+  s.vday=s.day;s.used=[];
+ }
+
  const r=Math.random();
- if(s.job>=0&&r<.07){s.ev="fr";s.fr=mkFr();ntf("msg","Contact discret","Une proposition discrète vous attend : "+s.fr[0]+". Gain annoncé : "+money(s.fr[1])+". C’est une fraude : risque de procès.",{k:"frd",tg:"FRAUDE",st:1})}else if(s.job>=0&&r<.5+(50-s.rel)/250){s.ev="pal";s.evd=rnd(PAL.length)}
+ // Missions du patron (surtout en bas de l’échelle)
+ if(s.job>=0&&!s.own&&!s.ev&&s.gr<=2&&Math.random()<.28){
+  const fee=[150000,250000,400000,600000,900000][rnd(5)];
+  const share=Math.round(fee*(s.gr===0?.08:s.gr===1?.12:.16)*(0.9+Math.random()*0.2));
+  const clients=["SARL Kouassi Trading","SA Horizon BTP","ETS N’Guessan","Pharmacie du Plateau","Transivoire Logistique","Groupe Atlantique","Boutique Bamako Market","Clinique Espoir"];
+  s.msn={fee:fee,share:share,client:clients[rnd(clients.length)],eng:8+s.gr*2,day:s.day};
+  const chef=(CAB[s.job]&&CAB[s.job].chef)||"Le chef";
+  if(jobEN())ntf("job",chef,"Client assignment « "+s.msn.client+" ». Firm fee "+money(fee)+". Your immediate share if you accept: "+money(share)+" (−"+s.msn.eng+" energy).");
+  else ntf("job",chef,"Mission client « "+s.msn.client+" ». Honoraires cabinet "+money(fee)+". Votre part immédiate si vous acceptez : "+money(share)+" (−"+s.msn.eng+" énergie).");
+ }
+ if(s.job>=0&&r<.07){s.ev="fr";s.fr=mkFr();ntf("msg","Contact discret","Une proposition discrète vous attend : "+s.fr[0]+". Gain annoncé : "+money(s.fr[1])+". C’est une fraude : risque de procès.",{k:"frd",tg:"FRAUDE",st:1})}else if(s.job>=0&&!s.msn&&r<.5+(50-s.rel)/250){s.ev="pal";s.evd=rnd(PAL.length)}
  famWeek();
 }
 function trainCost(){return 80000+Math.round(s.c)*3000}
@@ -2309,17 +2373,19 @@ function tabsH(){
  return'<nav class="tabs">'+[["🏠","Accueil",6],["📁","Dossiers",0],["📱","Téléphone",9],["📚","Études",3],["📈","Carrière",10]].concat(s.own?[["🏢","Cabinet",11]]:[]).map(x=>'<button data-a="tab" data-k="'+x[2]+'" class="'+(s.tab===x[2]?"on":"")+'"><span>'+x[0]+(x[2]===9&&u?'<em class="ph-bd">'+u+'</em>':'')+'</span>'+x[1]+'</button>').join("")+'</nav>';
 }
 function lifeH(){
+ if(!s.vie)return'<p class="mut">Pas d’interactions au cabinet cette semaine. Revenez plus tard.</p>';
  const col=(t,a,g,F)=>'<section><h2>'+t+'</h2>'+a.map(i=>row(g,i,F[i][0],F[i][1],F[i][2])).join("")+'</section>';
- return'<div class="g3">'+col(oc("Collègues"),s.vie.co,"c",CO)+col(oc("Chef du cabinet"),s.vie.bo,"b",BO)+'</div><p class="mut">Sans contact avec vos collègues, la relation baisse vite ; sous 35 %, ils vous dénoncent au chef.</p>';
+ return'<div class="g3">'+col(oc("Collègues"),s.vie.co,"c",CO)+col(oc("Chef du cabinet"),s.vie.bo,"b",BO)+'</div><p class="mut">Ces propositions ne reviennent pas chaque semaine (comme les formations). Sans contact, la relation collègues baisse.</p>';
 }
 function ambH(){
- return'<section><h2>Après le travail</h2><div class="g">'+s.vie.am.map(i=>row("m",i,AMB[i][0],AMB[i][1],AMB[i][2])).join("")+'</div><p class="mut">Les sorties redonnent du moral. Transport inclus.</p></section>';
+ if(!s.vie)return'';
+ return'<section><h2>Après le travail</h2><div class="g">'+s.vie.am.map(i=>row("m",i,AMB[i][0],AMB[i][1],AMB[i][2])).join("")+'</div><p class="mut">Les sorties redonnent du moral. Disponibles selon les semaines.</p></section>';
 }
 /* --- tutoriel pour les nouveaux joueurs --- */
 const TUTO=[
 ["🎓","Bienvenue dans Mon Expert by 4RL",["Vous êtes expert-comptable stagiaire. Votre but : progresser, réussir le DECOFI, ouvrir votre propre cabinet et bâtir votre fortune.","Le temps passe par semaines : chaque semaine est une série de choix.","Ce tutoriel se rouvre à tout moment : bouton « 📖 Tutoriel » de l’accueil, ou menu du compte."]],
 ["⚡","La semaine et l’énergie",["Chaque semaine, vous disposez de 100 points d’énergie : dossiers, formations, petits boulots, sorties, tout en consomme.","Plus d’énergie ? Appuyez sur « Semaine suivante » (bouton orange).","Traitez au moins 2 dossiers par semaine : sinon, à la paie, votre salaire est divisé par 3."]],
-["📁","Les dossiers",["Chaque dossier est chronométré. Temps écoulé = réponse fausse.","Réussir fait monter votre compétence ; rater la fait baisser vraiment : appliquez-vous.","Un dossier coûte 6, 10 ou 15 énergie selon son niveau. Plus de compétences = plus de matières (droit, fiscalité, audit, IFRS…)."]],
+["📁","Les dossiers et missions",["Chaque dossier est chronométré. Rater fait baisser la compétence.","À partir de Collaborateur (ou dans votre cabinet), vous pouvez déléguer un dossier à un junior. Le stagiaire doit tout faire lui-même.","Le patron peut vous envoyer en mission client : vous touchez une part immédiate."]],
 ["📊","Vos jauges",["Compétence : ouvre promotions, offres et DECOFI.","Chef et collègues : de bonnes relations aident ; de mauvaises vous desservent.","Moral : trop bas, vous progressez moins. Détendez-vous de temps en temps."]],
 ["💰","Argent, banque et effets",["Le compte courant reçoit le salaire ; le livret rapporte des intérêts.","Banque : livret, dépôts à terme (montant libre), prêts (montant libre).","Quand vous gagnez ou perdez de l’argent, un +xxx ou −xxx apparaît à l’écran avec un petit son."]],
 ["📱","Le téléphone",["Applications : Contacts, Messages, Banque, Offres et emploi, Activité, Perso, Carrière, Classement, Patrimoine, Amis, Journal…","Les pastilles signalent les non-lus. Les messages d’amis en ligne apparaissent aussi dans les notifications."]],
@@ -2365,7 +2431,7 @@ function homeH(){
  const pill=(a,k,l,bg)=>'<button class="pill" style="background:'+bg+'" data-a="'+a+'" data-k="'+k+'"'+(a==="next"&&(s.cur>=0||s.ev)?" disabled":"")+'>'+l+'</button>';
  return newsH()+'<div style="display:flex;justify-content:space-between;font-weight:700"><span>Année '+an+' · sem. '+jr+'</span><span>'+money(s.cash)+(s.bk?' · livret '+money(s.bk):'')+'</span></div><div style="display:flex;gap:.8rem;align-items:center;margin:.4rem 0;flex-wrap:wrap"><div style="text-align:center;flex:none;margin:0 auto">'+av(s.ch,0,150)+'<div class="mut">'+pn()+' · '+s.n+' dossiers</div><div class="mut">'+(J?J.n:"Sans cabinet")+" · "+GT[s.gr||0]+'</div></div><div style="flex:1;min-width:14rem">'
  +barH("Compétence",s.c,s.c.toFixed(1).replace(".",",")+" %")+barH("Énergie",s.ap,s.ap+" / 100")+barH(J?oc("Chef du cabinet"):"Chef du cabinet (aucun)",s.rep,s.rep+" %")+barH(oc("Collègues"),s.rel,s.rel+" %")+barH("Moral",s.md,s.md+" %")+'</div></div>'
- +'<section style="text-align:center"><small class="mut">ACTUALITÉ</small><p style="margin:.2rem 0">'+(s.ev?"Une situation attend votre décision.":s.log[0]||"Bienvenue au cabinet.")+'</p></section>'
+ +'<section style="text-align:center"><small class="mut">ACTUALITÉ</small><p style="margin:.2rem 0">'+(s.msn?"Mission client proposée par le chef.":s.ev?"Une situation attend votre décision.":s.log[0]||"Bienvenue au cabinet.")+'</p>'+(s.msn?'<p><b>Mission « '+esc(s.msn.client)+' »</b><br>Part immédiate : <b>'+money(s.msn.share)+'</b> · '+s.msn.eng+' énergie</p>'+pbt("msn",0,1,"Accepter la mission",s.ap<(s.msn.eng||0))+pbt("msn",0,0,"Décliner",false):'')+'</section>'
  +'<div class="g2">'+pill("tab",0,"DOSSIERS","#6a3d9a")+pill("tab",9,"TÉLÉPHONE"+(u?" ("+u+")":""),"#2a6f97")+pill("tab",3,"ÉTUDES","#1f7a4d")+pill("tab",5,"PERSO","#8e3b6e")+pill("tab",10,"CARRIÈRE","#7a5c1e")+(s.own?pill("tab",11,"MON CABINET","#2f6b5e"):"")+pill("next",0,"SEMAINE SUIVANTE","#e0701a")+'</div>'+firstH();
 }
 function mkRs(){return{co:COMP[rnd(COMP.length)],n:DGN[rnd(DGN.length)],t:["DG","DAF","Directeur administratif"][rnd(3)],r:15+rnd(25),z:rnd(3)}}
@@ -2574,7 +2640,15 @@ function render(){try{ensureFamily()}catch(e){}
   h+='<section><h2>Dossier '+(s.cur+1)+'</h2>'+qHtml(q,"ans")+(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="back">Retour aux dossiers</button>':'<button class="row" data-a="back">Revenir aux dossiers sans répondre</button>')+'</section>';
  }else{
   h+='<section><h2>Dossiers de la semaine · '+CAB[s.job].n+'</h2><div class="g">';
-  s.tk.forEach((t,i)=>{h+='<button class="row" data-a="open" data-k="'+i+'"'+(t.done||s.ap<EN[t.q.l-1]||s.ev?" disabled":"")+'>Dossier '+(i+1)+' : '+dn(t.q.d)+' (niveau '+t.q.l+') — '+(t.done?(t.q.a===t.q.c?"réussi":"raté"):EN[t.q.l-1]+" énergie")+'</button>'});
+  const canD=canDelegate(),tgs=canD?delegateTargets():[];
+  s.tk.forEach((t,i)=>{
+   h+='<button class="row" data-a="open" data-k="'+i+'"'+(t.done||s.ap<EN[t.q.l-1]||s.ev?" disabled":"")+'>Dossier '+(i+1)+' : '+dn(t.q.d)+' (niveau '+t.q.l+') — '+(t.done?(t.dlg?"délégué à "+esc(t.dlg)+" · ":"")+(t.q.a===t.q.c?"réussi":"raté"):EN[t.q.l-1]+" énergie")+'</button>';
+   if(!t.done&&canD&&tgs.length&&!s.ev){
+    h+='<div class="chips" style="margin:.15rem 0 .4rem">'+tgs.slice(0,4).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+i+'">Déléguer → '+esc(tg.n)+'</button>').join("")+'</div>';
+   }
+  });
+  if(!canD&&s.job>=0&&!s.own)h+='<p class="mut">Stagiaire : vous devez traiter vos dossiers vous-même (délégation à partir de Collaborateur).</p>';
+
   h+='</div><p class="mut">Les dossiers non traités disparaissent à la fin de la semaine.</p></section>'+lifeH();
  }
  if(s.tab!==6)h+='<button class="btn" data-a="next"'+(s.cur>=0||s.ev?" disabled":"")+'>Passer à la semaine suivante</button>';
@@ -2603,6 +2677,8 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="open")s.cur=k;
  else if(a==="back")s.cur=-1;
  else if(a==="ans")ans(k);
+ else if(a==="msn"){msnAct(+k===1);}
+ else if(a==="dlg"){doDelegate(+g,k);}
  else if(a==="next")nextWeek();
  else if(a==="train")train();
  else if(a==="act")act(g,k);
