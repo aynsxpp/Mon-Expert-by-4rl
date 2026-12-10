@@ -447,14 +447,17 @@ const BIG=[["un petit camion pour son commerce",9000000],["un terrain à Bingerv
 function orgOf(i){
  const c=CAB[i],o=[];
  const country=(c.q&&c.q.indexOf(" · ")>=0)?c.q.split(" · ").pop():"Côte d’Ivoire";
- const mk=(n,t,lv,boss)=>({n:n,t:t,g:"Cabinet",lv:lv,boss:boss?1:0,r:boss?50:40+rnd(20),d:0,dw:0,w:-1,q:-1,m:""});
- o.push(mk(c.chef,"Expert-comptable associé · chef du cabinet",0,1));
- if(c.cm)o.push(mk(c.cm,"Chef de mission",1));
+ const mk=(n,t,lv,boss,sex)=>({n:n,t:t,g:"Cabinet",lv:lv,boss:boss?1:0,r:boss?50:40+rnd(20),d:0,dw:0,w:-1,q:-1,m:"",sex:sex||(rnd(2)?"h":"f")});
+ // Infer sex from title if possible
+ const sexFrom=n=>{const x=(n||"").toLowerCase();if(x.startsWith("mme")||x.startsWith("m."))return x.startsWith("mme")?"f":"h";return rnd(2)?"h":"f"};
+ o.push(mk(c.chef,"Expert-comptable associé · chef du cabinet",0,1,sexFrom(c.chef)));
+ if(c.cm)o.push(mk(c.cm,"Chef de mission",1,0,sexFrom(c.cm)));
  const nS=[0,1,2][c.sz],nC=[2,2,3][c.sz];
- for(let k=0;k<nS;k++)o.push(mk(pickName(country,false),"Comptable senior",2));
+ for(let k=0;k<nS;k++){const sx=rnd(2)?"h":"f";o.push(mk(pickName(country,sx==="f"),"Comptable senior",2,0,sx));}
  for(let k=0;k<nC;k++){
   const isAsst=k===nC-1&&c.sz===0;
-  o.push(mk(pickName(country,isAsst),isAsst?"Assistante comptable":"Collaborateur",3));
+  const sx=isAsst?"f":(rnd(2)?"h":"f");
+  o.push(mk(pickName(country,sx==="f"),isAsst?"Assistante comptable":"Collaborateur",3,0,sx));
  }
  return o;
 }
@@ -1016,7 +1019,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1236,21 +1239,40 @@ function ctAllBtn(){
 }
 /* --- patrimoine : voitures et investissements --- */
 const CARS=[["Moto Yamaha 125",1200000],["Scooter Honda PCX",1800000],["Tricycle utilitaire",2500000],["Toyota Yaris d’occasion",4500000],["Suzuki Alto",5200000],["Hyundai i10",6800000],["Kia Picanto",7000000],["Dacia Sandero",8000000],["Renault Logan",8500000],["Toyota Corolla",9500000],["Peugeot 208",10000000],["Honda Civic",12000000],["Volkswagen Golf",13000000],["Renault Zoe (électrique)",14000000],["Nissan Qashqai",15000000],["Hyundai Tucson",16000000],["Kia Sportage",17000000],["Toyota RAV4",22000000],["Peugeot 508",22000000],["Toyota Hilux (pick-up)",24000000],["Ford Ranger (pick-up)",26000000],["Mitsubishi Pajero",28000000],["Audi A4",30000000],["Toyota Prado",32000000],["BMW Série 3",34000000],["Mercedes Classe C",38000000],["Tesla Model 3",38000000],["Lexus ES",42000000],["BMW Série 5",48000000],["Audi A6",50000000],["Mercedes Classe E",52000000],["Toyota Land Cruiser",52000000],["Range Rover",75000000],["Porsche Cayenne",95000000],["Mercedes Classe S",110000000],["Porsche 911",130000000],["Bentley Bentayga",190000000],["Ferrari Roma",270000000],["Rolls-Royce Ghost",280000000]];
+const HOUSES=[["Studio meublé (Abobo)",6500000,12000],["Appartement 2 pièces (Marcory)",18000000,28000],["Appartement 3 pièces (Cocody)",32000000,45000],["Villa 3 chambres (Bingerville)",55000000,75000],["Villa standing (Cocody Riviera)",95000000,120000],["Résidence de luxe (Plateau)",180000000,200000]];
+
 const INVT=[["Obligations d’État (UEMOA)",.0012,.001,"faible"],["Immobilier (parts et terrains)",.002,.006,"modéré"],["Fonds actions BRVM",.0025,.018,"élevé"],["Parts d’une entreprise locale",.0035,.03,"très élevé"],["Crypto-actifs",.004,.06,"extrême"]];
-function bi(){if(!s.bi)s.bi={cars:[],inv:[],n:1};return s.bi}
-function patTotal(){const b=s.bi;if(!b)return 0;return b.cars.reduce((a,c)=>a+(+c.v||0),0)+b.inv.reduce((a,v)=>a+(+v.v||0),0)}
+function bi(){if(!s.bi)s.bi={cars:[],inv:[],houses:[],n:1};if(!s.bi.houses)s.bi.houses=[];return s.bi}
+function patTotal(){const b=s.bi;if(!b)return 0;return b.cars.reduce((a,c)=>a+(+c.v||0),0)+b.inv.reduce((a,v)=>a+(+v.v||0),0)+(b.houses||[]).reduce((a,h)=>a+(+h.v||0),0)}
 function patWeek(){
  const b=s.bi;if(!b)return;
  b.cars.forEach(c=>{c.v=Math.max(0,Math.round(c.v*.9965));s.cash-=Math.round(c.v*.0004)});
  b.inv.forEach(v=>{const t=INVT[v.t];if(!t)return;const g=t[1]+(Math.random()+Math.random()+Math.random()-1.5)*2*t[2];v.v=Math.max(0,Math.round(v.v*(1+g)))});
+ (b.houses||[]).forEach(h=>{h.v=Math.max(0,Math.round(h.v*1.0008));s.cash-=(h.ch||0)}); // légère hausse de valeur, charges
+ // Charges famille (conjoint + enfants)
+ if(s.fam){
+  let ch=0;
+  if(s.fam.partner)ch+=25000;
+  (s.fam.kids||[]).forEach(k=>{k.age=(k.age||0)+1;ch+=15000+(k.age||0)*1500});
+  if(ch>0){s.cash-=ch;if(s.day%4===0)note("charges familiales de la semaine : −"+money(ch)+".");}
+ }
 }
 function patH(){
  const b=bi(),A=s.ph.pia||500000;
- let h='<p class="mut">Vos biens et placements comptent dans votre patrimoine et sont visibles sur votre profil.</p>';
+ let h='<p class="mut">Vos biens et placements comptent dans votre patrimoine et sont visibles sur votre profil. Les maisons entraînent des charges hebdomadaires.</p>';
  h+='<section><h2>Mes voitures</h2>'+(b.cars.length?b.cars.map(c=>'<p>🚗 <b>'+esc(c.n)+'</b><br><span class="mut">Valeur : '+money(c.v)+' (achetée '+money(c.p)+')</span></p>'+pbt("pcs",c.id,0,"Vendre pour "+money(Math.round(c.v*.9)),false)).join(""):'<p class="mut">Aucune voiture.</p>')+'</section>';
  h+='<section><h2>Acheter une voiture</h2><p class="mut">Une voiture perd de la valeur chaque semaine et demande un peu d’entretien.</p>'+'<div class="g">'+CARS.map((c,i)=>pbt("pcar",0,i,c[0]+" · "+money(c[1]),s.cash<c[1])).join("")+'</div>'+'</section>';
- h+='<section><h2>Mes investissements</h2>'+(b.inv.length?b.inv.map(v=>{const g=v.a?((v.v-v.a)/v.a*100):0;return'<p><b>'+esc((INVT[v.t]||["?"])[0])+'</b><br>Investi : '+money(v.a)+' · Valeur : '+money(v.v)+' <b style="color:'+(g>=0?"var(--ok)":"var(--ko)")+'">('+(g>=0?"+":"")+g.toFixed(1)+' %)</b></p>'+pbt("pis",v.id,0,"Vendre pour "+money(Math.round(v.v*.99)),false)}).join(""):'<p class="mut">Aucun investissement.</p>')+'</section>';
+ h+='<section><h2>Mes maisons</h2>'+( (b.houses||[]).length ? b.houses.map(h=>'<p>🏠 <b>'+esc(h.n)+'</b><br><span class="mut">Valeur : '+money(h.v)+' · Charges : '+money(h.ch)+'/semaine</span></p>'+pbt("phs",h.id,0,"Vendre pour "+money(Math.round(h.v*.92)),false)).join("") : '<p class="mut">Aucune maison.</p>')+'</section>';
+ h+='<section><h2>Acheter une maison</h2><p class="mut">La valeur monte légèrement chaque semaine, mais les charges (charges de copropriété, entretien, taxes) sont prélevées chaque semaine.</p><div class="g">'+HOUSES.map((x,i)=>pbt("phou",0,i,x[0]+" · "+money(x[1])+" · charges "+money(x[2])+"/sem.",s.cash<x[1])).join("")+'</div></section>';
+ h+='<section><h2>Mes investissements</h2>'+(b.inv.length?b.inv.map(v=>{const g=v.a?((v.v-v.a)/v.a*100):0;return'<p><b>'+esc((INVT[v.t]||["?"])[0])+'</b><br>Investi : '+money(v.a)+' · Valeur : '+money(v.v)+' <b style="color:'+(g>=0?"var(--ok)":"var(--ko)")+'">('+(g>=0?"+":"")+g.toFixed(1)+' %</b></p>'+pbt("pis",v.id,0,"Vendre pour "+money(Math.round(v.v*.99)),false)}).join(""):'<p class="mut">Aucun investissement.</p>')+'</section>';
  h+='<section><h2>Investir</h2><div class="chips">'+[100000,500000,2000000,10000000].map(a=>'<button class="chip'+(A===a?" on":"")+'" data-a="pia" data-k="'+a+'">'+fmt(a)+'</button>').join("")+'</div>'+INVT.map((t,i)=>pbt("pinv",0,i,t[0]+" · risque "+t[3]+" · "+money(A),s.cash<A)).join("")+'<p class="mut">Les rendements varient chaque semaine : on peut gagner comme perdre.</p></section>';
+ // Famille
+ if(s.fam&&(s.fam.partner||(s.fam.kids||[]).length)){
+  h+='<section><h2>Ma famille</h2>';
+  if(s.fam.partner)h+='<p>❤️ Conjoint(e) : <b>'+esc(s.fam.partner.n)+'</b></p>';
+  (s.fam.kids||[]).forEach(k=>h+='<p>👶 '+esc(k.n)+' ('+(k.age||0)+' an'+(k.age>1?"s":"")+')</p>');
+  h+='<p class="mut">Charges familiales hebdomadaires automatiques (conjoint + enfants).</p></section>';
+ }
  return h;
 }
 function patAct(a,g,k){
@@ -1261,6 +1283,8 @@ function patAct(a,g,k){
  if(a==="pcs"){const i=b.cars.findIndex(c=>c.id===+g);if(i<0)return true;const c=b.cars.splice(i,1)[0],p=Math.round(c.v*.9);s.cash+=p;note("vous vendez votre "+c.n+" pour "+money(p)+".");return true}
  if(a==="pinv"){const A=s.ph.pia||500000,t=INVT[k];if(!t||s.cash<A)return true;s.cash-=A;b.inv.push({id:b.n++,t:k,a:A,v:A,w:s.day});note("vous investissez "+money(A)+" : "+t[0]+".");return true}
  if(a==="pis"){const i=b.inv.findIndex(v=>v.id===+g);if(i<0)return true;const v=b.inv.splice(i,1)[0],p=Math.round(v.v*.99);s.cash+=p;note("vous revendez un placement pour "+money(p)+".");return true}
+ if(a==="phou"){const x=HOUSES[k];if(!x||s.cash<x[1])return true;s.cash-=x[1];b.houses.push({id:b.n++,n:x[0],p:x[1],v:x[1],ch:x[2],w:s.day});note("vous achetez une maison : "+x[0]+" (charges "+money(x[2])+"/semaine).");return true}
+ if(a==="phs"){const i=(b.houses||[]).findIndex(h=>h.id===+g);if(i<0)return true;const h=b.houses.splice(i,1)[0],p=Math.round(h.v*.92);s.cash+=p;note("vous vendez votre maison "+h.n+" pour "+money(p)+".");return true}
  return false;
 }
 /* --- amis et discussion --- */
@@ -1892,6 +1916,41 @@ function cont(i,k){
  }
  lim();
 }
+function rlAct(i,k){
+ const c=s.ct[i];if(!c||c.g!=="Cabinet"||c.boss)return;
+ if(!s.fam)s.fam={partner:null,kids:[]};
+ if(k===0){ // inviter à sortir
+  if(c.w===s.day||s.ap<8||s.cash<15000||c.r<40)return;
+  s.ap-=8;s.cash-=15000;c.w=s.day;
+  const ok=Math.random()<(0.45+c.r/200);
+  if(ok){c.r=cl(c.r+8+rnd(6),0,100);s.md+=5;note("sortie réussie avec "+c.n+" : la relation progresse ("+Math.round(c.r)+" %).");}
+  else{c.r=cl(c.r-2,0,100);s.md-=2;note(c.n+" a décliné poliment votre invitation.");}
+ }
+ else if(k===1){ // se mettre en couple
+  if(c.r<70||(s.fam.partner&&s.fam.partner.n))return;
+  s.fam.partner={n:c.n,sex:c.sex||"?"};
+  c.r=cl(c.r+10,0,100);s.md+=12;
+  note("vous êtes désormais en couple avec "+c.n+" !");
+  ntf("msg",c.n,"Nous sommes officiellement ensemble ❤️. Prends soin de toi.");
+ }
+ else if(k===2){ // enfant
+  if(!s.fam.partner||s.fam.partner.n!==c.n||s.ap<30||s.cash<50000||(s.fam.kids||[]).length>=4)return;
+  s.ap-=30;s.cash-=50000;
+  const namesH=["Koffi","Yao","Kwame","Jean","Lucas","Noah","Ethan","Amadou","Ibrahim","Samuel"];
+  const namesF=["Aïcha","Fatou","Awa","Emma","Léa","Sara","Mariam","Grace","Aminata","Inès"];
+  const isF=Math.random()<.5;
+  const nm=(isF?namesF:namesH)[rnd(isF?namesF.length:namesH.length)];
+  // Allow custom via prompt if possible
+  const given=window.prompt("Prénom de l’enfant :",nm);
+  const finalN=(given&&given.trim())?given.trim().slice(0,20):nm;
+  s.fam.kids=s.fam.kids||[];
+  s.fam.kids.push({n:finalN,age:0,sex:isF?"f":"h"});
+  s.md+=8;
+  note("naissance de "+finalN+" ! Votre famille s’agrandit (charges hebdomadaires en plus).");
+  ntf("msg",c.n,"Notre enfant "+finalN+" est là. Quelle joie !");
+ }
+ lim();
+}
 const pbt=(a,g,k,l,dis)=>'<button class="row" data-a="'+a+'" data-g="'+g+'" data-k="'+k+'"'+(dis?" disabled":"")+'>'+l+'</button>';
 function ctRow(c,i){
  if(s.own&&c.g==="Cabinet"){if(c.boss&&c.n==="Vous")return"";c=Object.assign({},c,{t:ownRole(c.t)})}
@@ -1909,6 +1968,20 @@ function ctcH(){
   if(c.d>0)h+='<p><b>Dette : '+money(c.d)+'</b></p>'+pbt("ct",sel,6,"Rembourser "+money(c.d),s.cash<c.d);
   h+=mb(0,c.boss?"Envoyer un point d’avancement":"Envoyer un message",2,0)+mb(1,"Appeler",4,500)+mb(2,c.boss?"Passer le voir au bureau":"Prendre des nouvelles",6,2000);
   if(!c.boss)h+='<p class="mut" style="margin:.5rem 0 .2rem">Demander de l’argent :</p>'+[20000,50000,100000].map((a,i)=>pbt("ct",sel,3+i,"Demander "+money(a),c.q===s.day||c.d>0)).join("")+'<input id="aq" type="number" min="5000" placeholder="Montant libre" value="'+(s.ph.aq||"")+'" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.3rem 0">'+pbt("cq",sel,0,"Demander ce montant",c.q===s.day||c.d>0);
+  // Relations amoureuses (collègue de sexe opposé)
+  const mySex=s.ch&&s.ch.g==="f"?"f":"h";
+  const opp=c.sex&&c.sex!==mySex&&c.g==="Cabinet"&&!c.boss;
+  if(opp){
+   h+='<p class="mut" style="margin:.6rem 0 .2rem"><b>Relation amoureuse</b></p>';
+   if(s.fam&&s.fam.partner&&s.fam.partner.n===c.n){
+    h+='<p>Vous êtes en couple avec '+esc(c.n)+'.</p>';
+    h+=pbt("rl",sel,2,"Proposer d’avoir un enfant (30 énergie, 50 000 FCFA)",s.ap<30||s.cash<50000||(s.fam.kids||[]).length>=4);
+    if((s.fam.kids||[]).length)h+='<p class="mut">Vos enfants : '+(s.fam.kids.map(k=>esc(k.n)).join(", "))+'</p>';
+   }else if(c.r>=40){
+    h+=pbt("rl",sel,0,"Inviter à sortir (8 énergie, 15 000 FCFA)",s.ap<8||s.cash<15000||c.w===s.day);
+    if(c.r>=70)h+=pbt("rl",sel,1,"Se mettre en couple",false);
+   }else h+='<p class="mut">Relation trop faible pour inviter (besoin de 40 % minimum).</p>';
+  }
   return h;
  }
  let h=ctAllBtn();
@@ -2340,6 +2413,7 @@ app.addEventListener("click",ev=>{
  else if(a==="ln")loan(k);
  else if(a==="bk")bank(k);
  else if(a==="ct")cont(+g,k);
+ else if(a==="rl")rlAct(+g,k);
  else if(a==="dp")dpset(g,k);
  else if(a==="dtg")dptg(g,k);
  else if(a==="dok")dok();
