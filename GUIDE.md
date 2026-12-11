@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 1.16)
+# Cabinet : guide d'installation (version 1.17)
 
 ## Contenu du dossier
 
@@ -89,3 +89,12 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Tutoriel pour les nouveaux** : 14 étapes (semaine et énergie, dossiers, jauges, argent, téléphone, relations, emploi, études, DECOFI, fraudes et avocats, classement, compte, premiers pas). Il s'ouvre tout seul au début d'une nouvelle partie (seulement pour un joueur qui n'a encore traité aucun dossier) et se rouvre avec le bouton « 📖 Tutoriel » de l'accueil ou depuis le menu du compte. L'étape est mémorisée dans la sauvegarde : un joueur qui a terminé ou passé le tutoriel ne le revoit pas sur un autre appareil.
 - **Premiers pas** : une liste d'objectifs sur l'accueil (3 dossiers, 3 semaines, 12 % de compétence, test d'anglais, compte en ligne), masquable.
 - **Classement** : 🥇 or pour le 1er, 🥈 argent pour le 2e, 🥉 bronze pour le 3e, avec un podium en haut de la liste et des lignes colorées. Rien à changer côté Supabase.
+
+## Nouveautés de la version 1.17
+
+- **Écran de connexion** : « Nouveau parcours » / « Se connecter », splash plus clair (Mon Expert).
+- **Interface** : police system-ui (moderne, lisible), cadres arrondis avec ombre douce (effet bulle), couleurs adoucies.
+- **Carrière** : postes supplémentaires (Chef comptable, Directeur des affaires financières) et historique type LinkedIn.
+- **Cabinets internationaux** : exigences relevées pour les Big 4 et réseaux (France, Canada, Suisse…).
+- **Effet argent** : montants exacts affichés (+ / −) et son plus doux.
+- **Tatouages** : 6 nouveaux motifs plus réalistes.

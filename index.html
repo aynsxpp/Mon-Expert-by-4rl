@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mon Expert">
-<meta name="theme-color" content="#2b1b8a">
+<meta name="theme-color" content="#c45e0f">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,50 +19,50 @@ window.CABINET_CONFIG={
 };
 </script>
 <style>
-:root{--bg:#f4f1e8;--ink:#1d2a2b;--mut:#5e6b6c;--card:#fffdf7;--line:#d8d3c0;--acc:#b85a12;--ok:#1f7a4d;--ko:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a1a;--ink:#ece8da;--mut:#9aa8a8;--card:#182424;--line:#2b3b3b;--acc:#ff9d52;--ok:#5fd29a;--ko:#ff8a80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101a1a;--ink:#ece8da;--mut:#9aa8a8;--card:#182424;--line:#2b3b3b;--acc:#ff9d52;--ok:#5fd29a;--ko:#ff8a80;color-scheme:dark}
+:root{--bg:#f7f4ec;--ink:#1a2425;--mut:#5a6768;--card:#fffcf5;--line:#e0d9c4;--acc:#c45e0f;--ok:#1a7a4a;--ko:#b3261e;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1818;--ink:#ece8da;--mut:#9aa8a8;--card:#162222;--line:#2a3a3a;--acc:#ff9a4a;--ok:#5fd29a;--ko:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1818;--ink:#ece8da;--mut:#9aa8a8;--card:#162222;--line:#2a3a3a;--acc:#ff9a4a;--ok:#5fd29a;--ko:#ff8a80;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:14px/1.35 Georgia,"Times New Roman",serif}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 main{max-width:46rem;margin:0 auto;padding:.5rem .6rem 4.6rem}
-h1{font-size:1.6rem;margin:0 0 .2rem}
-h2{font-size:.95rem;margin:0 0 .35rem}
+h1{font-size:1.6rem;margin:0 0 .2rem;font-weight:700;letter-spacing:-.02em}
+h2{font-size:.98rem;margin:0 0 .35rem;font-weight:650}
 .sub,.mut{color:var(--mut)}
 .mut{font-size:.9rem}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;margin-bottom:.5rem}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:.5rem;padding:.25rem .4rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin-bottom:.5rem}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:.3rem .45rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .stats small{display:block;color:var(--mut);font-size:.65rem}
 .stats b{font-variant-numeric:tabular-nums;font-size:.78rem}
-.bar{display:block;height:.4rem;background:var(--line);border-radius:.2rem;margin-top:.25rem}
-.bar u{display:block;height:100%;background:var(--acc);border-radius:.2rem}
-section{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.55rem;margin-bottom:.5rem}
+.bar{display:block;height:.4rem;background:var(--line);border-radius:.25rem;margin-top:.25rem}
+.bar u{display:block;height:100%;background:var(--acc);border-radius:.25rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:1.1rem;padding:.6rem;margin-bottom:.55rem;box-shadow:0 4px 14px rgba(0,0,0,.05)}
 button{font:inherit;color:var(--ink);cursor:pointer}
-.opt,.row{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .55rem;margin:0 0 .35rem}
+.opt,.row{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:.85rem;padding:.45rem .6rem;margin:0 0 .4rem;box-shadow:0 1px 4px rgba(0,0,0,.03)}
 .opt.ok{border-color:var(--ok);box-shadow:inset 4px 0 var(--ok)}
 .opt.ko{border-color:var(--ko);box-shadow:inset 4px 0 var(--ko)}
 button[disabled]{opacity:.55;cursor:not-allowed}
-.btn{width:100%;background:var(--acc);color:#fff;border:0;border-radius:.5rem;padding:.55rem;font-weight:700;margin-bottom:.5rem}
+.btn{width:100%;background:var(--acc);color:#fff;border:0;border-radius:.9rem;padding:.6rem;font-weight:700;margin-bottom:.5rem;box-shadow:0 3px 10px rgba(180,80,10,.25)}
 :root:not([data-theme="light"]) .btn{color:#101a1a}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 ul{padding-left:1.1rem;margin:0}
 table{width:100%;border-collapse:collapse}
 th,td{border-bottom:1px solid var(--line);padding:.2rem .4rem;text-align:left}
 details{margin-bottom:.7rem}
-textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.5rem;margin-bottom:.6rem}
-#reset{font-size:.85rem;background:none;border:1px solid var(--line);border-radius:.4rem;padding:.3rem .6rem;color:var(--mut)}
+textarea{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:.85rem;padding:.5rem;margin-bottom:.6rem}
+#reset{font-size:.85rem;background:none;border:1px solid var(--line);border-radius:.6rem;padding:.3rem .6rem;color:var(--mut)}
 @media (min-width:30rem){.stats{grid-template-columns:repeat(4,1fr)}}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}.chip{border:1px solid var(--line);background:var(--bg);border-radius:1rem;padding:.25rem .6rem}.chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-.pill{display:block;width:100%;border:0;border-radius:2rem;padding:.7rem;font-weight:700;color:#fff;margin:0}.g,.g2,.g3{display:grid;gap:.35rem;margin-bottom:.4rem}.g{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}.g .row,.g .opt{margin:0}.chip{font-size:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}.chip{border:1px solid var(--line);background:var(--bg);border-radius:1.2rem;padding:.28rem .7rem}.chip.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.pill{display:block;width:100%;border:0;border-radius:2rem;padding:.75rem;font-weight:700;color:#fff;margin:0}.g,.g2,.g3{display:grid;gap:.35rem;margin-bottom:.4rem}.g{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}.g .row,.g .opt{margin:0}.chip{font-size:.8rem}
 
-body{font-size:16px;line-height:1.45}
+body{font-size:16px;line-height:1.5}
 main{max-width:52rem;padding:.8rem .9rem 6.2rem}
 h1{font-size:1.75rem}h2{font-size:1.12rem;margin-bottom:.5rem}
 .mut{font-size:.95rem}
-.stats{gap:.45rem;margin-bottom:.7rem}.stats div{padding:.45rem .6rem}.stats small{font-size:.78rem}.stats b{font-size:1rem}
-section{padding:.85rem;margin-bottom:.7rem}
-.opt,.row{padding:.7rem .9rem;margin-bottom:.5rem;font-size:1rem}
-.chip{font-size:.95rem;padding:.45rem .85rem}
+.stats{gap:.45rem;margin-bottom:.7rem}.stats div{padding:.5rem .65rem;border-radius:1.1rem}.stats small{font-size:.78rem}.stats b{font-size:1rem}
+section{padding:.9rem;margin-bottom:.75rem;border-radius:1.15rem}
+.opt,.row{padding:.75rem .95rem;margin-bottom:.5rem;font-size:1rem;border-radius:.95rem}
+.chip{font-size:.95rem;padding:.45rem .9rem;border-radius:1.3rem}
 .pill{padding:1rem;font-size:1rem}
 .bar{height:.55rem}
 .g{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
@@ -442,7 +442,7 @@ const CAB=[
 {n:"Groupe Ébène Audit",q:"Plateau",sz:2,pr:88,rq:52,sal:1.55,sv:1.55,lr:1.25,chef:"Mme Ébène-Koné",cm:"M. Fofana"}
 ];
 const SZ=["Petit cabinet","Cabinet moyen","Grand cabinet"];
-const GR=[["Stagiaire",0],["Collaborateur",12],["Comptable senior",28],["Chef de mission",45],["Manager",58]],GT=GR.map(x=>x[0]).concat(["Expert-comptable"]),GM=[1,1.2,1.5,1.9,2.4,3];
+const GR=[["Stagiaire",0],["Collaborateur",12],["Comptable senior",28],["Chef comptable",40],["Chef de mission",48],["Manager",58],["Directeur des affaires financières",72]],GT=GR.map(x=>x[0]).concat(["Expert-comptable"]),GM=[1,1.15,1.4,1.7,2.0,2.4,2.9,3.4];
 const LOC=[["Abobo",.5,0],["Yopougon",.55,2],["Treichville",.7,5],["Marcory",.9,8],["Cocody",1.2,14],["Deux-Plateaux",1.25,15],["Biétry",1.4,18],["Plateau",1.8,25]],BLD=[3500000,11000000,28000000],CAP=[3,6,10];
 const POST=[["Assistante comptable",120000,.6],["Collaborateur",200000,1],["Comptable senior",330000,1.6],["Chef de mission",520000,2.4],["Expert-comptable associé",850000,3.6]];
 const COMP=["SOTRACI","Agro Ivoire","Lagune Textile","Pharma Plus","Bâtir CI","Transport Sahel","Cacao Export","Telecom Afrique","Banque Atlantique","Hôtel Ébène","Brasserie Nord","Énergie Verte"],DGN=["M. Bamba","Mme Koffi","M. Sidibé","Mme Tano","M. Gbagbo","Mme Doumbia","M. Aka","Mme Ouattara"],EXN=["M. Kacou","Mme Dosso","M. Zadi","Mme N’Dri","M. Cissé","Mme Fadiga"];
@@ -476,17 +476,17 @@ const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c
 const LAW=[["Me Kouadio Brou","Défense pénale générale",1],["Me Awa Sylla","Procédure pénale",2],["Me Rachel Amon","Droit commercial OHADA",2],["Me Jean-Marc Ettien","Contentieux fiscal",3],["Me Boubacar Cissé","Droit pénal des affaires",3],["Me Hamed Traoré","Criminalité économique",4],["Me Désiré Gnahoré","Fraude comptable et fiscale",4],["Me Fatoumata Diabaté","Fraude, blanchiment et corruption",5],["Me Estelle Mbaye","Droit financier international",5]];
 const LPR=[0,250000,600000,1500000,3500000,8000000];
 const BIG=[["un petit camion pour son commerce",9000000],["un terrain à Bingerville",12000000],["la rénovation complète de la maison familiale",7500000],["un véhicule pour la famille",6000000],["une boutique au marché de Treichville",15000000],["un grand congélateur et un groupe électrogène pour son commerce",3500000]];
-[["Deloitte Côte d’Ivoire","Abidjan · Plateau","M. Kouyaté",82,2.1,4,"C1"],["PwC Côte d’Ivoire","Abidjan · Plateau","Mme Diomandé",80,2.05,4,"C1"],["EY Côte d’Ivoire","Abidjan · Plateau","M. Sangaré",79,2,3,"B2"],["KPMG Côte d’Ivoire","Abidjan · Plateau","Mme Coulibaly",78,1.95,3,"B2"],["Mazars Côte d’Ivoire","Abidjan · Cocody","M. Yéo",70,1.7,2,"B2"],["BDO Côte d’Ivoire","Abidjan · Marcory","Mme Ouédraogo",66,1.55,2,"B2"],["Grant Thornton Côte d’Ivoire","Abidjan · Plateau","M. Diallo",68,1.6,2,"B2"],["Baker Tilly Côte d’Ivoire","Abidjan · Cocody","Mme Tano",64,1.5,2,"B1"]].forEach(c=>{LOCX.push(CAB.length);CAB.push({n:c[0],q:c[1],sz:2,pr:90+Math.round(c[3]/10),rq:c[3],sal:c[4],sv:1.45,lr:1.45,chef:c[2],cm:"Mme Yapi",cr:c[5],le:c[6]})});
+[["Deloitte Côte d’Ivoire","Abidjan · Plateau","M. Kouyaté",88,2.25,4,"C1"],["PwC Côte d’Ivoire","Abidjan · Plateau","Mme Diomandé",86,2.2,4,"C1"],["EY Côte d’Ivoire","Abidjan · Plateau","M. Sangaré",85,2.15,4,"B2"],["KPMG Côte d’Ivoire","Abidjan · Plateau","Mme Coulibaly",84,2.1,4,"B2"],["Mazars Côte d’Ivoire","Abidjan · Cocody","M. Yéo",78,1.9,3,"B2"],["BDO Côte d’Ivoire","Abidjan · Marcory","Mme Ouédraogo",74,1.75,3,"B2"],["Grant Thornton Côte d’Ivoire","Abidjan · Plateau","M. Diallo",76,1.8,3,"B2"],["Baker Tilly Côte d’Ivoire","Abidjan · Cocody","Mme Tano",72,1.7,3,"B1"]].forEach(c=>{LOCX.push(CAB.length);CAB.push({n:c[0],q:c[1],sz:2,pr:90+Math.round(c[3]/10),rq:c[3],sal:c[4],sv:1.45,lr:1.45,chef:c[2],cm:"Mme Yapi",cr:c[5],le:c[6]})});
 // Cabinets internationaux connus (Big 4 et réseaux) — International seulement
-const BIGF=[["Deloitte France","Paris · France","M. Dupont",88,2.4,5,"C1"],["PwC France","Paris · France","Mme Martin",87,2.35,5,"C1"],["EY France","Paris · France","M. Bernard",86,2.3,4,"C1"],["KPMG France","Paris · France","Mme Petit",85,2.25,4,"C1"],
-["Deloitte Canada","Toronto · Canada","M. Thompson",90,2.5,5,"C1"],["PwC Canada","Montréal · Canada","Mme Tremblay",89,2.45,5,"C1"],["EY Canada","Toronto · Canada","M. Roy",88,2.4,4,"C1"],["KPMG Canada","Vancouver · Canada","M. Chen",87,2.35,4,"C1"],
-["Deloitte Allemagne","Frankfurt · Allemagne","Herr Schmidt",87,2.4,5,"C1"],["PwC Allemagne","München · Allemagne","Frau Weber",86,2.35,4,"C1"],
-["Deloitte Suisse","Zürich · Suisse","M. Müller",92,2.6,5,"C1"],["PwC Suisse","Genève · Suisse","Mme Favre",91,2.55,5,"C1"],
-["Deloitte Pays-Bas","Amsterdam · Pays-Bas","M. de Vries",86,2.35,4,"C1"],["PwC Pays-Bas","Rotterdam · Pays-Bas","Mme Jansen",85,2.3,4,"C1"],
-["Deloitte Luxembourg","Luxembourg · Luxembourg","M. Schmit",90,2.5,5,"C1"],["PwC Luxembourg","Luxembourg · Luxembourg","Mme Weber",89,2.45,4,"C1"],
-["Mazars France","Paris · France","M. Lefèvre",78,2.0,3,"B2"],["BDO France","Lyon · France","Mme Moreau",75,1.9,3,"B2"],
-["Deloitte Maroc","Casablanca · Maroc","M. Benali",80,2.1,3,"B2"],["PwC Maroc","Casablanca · Maroc","Mme Alaoui",79,2.05,3,"B2"],
-["Deloitte Sénégal","Dakar · Sénégal","M. Diop",76,1.95,2,"B2"],["PwC Sénégal","Dakar · Sénégal","Mme Ndiaye",75,1.9,2,"B2"]
+const BIGF=[["Deloitte France","Paris · France","M. Dupont",98,2.6,5,"C1"],["PwC France","Paris · France","Mme Martin",97,2.55,5,"C1"],["EY France","Paris · France","M. Bernard",96,2.5,5,"C1"],["KPMG France","Paris · France","Mme Petit",95,2.45,5,"C1"],
+["Deloitte Canada","Toronto · Canada","M. Thompson",99,2.7,5,"C1"],["PwC Canada","Montréal · Canada","Mme Tremblay",98,2.65,5,"C1"],["EY Canada","Toronto · Canada","M. Roy",97,2.6,5,"C1"],["KPMG Canada","Vancouver · Canada","M. Chen",96,2.55,5,"C1"],
+["Deloitte Allemagne","Frankfurt · Allemagne","Herr Schmidt",97,2.6,5,"C1"],["PwC Allemagne","München · Allemagne","Frau Weber",96,2.55,5,"C1"],
+["Deloitte Suisse","Zürich · Suisse","M. Müller",99,2.8,5,"C1"],["PwC Suisse","Genève · Suisse","Mme Favre",98,2.75,5,"C1"],
+["Deloitte Pays-Bas","Amsterdam · Pays-Bas","M. de Vries",96,2.55,5,"C1"],["PwC Pays-Bas","Rotterdam · Pays-Bas","Mme Jansen",95,2.5,5,"C1"],
+["Deloitte Luxembourg","Luxembourg · Luxembourg","M. Schmit",98,2.7,5,"C1"],["PwC Luxembourg","Luxembourg · Luxembourg","Mme Weber",97,2.65,5,"C1"],
+["Mazars France","Paris · France","M. Lefèvre",88,2.2,4,"B2"],["BDO France","Lyon · France","Mme Moreau",85,2.1,4,"B2"],
+["Deloitte Maroc","Casablanca · Maroc","M. Benali",90,2.3,4,"B2"],["PwC Maroc","Casablanca · Maroc","Mme Alaoui",89,2.25,4,"B2"],
+["Deloitte Sénégal","Dakar · Sénégal","M. Diop",86,2.15,3,"B2"],["PwC Sénégal","Dakar · Sénégal","Mme Ndiaye",85,2.1,3,"B2"]
 ];
 const INTX=[];
 BIGF.forEach(c=>{
@@ -513,7 +513,7 @@ function orgOf(i){
 }
 
 const INK=[["Noir","#14181f"],["Bleu nuit","#1d2c52"],["Bordeaux","#4a1626"],["Vert profond","#12392f"],["Blanc (peau foncée)","#f3efe4"]];
-const TT=[["Papillon à la joue",35000],["Rose à la tempe",40000],["Branche fleurie",55000],["Croissant et étoiles",30000],["Motif au henné (front)",25000],["Ailes à la clavicule",70000],["Mandala au sternum",60000],["Guirlande de fleurs",65000]];
+const TT=[["Papillon à la joue",35000],["Rose à la tempe",40000],["Branche fleurie",55000],["Croissant et étoiles",30000],["Motif au henné (front)",25000],["Ailes à la clavicule",70000],["Mandala au sternum",60000],["Guirlande de fleurs",65000],["Ancre au poignet",45000],["Phrase discrète (avant-bras)",50000],["Lion sur l’épaule",90000],["Vague minimaliste",40000],["Cœur géométrique",38000],["Écriture en arabe",55000]];
 const ACC=[["Lunettes",15000],["Chaîne en or",40000],["Casquette",9000],["Bonnet",7000],["Serre-tête",6000],["Foulard de tête",12000],["Collier de perles",30000],["Pendentif",25000],["Écharpe",14000],["Lunettes de soleil",18000]];
 const EPN=["Aucune","Clou","Anneaux","Perles","Pendantes","Doubles anneaux"],EP=[0,6000,22000,18000,30000,35000];
 const LPN=["Naturel","Rouge","Prune","Corail","Bordeaux","Rose"],LIPC=["","#b3243b","#8e2a4f","#d9665a","#6b1e2e","#e58aa0"];
@@ -749,7 +749,7 @@ function field(id,label,attrs){
  const i=h("input",Object.assign({id:id,name:id},attrs));
  return{i:i,n:h("div",{},[h("label",{for:id,text:label}),i])};
 }
-function showSplash(t){showOv([h("h1",{text:"Cabinet"}),h("p",{class:"mut",text:t||"Connexion au serveur…"})])}
+function showSplash(t){showOv([h("div",{style:"text-align:center;padding:1.2rem 0 .4rem"},[h("div",{style:"font-size:2.4rem;line-height:1;margin-bottom:.35rem"},[document.createTextNode("📊")]),h("h1",{style:"margin:0;font-size:1.7rem;letter-spacing:-.02em",text:"Mon Expert"}),h("p",{class:"mut",style:"margin:.25rem 0 0;font-size:.95rem",text:t||"Connexion au serveur…"})])])}
 
 function showAuth(mode,msg,good){
  const sg=mode==="s";
@@ -757,7 +757,7 @@ function showAuth(mode,msg,good){
  const f=h("form",{novalidate:true});
  const tabs=h("div",{class:"sw"},[
   h("button",{type:"button",class:sg?"":"on",text:"Se connecter",on:{click:()=>showAuth("l")}}),
-  h("button",{type:"button",class:sg?"on":"",text:"Créer un compte",on:{click:()=>showAuth("s")}})
+  h("button",{type:"button",class:sg?"on":"",text:"Nouveau parcours",on:{click:()=>showAuth("s")}})
  ]);
  let fi,fn,fe,fp,fq;
  const pws=[];
@@ -809,7 +809,14 @@ function showAuth(mode,msg,good){
   hideOv();setSt(AC.d?"pending":"ok");render();loadNews(true);
   if(AC.d)push();
  });
- showOv([h("h1",{text:"Expert-comptable stagiaire"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
+ showOv([
+  h("div",{style:"text-align:center;margin-bottom:.6rem"},[
+    h("div",{style:"font-size:2.1rem;line-height:1;margin-bottom:.25rem"},[document.createTextNode("📊")]),
+    h("h1",{style:"margin:0;font-size:1.55rem",text:sg?"Nouveau parcours":"Se connecter"}),
+    h("p",{class:"mut",style:"margin:.3rem 0 0",text:sg?"Créez votre compte et commencez votre carrière d’expert-comptable.":"Retrouvez votre partie sur n’importe quel appareil."})
+  ]),
+  tabs,f,supportBlock()
+]);
 }
 
 function showForgot(em0){
@@ -989,7 +996,7 @@ function pinfo(){
  histSync();
  const fam=s.fam?{partner:s.fam.partner?s.fam.partner.n:null,kids:(s.fam.kids||[]).map(k=>({n:k.n,age:k.age||0}))}:null;
  const hs=(s.hs||[]).slice(-8).map(x=>({n:x.n,p:x.p,f:x.f,t:x.t,g:x.g}));
- return{g:GT[Math.max(0,Math.min(5,s.ec?5:(s.gr||0)))]||"",c:Math.floor(s.c||0),w:s.day||0,o:s.own?1:0,e:s.ec?1:0,a:safeCh(s.ch),ce:certNames(),em:j?j.n:"",py:j?j.p:"",fam:fam,hs:hs};
+ return{g:GT[Math.max(0,Math.min(7,s.ec?7:(s.gr||0)))]||"",c:Math.floor(s.c||0),w:s.day||0,o:s.own?1:0,e:s.ec?1:0,a:safeCh(s.ch),ce:certNames(),em:j?j.n:"",py:j?j.p:"",fam:fam,hs:hs};
 }
 function syncProfile(force){
  if(!ON||!AC||s.intro)return;
@@ -1018,7 +1025,7 @@ function podH(R){
   return'<div class="p'+p.r+'"><div>'+rk(p.r)+'</div><span class="pav" style="display:block;margin:.2rem auto">'+a2+'</span><b style="font-size:.85rem">'+esc(p.n)+(e?" (vous)":"")+'</b><br><small>'+money(e?wealth():p.w)+'</small></div>'};
  return'<div class="pod">'+[2,1,3].map(r=>T.find(p=>p.r===r)).filter(Boolean).map(c).join("")+'</div>'}
 function pRow(p,i,src){
- const e=AC&&p.n===AC.n,q=e?{a:s.ch,g:GT[Math.max(0,Math.min(5,s.ec?5:(s.gr||0)))]||"",em:(jobPlace()||{}).n||""}:prof(p);
+ const e=AC&&p.n===AC.n,q=e?{a:s.ch,g:GT[Math.max(0,Math.min(7,s.ec?7:(s.gr||0)))]||"",em:(jobPlace()||{}).n||""}:prof(p);
  const av2=q.a?avHtml(q.a,40):'<span class="ini">'+esc((p.n||"?").charAt(0).toUpperCase())+'</span>';
  return'<button class="row ph-r'+(p.r>=1&&p.r<=3?" g"+p.r:"")+'" data-a="clsp" data-g="'+src+'" data-k="'+i+'"><span class="rkn">'+rk(p.r)+'</span><span class="pav">'+av2+'</span><span style="flex:1;min-width:0"><b>'+esc(p.n)+(e?" (vous)":"")+'</b><br><small class="mut">'+esc(q.g||"")+(q.em?" · "+esc(q.em):"")+'</small></span><span><b>'+money(e?wealth():p.w)+'</b></span></button>';
 }
@@ -1088,7 +1095,7 @@ function oc(x){return s.own?({"Chef du cabinet":"Associés","Collègues":"Employ
 function ownTxt(t){if(!s||!s.own||typeof t!=="string")return t;return t.replace(/le chef du cabinet/g,"vos associés").replace(/au chef/g,"aux associés").replace(/des collègues/g,"des employés").replace(/le patron/g,"un associé").replace(/le chef/g,"un associé")}
 /* --- annonces de mise a jour sur l'accueil --- */
 var NEWS=[],newsAt=0;
-const UPD=[{id:"u27",t:"Mise à jour 1.15 : ce qui change",l:["Fin de mois : moins de 2 dossiers = retenue claire sur le salaire (net ÷ 3).","Missions du patron : en bas de l’échelle, participez et touchez une part immédiate.","Délégation de dossiers : Collaborateur+ ou cabinet propriétaire ; le stagiaire doit tout traiter lui-même.","Activités collègues / chef / sorties : plus toutes les semaines (cadence type formation).","À l’étranger (pays non francophones) : contacts pro et connaissances vous parlent en anglais."]},{id:"u26",t:"Mise à jour 1.14 : Mon Expert by 4RL",l:["Identité : Mon Expert by 4RL, logo 4RL, support 4rlstudios@gmail.com.","Offres d’emploi : Voir le contrat (signer / négocier / plus tard) ou Refuser — vous n’êtes embauché qu’en signant. Délai d’expiration.","Papa apparaît dans Contacts (même sur une ancienne partie).","Envoi d’argent aux amis : messages d’erreur plus clairs, connexion requise.","Messages d’amis réels aussi dans les notifications.","Tutoriel mis à jour avec tous les systèmes récents."]},{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
+const UPD=[{id:"u28",t:"Mise à jour 1.17 : ce qui change",l:["Écran d’accueil et connexion : Nouveau parcours / Se connecter, plus clair et plus soigné.","Police moderne (system-ui) et cadres arrondis avec ombre douce (effet « bulle »).","Couleurs adoucies, accent moins saturé.","Parcours pro : nouveaux postes (Chef comptable, Directeur des affaires financières) et historique type LinkedIn.","Cabinets internationaux (Big 4, France, Canada…) : exigences nettement plus élevées.","Effet argent : montants exacts + / − et son plus doux.","Tatouages supplémentaires plus réalistes."]},{id:"u27",t:"Mise à jour 1.15 : ce qui change",l:["Fin de mois : moins de 2 dossiers = retenue claire sur le salaire (net ÷ 3).","Missions du patron : en bas de l’échelle, participez et touchez une part immédiate.","Délégation de dossiers : Collaborateur+ ou cabinet propriétaire ; le stagiaire doit tout traiter lui-même.","Activités collègues / chef / sorties : plus toutes les semaines (cadence type formation).","À l’étranger (pays non francophones) : contacts pro et connaissances vous parlent en anglais."]},{id:"u26",t:"Mise à jour 1.14 : Mon Expert by 4RL",l:["Identité : Mon Expert by 4RL, logo 4RL, support 4rlstudios@gmail.com.","Offres d’emploi : Voir le contrat (signer / négocier / plus tard) ou Refuser — vous n’êtes embauché qu’en signant. Délai d’expiration.","Papa apparaît dans Contacts (même sur une ancienne partie).","Envoi d’argent aux amis : messages d’erreur plus clairs, connexion requise.","Messages d’amis réels aussi dans les notifications.","Tutoriel mis à jour avec tous les systèmes récents."]},{id:"u25",t:"Mise à jour 1.13 : ce qui change",l:["Effet argent : +xxx FCFA en vert ou −xxx en rouge à l’écran, avec un petit son, quand vous gagnez ou perdez de l’argent.","Dossier raté : la compétence baisse vraiment (appliquez-vous).","Banque : montants libres pour dépôts à terme et prêts.","Papa est dans vos contacts : il peut être fier de vous.","Couple et famille : sorties, officialisation, enfants, rupture ; messages de Papa et Maman.","Recherche Local : réservée aux cabinets de Côte d’Ivoire."]},{id:"u24",t:"Mise à jour 1.12 : ce qui change",l:["Enfants : 1 an = 52 semaines (plus de croissance trop rapide).","Moins de 2 dossiers traités : salaire du mois divisé par 3.","Nouvelles de tous les contacts : coût selon le nombre de contacts.","Local = cabinets de Côte d’Ivoire uniquement ; Deloitte France, PwC Canada, etc. dans International.","Profil et Carrière : parcours, certifications et biens en sections déroulantes ; situation (célibataire / en couple / enfants).","Patrimoine : Véhicules, Maisons, Investissements en listes déroulantes.","Plus d’investissements et de dossiers piège (réponses très proches)."]},{id:"u23",t:"Mise à jour 1.11 : ce qui change",l:["Recherche de cabinets corrigée : le clavier ne se ferme plus en tapant, résultats affichés pour Deloitte, PwC, EY, etc.","Montant libre pour les investissements (Patrimoine).","Envoi d’argent aux amis : possible depuis le compte courant et le livret.","Nouvel onglet Marché dans Emplois : publier votre cabinet à un prix fixe."]},{id:"u22",t:"Mise à jour 1.10 : ce qui change",l:["Maisons dans Patrimoine : 6 types (studio à résidence de luxe). Elles prennent un peu de valeur et génèrent des charges hebdomadaires.","Relations amoureuses : avec un collègue de sexe opposé, invitez-le/la à sortir (relation ≥ 40 %), passez en couple (≥ 70 %), puis concevez des enfants (prénom libre). La famille entraîne des charges supplémentaires chaque semaine.","Les enfants grandissent chaque semaine (âge +1)."]},{id:"u21",t:"Mise à jour 1.9 : ce qui change",l:["Recherche de cabinets dans Emplois : tapez « PwC Canada », « Deloitte France », « EY », « KPMG »… pour trouver les grands réseaux (France, Canada, Allemagne, Suisse, Pays-Bas, Luxembourg, Maroc, Sénégal…).","Les propositions d’emploi précisent désormais CDD ou CDI. En acceptant, le contrat de travail s’affiche (durée, salaire, avantages, période d’essai) et vous pouvez négocier le salaire avant de signer."]},{id:"u20",t:"Mise à jour 1.8 : ce qui change",l:["Noms des collègues et collaborateurs adaptés au pays : listes de prénoms masculins et féminins pour la Chine, le Japon, le Kenya, le Canada, l’Allemagne, la Suisse, le Brésil, l’Inde, le Luxembourg, l’Éthiopie, l’Égypte, le Ghana, la RD Congo, le Tchad, le Maroc, l’Algérie, l’Arabie saoudite, les Émirats arabes unis, la France, le Sénégal, le Rwanda et les Pays-Bas."]},{id:"u19",t:"Mise à jour 1.7 : ce qui change",l:["Nouveau : un tutoriel pas à pas pour les nouveaux joueurs (14 étapes). Il s’ouvre tout seul au début d’une nouvelle partie et se rouvre depuis l’accueil (📖 Tutoriel) ou le menu du compte.","Accueil : une liste « Premiers pas » avec vos objectifs de départ.","Classement : 🥇 médaille d’or pour le 1er, 🥈 d’argent pour le 2e, 🥉 de bronze pour le 3e, avec un podium en haut de la liste."]},{id:"u18",t:"Mise à jour 1.6 : ce qui change",l:["Avocats : si une fraude est découverte, vous passez devant le juge et choisissez un avocat (niveau 1 à 5, prix selon la compétence). Perdre = un tiers du patrimoine saisi ; 3 défaites = radiation.","Carnet d’adresses : la liste des avocats avec favoris.","Balises FRAUDE et TRIBUNAL sur les notifications ; les longs messages se font défiler.","Maman demande parfois un gros bien ; messages plus variés.","Grands cabinets (Deloitte, PwC, EY, KPMG…) avec certifications et anglais exigés ; plus de certifications, en liste déroulante.","Début de partie : simple choix du mode de vie (plus de ville ni de kilomètres)."]},{id:"u17",t:"Mise à jour : ce qui change",l:["Les autres joueurs reçoivent maintenant vos messages (ils arrivent dans l’application Messages) et peuvent recevoir de l’argent : Amis, puis « 💸 Envoyer de l’argent ».","Plus de 40 voitures, motos et utilitaires dans Patrimoine.","Nouvelles questions de dossiers, nouveaux calculs, et un seuil de rentabilité calculé comme SR = charges fixes ÷ T/MCV.","Chrono : chaque dossier a un temps limité, et le DECOFI aussi (questions et rédactions).","À l’étranger (pays non francophones), le chef, les collègues et les contacts professionnels vous parlent en anglais."]},{id:"u16",t:"Mise à jour : ce qui change",l:["Nouvelle app Amis : ajoutez un joueur par son nom exact, puis discutez avec lui.","Nouvelle app Patrimoine : achetez des voitures et investissez. Vos biens comptent dans le classement et apparaissent sur votre profil.","Contacts : un bouton pour prendre des nouvelles de tout le monde d’un coup (25 énergie, 30 000 FCFA, une fois par semaine)."]},{id:"u15",t:"Mise à jour : ce qui change",l:["Profils des joueurs : la photo est maintenant le personnage créé par chaque joueur, et le poste et l’entreprise s’affichent dans le classement et sur le profil.","Contrat de travail complet quand vous passez collaborateur : CDI ou CDD, avantages en nature, négociation du salaire (réponse quelques jours plus tard) et signature.","Tant que le contrat n’est pas signé, vous restez payé au niveau précédent.","Votre parcours (poste, entreprise, période) et votre contrat sont dans Carrière."]},{id:"u14",t:"Mise à jour : ce qui change",l:["Classement : photo de profil des joueurs, et « Recherche de joueurs » avec leur profil (entreprise, pays, « Certifié … »).","Dossiers : un temps de réaction par niveau (1:00, 1:30, 2:30). Passé ce délai, le dossier est raté.","Test d’anglais concret : 18 vraies questions (grammaire, comptabilité, entretien d’embauche) avec correction à la fin.","Carrière : votre parcours (où vous travaillez, où vous avez travaillé, et la période).","Contacts gardés : « Ex-… de [ancien cabinet] »."]},{id:"u13b",t:"Mise à jour : ce qui change",l:["Le classement affiche votre argent (en poche, livret, patrimoine total).","La barre du bas n’a plus « Perso » : il est dans Téléphone, avec Carrière.","Quand vous dirigez votre cabinet, « Associés » et « Employés » remplacent chef et collègues.","Les prochaines mises à jour seront annoncées ici, sur l’accueil."]}];
 function loadNews(force){
  if(!ON||!AC)return;
  if(!force&&Date.now()-newsAt<300000)return;
@@ -1126,7 +1133,7 @@ function histSync(){
  if(!Array.isArray(s.hs))s.hs=[];
  const cur=jobPlace(),last=s.hs[s.hs.length-1];
  if(s.ctr&&(!cur||s.ctr.e!==cur.n))s.ctr=null;
- const gt=GT[Math.max(0,Math.min(5,s.ec?5:(s.gr||0)))]||"";
+ const gt=GT[Math.max(0,Math.min(7,s.ec?7:(s.gr||0)))]||"";
  if(last&&last.t==null)last.g=gt;
  if(last&&last.t==null&&(!cur||last.n!==cur.n))last.t=s.day;
  if(cur&&(!last||last.t!=null||last.n!==cur.n)){s.hs.push({n:cur.n,p:cur.p,f:s.day,t:null,g:gt});if(s.hs.length>30)s.hs.shift()}
@@ -1135,7 +1142,7 @@ function hsH(){
  histSync();
  const cur=jobPlace(),past=(s.hs||[]).filter(x=>x.t!=null).slice().reverse();
  let h='<details open style="margin:.4rem 0"><summary><b>Parcours professionnel</b></summary><div style="margin-top:.3rem">';
- h+=cur?'<p><b>Actuellement :</b> '+esc(GT[Math.max(0,Math.min(5,s.ec?5:(s.gr||0)))]||"")+' chez '+esc(cur.n)+' · '+esc(cur.p)+'<br><span class="mut">depuis la semaine '+((s.hs[s.hs.length-1]||{}).f||s.day)+'</span></p>':'<p class="mut">Actuellement sans poste.</p>';
+ h+=cur?'<p><b>Actuellement :</b> '+esc(GT[Math.max(0,Math.min(7,s.ec?7:(s.gr||0)))]||"")+' chez '+esc(cur.n)+' · '+esc(cur.p)+'<br><span class="mut">depuis la semaine '+((s.hs[s.hs.length-1]||{}).f||s.day)+'</span></p>':'<p class="mut">Actuellement sans poste.</p>';
  if(past.length){h+='<p><b>Précédemment :</b></p><ul style="padding-left:1.1rem">'+past.map(x=>'<li>'+(x.g?esc(x.g)+' chez ':'')+esc(x.n)+' · '+esc(x.p)+'<br><span class="mut">semaines '+x.f+' à '+x.t+' ('+Math.max(1,x.t-x.f)+' semaine'+(x.t-x.f>1?"s":"")+')</span></li>').join("")+'</ul>'}
  h+='</div></details>';
  const ce=certNames();
@@ -1225,7 +1232,7 @@ function prof(p){
  o.a=(d&&d.a)||i.a||null;
  o.e=d?d.ec:i.e;o.c=d?d.c:i.c;o.w=d?d.w:i.w;
  const gi=d?(d.ec?5:d.gr):-1;
- o.g=d?(GT[Math.max(0,Math.min(5,gi))]||""):(i.g||"");
+ o.g=d?(GT[Math.max(0,Math.min(7,gi))]||""):(i.g||"");
  o.o=d?(d.on?1:0):i.o;
  if(d){
   if(d.on){o.em=d.on+" (cabinet personnel)";o.py="Côte d’Ivoire"}
@@ -1531,7 +1538,7 @@ async function inboxPoll(){
 }
 setInterval(inboxPoll,20000);setTimeout(inboxPoll,4000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(inboxPoll,500)});
-const GTE={"Stagiaire":"Intern","Collaborateur":"Associate","Comptable senior":"Senior accountant","Chef de mission":"Engagement manager","Manager":"Manager","Expert-comptable":"Chartered accountant"};
+const GTE={"Stagiaire":"Intern","Collaborateur":"Associate","Comptable senior":"Senior accountant","Chef comptable":"Chief accountant","Chef de mission":"Engagement manager","Manager":"Manager","Directeur des affaires financières":"CFO","Expert-comptable":"Chartered accountant"};
 const COLM_EN=[["Are you joining us for lunch at the canteen?",[["Go (−3,000 FCFA)",{r:6,md:3,cash:-3000}],["Decline",{r:-2}]]],["Can you help me finish my file before 5 pm?",[["Help (−6 energy)",{r:8,rep:1,ap:-6}],["No time",{r:-4}]]],["Did you hear what happened with the boss this morning?",[["Listen",{r:3,rep:-1}],["Change the subject",{r:-1,rep:1}]]],["We are collecting for a birthday gift, are you in?",[["Chip in 5,000 FCFA",{r:5,cash:-5000}],["I am broke",{r:-3}]]],["I made a mistake on a file. Could you not tell the boss?",[["Cover for them",{r:8,rep:-3}],["Advise them to own up",{r:-2,rep:2}]]],["Any tips for the year-end close? I am stuck.",[["Share your notes (−4 energy)",{r:5,ap:-4}],["Say you are struggling too",{r:1}]]],["The boss needs someone for an urgent file this weekend…",[["Volunteer (−8 energy)",{rep:4,md:-5,ap:-8}],["Let it pass",{rep:-2}]]],["I am counting on you to finish the client file by Thursday.",[["Confirm (−4 energy)",{rep:2,ap:-4}],["Ask for more time",{rep:-2,md:2}]]],["Good work on the last file. Keep it up.",[["Thank them",{rep:1,md:3}],["Say it was teamwork",{rep:2,r:2}]]],["Client meeting tomorrow at 8 am, please dress sharply.",[["Be there (−5 energy)",{rep:3,ap:-5}],["Claim a conflict",{rep:-4}]]]];
 const VME=[["Message sent: NAME replies with a smile.","NAME replies with a GIF and a “thanks!”.","NAME is busy but promises a coffee.","NAME writes back at length: it feels good.","NAME puts a heart on your message."],["Call: NAME is glad to hear from you.","Short call: NAME tells you about the day.","NAME picks up at once and makes you laugh.","NAME calls back later and the chat is warm.","The call with NAME runs long: great mood."],["You check in on NAME: the conversation does you good.","NAME confides a worry: you comfort them.","You share a meal with NAME: the relationship grows.","NAME thanks you for thinking of them.","You spend time with NAME: good memories."]];
 const VBE=[["Message to the boss: they appreciate your reactivity.","The boss replies “received”: short but positive.","The boss reads your progress update and nods."],["Call with the boss: they note your commitment.","The boss thanks you for calling and gives you advice.","The boss is in a hurry but values your initiative."],["You drop by the office: they appreciate the effort.","The boss offers you a coffee and explains expectations.","You meet a client in the boss’s office: good impression."]];
@@ -1566,19 +1573,24 @@ function cashSound(up){
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   const ctx=cashSound.ctx||(cashSound.ctx=new AC()),t=ctx.currentTime;
   const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type="square";o.frequency.setValueAtTime(up?880:220,t);o.frequency.exponentialRampToValueAtTime(up?1320:110,t+.12);
-  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.08,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+.18);
-  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.2);
+  o.type="sine";
+  o.frequency.setValueAtTime(up?523:196,t);
+  o.frequency.exponentialRampToValueAtTime(up?784:147,t+.14);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(0.11,t+.03);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+.28);
+  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.3);
  }catch(e){}
 }
 function cashFx(d){
  if(!d||Math.abs(d)<1)return;
- cashSound(d>0);
+ const amount=Math.round(d);
+ cashSound(amount>0);
  const e=document.createElement("div");
- e.className="cashfx "+(d>0?"up":"dn");
- e.textContent=(d>0?"+":"")+fmt(Math.round(d))+" FCFA";
+ e.className="cashfx "+(amount>0?"up":"dn");
+ e.textContent=(amount>0?"+":"−")+fmt(Math.abs(amount))+" FCFA";
  document.body.appendChild(e);
- setTimeout(()=>e.remove(),1700);
+ setTimeout(()=>e.remove(),1800);
 }
 
 function ensureFamily(){
@@ -2686,14 +2698,9 @@ function render(){try{ensureFamily()}catch(e){}
   const canD=canDelegate(),tgs=canD?delegateTargets():[];
   h+='<section><h2>Dossier '+(s.cur+1)+'</h2>'+qHtml(q,"ans");
   if(q.a<0&&canD&&tgs.length&&!s.ev){
-   h+='<div style="margin-top:.75rem;padding:.7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)">';
-   h+='<p class="mut" style="margin:0 0 .4rem">Déléguer ce dossier (selon votre grade)</p>';
-   h+='<label class="mut" style="display:block;margin-bottom:.25rem">Choisir la personne</label>';
-   h+='<select id="dlgSel" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--card);color:var(--ink);margin-bottom:.45rem">';
-   h+='<option value="">— Sélectionner —</option>';
-   tgs.forEach((tg,j)=>{h+='<option value="'+j+'">'+esc(tg.n)+(tg.own?' (équipe)':' (collègue)')+'</option>'});
-   h+='</select>';
-   h+='<button class="btn" data-a="dlggo" data-k="'+s.cur+'">Déléguer le dossier</button>';
+   h+='<div style="margin-top:.75rem;padding:.6rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg)">';
+   h+='<p class="mut" style="margin:0 0 .35rem">Déléguer ce dossier (selon votre grade) :</p>';
+   h+='<div class="chips">'+tgs.slice(0,6).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+s.cur+'">→ '+esc(tg.n)+'</button>').join("")+'</div>';
    h+='</div>';
   }
   h+=(q.a>=0?'<button class="btn" style="margin-top:.75rem" data-a="back">Retour aux dossiers</button>':'<button class="row" style="margin-top:.5rem" data-a="back">Revenir aux dossiers sans répondre</button>')+'</section>';
@@ -2702,6 +2709,9 @@ function render(){try{ensureFamily()}catch(e){}
   const canD=canDelegate(),tgs=canD?delegateTargets():[];
   s.tk.forEach((t,i)=>{
    h+='<button class="row" data-a="open" data-k="'+i+'"'+(t.done||s.ap<EN[t.q.l-1]||s.ev?" disabled":"")+'>Dossier '+(i+1)+' : '+dn(t.q.d)+' (niveau '+t.q.l+') — '+(t.done?(t.dlg?"délégué à "+esc(t.dlg)+" · ":"")+(t.q.a===t.q.c?"réussi":"raté"):EN[t.q.l-1]+" énergie")+'</button>';
+   if(!t.done&&canD&&tgs.length&&!s.ev){
+    h+='<div class="chips" style="margin:.15rem 0 .4rem">'+tgs.slice(0,4).map((tg,j)=>'<button class="chip" data-a="dlg" data-g="'+j+'" data-k="'+i+'">Déléguer → '+esc(tg.n)+'</button>').join("")+'</div>';
+   }
   });
   if(!canD&&s.job>=0&&!s.own)h+='<p class="mut">Stagiaire : vous devez traiter vos dossiers vous-même (délégation à partir de Collaborateur).</p>';
 
@@ -2735,11 +2745,6 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="ans")ans(k);
  else if(a==="msn"){msnAct(+k===1);}
  else if(a==="dlg"){doDelegate(+g,k);}
- else if(a==="dlggo"){
-  const sel=document.getElementById("dlgSel");
-  if(!sel||sel.value===""){note("choisissez d’abord la personne à qui déléguer.");return}
-  doDelegate(+sel.value,k);
- }
  else if(a==="next")nextWeek();
  else if(a==="train")train();
  else if(a==="act")act(g,k);
