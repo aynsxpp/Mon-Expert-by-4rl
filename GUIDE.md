@@ -1,4 +1,4 @@
-# Cabinet : guide d'installation (version 1.20)
+# Cabinet : guide d'installation (version 1.22)
 
 ## Contenu du dossier
 
@@ -90,7 +90,7 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Premiers pas** : une liste d'objectifs sur l'accueil (3 dossiers, 3 semaines, 12 % de compétence, test d'anglais, compte en ligne), masquable.
 - **Classement** : 🥇 or pour le 1er, 🥈 argent pour le 2e, 🥉 bronze pour le 3e, avec un podium en haut de la liste et des lignes colorées. Rien à changer côté Supabase.
 
-## Nouveautés de la version 1.20
+## Nouveautés de la version 1.22
 
 - **Écran de connexion** : « Nouveau parcours » / « Se connecter », splash plus clair (Mon Expert).
 - **Interface** : police system-ui (moderne, lisible), cadres arrondis avec ombre douce (effet bulle), couleurs adoucies.
@@ -99,7 +99,7 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Effet argent** : montants exacts affichés (+ / −) et son plus doux.
 - **Tatouages** : 6 nouveaux motifs plus réalistes.
 
-## Nouveautés de la version 1.20
+## Nouveautés de la version 1.22
 
 - **Postes réels** : Stagiaire comptable, Assistant comptable, Comptable, Comptable spécialisé, Comptable senior, Chef comptable, Expert-comptable stagiaire, Expert-comptable diplômé, Associé / Directeur de cabinet, Directeur financier (DAF).
 - **Parcours** : historique daté (semaines) à chaque changement de poste ou d’entreprise, style LinkedIn.
@@ -107,7 +107,7 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Interface** : éléments plus « jeu » (bulles, ombres, badges).
 - **Classement / organigramme** : affichent le vrai grade, plus seulement « expert-comptable diplômé ».
 
-## Nouveautés de la version 1.21
+## Nouveautés de la version 1.22
 
 - **Interface** : couleurs de tout le jeu alignées sur l’écran de connexion (tons violets, accent #6b3fa0).
 - **Famille plus réaliste** :
