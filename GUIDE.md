@@ -106,3 +106,16 @@ Aucun fichier SQL à lancer : remplacez seulement `index.html` dans GitHub (comp
 - **Login** : fond dégradé violet (inspiration montagne), carte semi-transparente, boutons arrondis.
 - **Interface** : éléments plus « jeu » (bulles, ombres, badges).
 - **Classement / organigramme** : affichent le vrai grade, plus seulement « expert-comptable diplômé ».
+
+## Nouveautés de la version 1.21
+
+- **Interface** : couleurs de tout le jeu alignées sur l’écran de connexion (tons violets, accent #6b3fa0).
+- **Famille plus réaliste** :
+  - Couple uniquement sexe opposé, seuil relevé à 80 %.
+  - Mariage obligatoire avant enfant (coût 250 000 FCFA, relation ≥ 90 %).
+  - Cooldown de 40 semaines entre deux naissances.
+  - Réactions des contacts (famille + amis) au couple, mariage et naissance.
+- **Big 4 et grands cabinets internationaux** : exigences nettement plus élevées (rq, salaire, sévérité).
+- **Écoles** : listes réelles pour la Côte d’Ivoire (maternelle, primaire, collège, lycée, universités publiques et privées) + génération de noms réalistes et prix plus élevés pour les autres pays. Les frais de scolarité s’ajoutent aux charges familiales quand l’enfant est inscrit.
+- **Profil & multi-pays** : bases posées pour les cabinets et maisons multi-pays (affichage profil public déroulant à venir).
+- **Tutoriel** : évolue avec les mises à jour (nouvelle entrée 1.21).
