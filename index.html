@@ -1785,6 +1785,20 @@ async function inboxPoll(){
     note("vous recevez "+money(c.total)+" d’autres joueurs.");save();render();
    }
   }
+  // Dons 4RL Studios
+  const sg=await rpc("studio_inbox",{p_token:AC.t});
+  if(sg.ok&&(sg.rows||[]).length){
+   const c2=await rpc("studio_claim",{p_token:AC.t,p_ids:sg.rows.map(x=>x.i)});
+   if(c2.ok&&c2.total>0){
+    s.cash+=c2.total;
+    sg.rows.forEach(x=>{
+     const motif=(x.m&&String(x.m).trim())?String(x.m).trim():"geste de l’équipe";
+     ntf("bnk","4RL Studios","4RL Studios vous envoie "+JSON.stringify(money(x.a))+" pour "+JSON.stringify(motif)+".");
+    });
+    note("4RL Studios vous envoie "+money(c2.total)+".");
+    save();render();
+   }
+  }
  }catch(e){}finally{IB.busy=false}
 }
 setInterval(inboxPoll,20000);setTimeout(inboxPoll,4000);
@@ -1833,15 +1847,29 @@ function cashSound(up){
   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.3);
  }catch(e){}
 }
+var _cashFxLast=0,_cashFxBuf=0,_cashFxT=null;
 function cashFx(d){
  if(!d||Math.abs(d)<1)return;
- const amount=Math.round(d);
- cashSound(amount>0);
- const e=document.createElement("div");
- e.className="cashfx "+(amount>0?"up":"dn");
- e.textContent=(amount>0?"+":"−")+fmt(Math.abs(amount))+" FCFA";
- document.body.appendChild(e);
- setTimeout(()=>e.remove(),1800);
+ // Seuil : ignorer les micro-variations (< 500 FCFA) sauf si cumulées
+ _cashFxBuf+=d;
+ const now=Date.now();
+ if(_cashFxT)clearTimeout(_cashFxT);
+ // Debounce 400ms pour regrouper les variations rapides
+ _cashFxT=setTimeout(function(){
+  const amount=Math.round(_cashFxBuf);
+  _cashFxBuf=0;_cashFxT=null;
+  if(Math.abs(amount)<500)return; // trop petit : pas d'affichage
+  if(now-_cashFxLast<600&&Math.abs(amount)<5000)return; // anti-spam
+  _cashFxLast=Date.now();
+  cashSound(amount>0);
+  // Retirer les anciens flash encore visibles
+  document.querySelectorAll(".cashfx").forEach(function(n){try{n.remove()}catch(e){}});
+  const e=document.createElement("div");
+  e.className="cashfx "+(amount>0?"up":"dn");
+  e.textContent=(amount>0?"+":"−")+fmt(Math.abs(amount))+" FCFA";
+  document.body.appendChild(e);
+  setTimeout(function(){try{e.remove()}catch(x){}},1600);
+ },400);
 }
 
 function ensureFamily(){
