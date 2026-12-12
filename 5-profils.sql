@@ -1,5 +1,6 @@
 -- =====================================================================
---  CABINET : profils joueurs (photo, entreprise, pays, certifications)
+--  CABINET : profils joueurs (photo, entreprise, pays, certifications,
+--            famille, parcours professionnel)
 --  A coller UNE SEULE FOIS dans Supabase > SQL Editor > Run
 --  (apres les fichiers 1 a 4). Peut etre relance sans danger.
 -- =====================================================================
@@ -8,7 +9,7 @@ create or replace function public.update_profile(p_token text, p_wealth bigint, 
 returns jsonb
 language plpgsql security definer set search_path = public, extensions
 as $$
-declare pid uuid; inf jsonb; av jsonb; ce jsonb;
+declare pid uuid; inf jsonb; av jsonb; ce jsonb; fam jsonb; hs jsonb;
 begin
   pid := public._pid(p_token);
   if pid is null then
@@ -18,8 +19,9 @@ begin
     p_info := '{}'::jsonb;
   end if;
 
+  -- Avatar / photo : limite élargie pour accepter une photo compressée
   av := null;
-  if jsonb_typeof(p_info->'a') = 'object' and char_length((p_info->'a')::text) < 700 then
+  if jsonb_typeof(p_info->'a') = 'object' and char_length((p_info->'a')::text) < 120000 then
     av := p_info->'a';
   end if;
 
@@ -27,6 +29,39 @@ begin
   if jsonb_typeof(p_info->'ce') = 'array' then
     select coalesce(jsonb_agg(left(x, 70)), '[]'::jsonb) into ce
       from (select jsonb_array_elements_text(p_info->'ce') as x limit 12) t;
+  end if;
+
+  -- Famille
+  fam := null;
+  if jsonb_typeof(p_info->'fam') = 'object' then
+    fam := jsonb_build_object(
+      'partner', left(coalesce(p_info->'fam'->>'partner', ''), 40),
+      'kids', coalesce(
+        (select jsonb_agg(jsonb_build_object(
+           'n', left(coalesce(k->>'n',''), 40),
+           'age', case when coalesce(k->>'age','') ~ '^[0-9]{1,3}$' then (k->>'age')::int else 0 end
+         ))
+         from jsonb_array_elements(case when jsonb_typeof(p_info->'fam'->'kids')='array' then p_info->'fam'->'kids' else '[]'::jsonb end) k
+         limit 6),
+        '[]'::jsonb)
+    );
+    if coalesce(fam->>'partner','') = '' and jsonb_array_length(fam->'kids') = 0 then
+      fam := null;
+    end if;
+  end if;
+
+  -- Parcours professionnel (historique)
+  hs := '[]'::jsonb;
+  if jsonb_typeof(p_info->'hs') = 'array' then
+    select coalesce(jsonb_agg(jsonb_build_object(
+             'n', left(coalesce(x->>'n',''), 70),
+             'p', left(coalesce(x->>'p',''), 40),
+             'f', case when coalesce(x->>'f','') ~ '^[0-9]{1,6}$' then (x->>'f')::int else null end,
+             't', case when coalesce(x->>'t','') ~ '^[0-9]{1,6}$' then (x->>'t')::int else null end,
+             'g', left(coalesce(x->>'g',''), 40)
+           )), '[]'::jsonb)
+      into hs
+      from (select jsonb_array_elements(p_info->'hs') as x limit 12) t;
   end if;
 
   inf := jsonb_build_object(
@@ -38,7 +73,9 @@ begin
     'em', left(coalesce(p_info->>'em', ''), 70),
     'py', left(coalesce(p_info->>'py', ''), 70),
     'ce', ce,
-    'a',  av
+    'a',  av,
+    'fam', fam,
+    'hs', hs
   );
 
   update public.players

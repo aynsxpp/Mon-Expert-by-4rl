@@ -1216,6 +1216,12 @@ function clsH2(){
 
  if(CLS.sel){
   const p=CLS.sel,q=prof(p);
+  // Si c’est moi : données locales prioritaires (parcours + famille à jour)
+  const me=AC&&p.n===AC.n;
+  if(me){
+   if(s.fam)q.fam={partner:s.fam.partner?s.fam.partner.n:null,kids:(s.fam.kids||[]).map(k=>({n:k.n,age:k.age||0}))};
+   if(!s.hideHs&&s.hs)q.hs=(s.hs||[]).slice(-8).map(x=>({n:x.n,p:x.p,f:x.f,t:x.t,g:x.g}));
+  }
   const fam=q.fam,hs=q.hs||[];
   let situ="Célibataire";
   if(fam&&fam.partner){situ="En couple avec "+esc(fam.partner);if(fam.kids&&fam.kids.length)situ+=" · "+fam.kids.length+" enfant"+(fam.kids.length>1?"s":"")+" ("+fam.kids.map(k=>esc(k.n)+(k.age!=null?" "+k.age+" an"+(k.age>1?"s":""):"")).join(", ")+")";}
@@ -1247,7 +1253,7 @@ function clsH2(){
 }
 function clsAct(a,g,k){
  if(a.slice(0,3)!=="cls")return false;
- if(a==="clst"){CLS.tab=k;CLS.sel=null;CLS.err="";render();return true}
+ if(a==="clst"){CLS.tab=k;CLS.sel=null;CLS.err="";syncProfile(1);render();return true}
  if(a==="clsb"){CLS.sel=null;render();return true}
  if(a==="clsr"){CLS.rows=null;CLS.ld=false;render();return true}
  if(a==="clsp"){CLS.sel=(g==="s"?CLS.res:CLS.rows)[k]||null;render();return true}
@@ -1417,7 +1423,13 @@ function prof(p){
   else{o.em="";o.py=""}
   o.ce=(d.ci||[]).map(x=>CERT[x]&&CERT[x][0]).filter(Boolean);o.sync=true;
   o.cars=Array.isArray(d.cars)?d.cars:[];o.iv=+d.iv||0;
+  // famille / parcours depuis la sauvegarde cloud si dispo
+  if(d.fam)o.fam=d.fam;
+  if(Array.isArray(d.hs))o.hs=d.hs;
  }else{o.em=i.em||"";o.py=i.py||"";o.ce=Array.isArray(i.ce)?i.ce:[];o.sync=!!i.em||i.em===""&&i.a!=null;o.cars=[];o.iv=0}
+ // Toujours prendre fam/hs du profil public (pinfo) si présents
+ if(i.fam)o.fam=i.fam;
+ if(Array.isArray(i.hs))o.hs=i.hs;
  return o;
 }
 /* --- contrat de travail (passage a Collaborateur) --- */
@@ -1835,16 +1847,32 @@ function note(t){t=ownTxt(t);toastIf(t);s.log.unshift("Sem. "+s.day+" : "+t);s.l
 var _prevCash=null,_prevBk=null;
 function cashSound(up){
  try{
-  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  const ctx=cashSound.ctx||(cashSound.ctx=new AC()),t=ctx.currentTime;
-  const o=ctx.createOscillator(),g=ctx.createGain();
-  o.type="sine";
-  o.frequency.setValueAtTime(up?523:196,t);
-  o.frequency.exponentialRampToValueAtTime(up?784:147,t+.14);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(0.11,t+.03);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+.28);
-  o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.3);
+  const ACtx=window.AudioContext||window.webkitAudioContext;if(!ACtx)return;
+  const ctx=cashSound.ctx||(cashSound.ctx=new ACtx());
+  if(ctx.state==="suspended")ctx.resume();
+  const t=ctx.currentTime;
+  if(up){
+   // Gain : deux notes montantes (pi-pou)
+   [0,0.12].forEach(function(dt,i){
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";
+    o.frequency.setValueAtTime(i?880:660,t+dt);
+    g.gain.setValueAtTime(0.0001,t+dt);
+    g.gain.exponentialRampToValueAtTime(0.12,t+dt+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dt+0.18);
+    o.connect(g);g.connect(ctx.destination);o.start(t+dt);o.stop(t+dt+0.2);
+   });
+  }else{
+   // Perte : note descendante plus grave
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type="triangle";
+   o.frequency.setValueAtTime(320,t);
+   o.frequency.exponentialRampToValueAtTime(120,t+0.28);
+   g.gain.setValueAtTime(0.0001,t);
+   g.gain.exponentialRampToValueAtTime(0.14,t+0.03);
+   g.gain.exponentialRampToValueAtTime(0.0001,t+0.35);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+0.38);
+  }
  }catch(e){}
 }
 var _cashFxLast=0,_cashFxBuf=0,_cashFxT=null;
@@ -1909,6 +1937,7 @@ function touchFamily(name){
   if(s.fam.partner.rel==null)s.fam.partner.rel=70;
   s.fam.partner.rel=Math.min(100,s.fam.partner.rel+3);
   const c=s.ct.find(x=>x.n===name);if(c)c.r=s.fam.partner.rel;
+  try{syncProfile(1)}catch(e){}
  }
 }
 function lim(){
@@ -2272,6 +2301,7 @@ function nextWeek(){
   }
  }
  phoneWeek();jobRoll();certWeek();promo();ownWeek();
+ try{syncProfile(1)}catch(e){}
  // Évolution CA des cabinets NPC (pas statique)
  CAB.forEach(c=>{
   if(!c||c.ca==null)return;
@@ -3223,7 +3253,22 @@ function render(){try{ensureFamily()}catch(e){}
  if(s.won){app.innerHTML=screen("Vous êtes expert-comptable diplômé !","Vous avez réussi le DECOFI à la semaine "+s.day+", après "+s.stg+" semaines de stage et "+s.n+" dossiers traités.","Recommencer une carrière","restart");return}
  if(s.out){app.innerHTML=screen("Carrière brisée","Trois défaites devant le juge ou une corruption découverte : vous êtes radié de la profession à la semaine "+s.day+".","Recommencer","restart");return}
  if(s.lose){app.innerHTML=screen(s.lose[0],s.lose[1],"Recommencer","restart");return}
- if(s.intro){app.innerHTML=screen("Bienvenue dans <b>Mon Expert by 4RL</b>","Vous venez d’obtenir votre DESCOGEF et entrez dans un cabinet comme <b>stagiaire comptable</b>. Le temps avance par semaines : vous avez <b>100 points d’énergie</b> à dépenser entre dossiers, formation, collègues, chef du cabinet, sorties et petits boulots. Votre <b>téléphone</b> reçoit vos messages, vos offres d’emploi et celles de la banque. Si le chef se fâche, il vous renvoie et vous devrez trouver un autre cabinet. Objectif : le DECOFI. Conditions : <b>70 % de compétence</b>, <b>50 semaines de stage</b> et <b>au moins 95 dossiers traités</b>. Admission : 14/20 de moyenne, au moins 10/20 dans chaque matière et 8/20 à chaque rédaction. Après le DECOFI, vous pourrez ouvrir votre propre cabinet. En attendant : certifications, tests d’anglais, conférences dans l’UEMOA et offres de cabinets à l’étranger (passeport et visa).","Entrer au cabinet","go");return}
+ // Connexion obligatoire avant le tutoriel (version en ligne)
+ if(ON&&!AC){showAuth("l");return}
+ if(s.intro){
+  const step=s.tutStep||0;
+  const pages=[
+   {t:"Bienvenue dans <b>Mon Expert by 4RL</b>",b:"Vous venez d’obtenir votre DESCOGEF. Vous entrez dans un cabinet comme <b>stagiaire comptable</b>. Le temps avance par <b>semaines</b> : chaque semaine vous avez <b>100 points d’énergie</b> à répartir entre dossiers, formation, collègues, sorties et téléphone.",btn:"Continuer"},
+   {t:"Les dossiers & la compétence",b:"Traitez des <b>dossiers chronométrés</b> pour monter en compétence. Un dossier raté fait baisser la compétence. Objectif DECOFI : <b>70 % de compétence</b>, <b>50 semaines de stage</b> et <b>au moins 95 dossiers</b> traités.",btn:"Continuer"},
+   {t:"Téléphone, offres & argent",b:"Le <b>téléphone</b> regroupe messages, banque, offres d’emploi, marché des cabinets, classement et patrimoine. Les entreprises peuvent aussi vous envoyer des offres. Gérez bien votre trésorerie : charges, prêt, livret.",btn:"Continuer"},
+   {t:"Carrière, famille & cabinet",b:"Montez en grade, négociez votre contrat (CDD/CDI), devenez <b>associé</b> ou ouvrez votre <b>propre cabinet</b> (y compris à l’étranger). Famille, maisons, classement des cabinets par CA : tout compte dans votre parcours public.",btn:"Continuer"},
+   {t:"Missions & international",b:"Le chef peut vous envoyer en <b>mission client</b> (cas pratiques : résoudre, déléguer ou refuser). Passeport, visa, anglais et certifications ouvrent les cabinets à l’étranger (Big 4, etc.).",btn:"Créer mon personnage"}
+  ];
+  const pg=pages[Math.min(step,pages.length-1)];
+  const last=step>=pages.length-1;
+  app.innerHTML=screen(pg.t,pg.b+(last?"":"<br><br><span class='mut'>Étape "+(step+1)+" / "+pages.length+"</span>"),pg.btn,last?"go":"tut");
+  return;
+ }
  function bindPhotoInput(id){const pin=document.getElementById(id);if(!pin)return;pin.onchange=function(){const f=this.files&&this.files[0];if(!f)return;if(f.size>2.5e6){note("photo trop lourde (max ~2,5 Mo).");return}const r=new FileReader();r.onload=function(){const img=new Image();img.onload=function(){const cv=document.createElement("canvas"),S=256;cv.width=S;cv.height=S;const g=cv.getContext("2d");const sc=Math.max(S/img.width,S/img.height),w=img.width*sc,h=img.height*sc;g.drawImage(img,(S-w)/2,(S-h)/2-S*0.05,w,h);s.ch.photo=cv.toDataURL("image/jpeg",0.82);save();render()};img.src=r.result};r.readAsDataURL(f)};}
  if(s.crea===1){app.innerHTML=crH();bindPhotoInput("photoIn");return}
  if(s.crea===2){app.innerHTML=lgH();return}if(s.ex){app.innerHTML=examHtml();return}if(s.bld){app.innerHTML=bldH();return}
@@ -3288,7 +3333,7 @@ app.addEventListener("click",ev=>{
 if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){note("prix minimum : 1 000 000 FCFA.");return}s.own.sale={price:p,day:s.day};note("annonce publiée : votre cabinet à "+money(p)+".");save();render();return}
  if(a==="mcs"){if(s.own&&s.own.sale){delete s.own.sale;note("annonce retirée.");save();render()}return}
  if(a==="sell"){if(sellAsk(1)){save();render()}return}
- if(a==="go"){s.intro=false;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
+ if(a==="tut"){s.tutStep=(s.tutStep||0)+1;save()}else if(a==="go"){s.intro=false;s.tutStep=0;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
  else if(XB.indexOf(a)>=0)xz(a,k,g);
  else if(XA.indexOf(a)>=0)xa(a,k,g);
  else if(a==="lw")lawyer(k);
