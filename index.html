@@ -75,13 +75,17 @@ section{padding:.9rem;margin-bottom:.75rem;border-radius:1.15rem}
 .stk{position:sticky;top:0;z-index:3}
 .tabs button{display:flex;flex-direction:column;align-items:center}
 .tabs button span{display:inline-block;position:relative}
-.ph{max-width:25rem;margin:.4rem auto;background:#0b0b0f;border-radius:3rem;padding:.55rem;box-shadow:0 0 0 2px #3a3a42,0 12px 30px rgba(0,0,0,.35)}
+.ph{max-width:25rem;margin:.4rem auto;background:#0b0b0f;border-radius:3rem;padding:.55rem;box-shadow:0 0 0 3px #1c1c1e,0 0 0 5px #3a3a42,0 16px 40px rgba(0,0,0,.45);animation:phIn .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes phIn{from{opacity:0;transform:translateY(28%)}to{opacity:1;transform:translateY(0)}}
+@keyframes phOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(32%)}}
+.ph.ph-out{animation:phOut .28s ease-in forwards}
 .ph-s{position:relative;border-radius:2.5rem;overflow:hidden;background:
-  linear-gradient(160deg,rgba(20,24,48,.55),rgba(60,30,90,.65) 50%,rgba(180,80,20,.55)),
-  url("icon-512.png") center 42%/min(58%,14rem) no-repeat,
-  linear-gradient(160deg,#1a2744,#4a2a6e 55%,#c45a12);
+  linear-gradient(165deg,rgba(12,18,40,.72),rgba(45,25,80,.55) 45%,rgba(20,30,55,.75)),
+  url("icon-512.png") center 38%/min(46%,11.5rem) no-repeat,
+  linear-gradient(165deg,#0d1528 0%,#2a1850 48%,#1a2038 100%);
 height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direction:column;color:#fff}
-.ph-s::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
+.ph-s::after{content:"";position:absolute;left:50%;top:38%;width:min(46%,11.5rem);height:min(46%,11.5rem);transform:translate(-50%,-50%);border-radius:28%;background:radial-gradient(circle,rgba(255,255,255,.06),transparent 70%);pointer-events:none;z-index:0}
+.ph-s > *{position:relative;z-index:1}
 .ph-s.ph-a{background:var(--bg);color:var(--ink)}
 .ph-st{position:relative;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.6rem .35rem;font-size:.85rem}
 .ph-isl{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);width:6.2rem;height:1.6rem;border-radius:1rem;background:#000}
@@ -613,7 +617,33 @@ const EXTRA_CAB=[
 ["Dubaï Marina Audit","Dubaï · Émirats",2,88,62,2.7,"Mr. Al Maktoum"],
 ["Singapour Marina Bay","Singapour",2,86,60,2.65,"Ms. Tan"],
 ["Tokyo Marunouchi Audit","Tokyo · Japon",2,88,63,2.75,"M. Sato"],
-["Sydney Harbour Partners","Sydney · Australie",2,80,55,2.4,"Ms. Walsh"]
+["Sydney Harbour Partners","Sydney · Australie",2,80,55,2.4,"Ms. Walsh"],
+["Cabinet Abidjan Elite Audit","Abidjan · Plateau",2,72,42,1.85,"Mme Koné"],
+["Groupe Lagune Partners","Abidjan · Cocody",2,70,40,1.8,"M. Bamba"],
+["Expertise Riviera & Associés","Abidjan · Riviera",1,58,32,1.55,"Mme Touré"],
+["Cabinet FHB Conseil","Abidjan · Plateau",1,55,30,1.5,"M. Ouattara"],
+["Audit Prestige CI","Abidjan · Marcory",1,52,28,1.45,"Mme Diomandé"],
+["Cabinet N’Zi International","Abidjan · Plateau",1,60,35,1.6,"M. Kouassi"],
+["Deloitte Côte d’Ivoire Advisory+","Abidjan · Plateau",2,96,55,3.2,"M. Kouyaté"],
+["PwC CI Strategy","Abidjan · Plateau",2,95,52,3.15,"Mme Diomandé"],
+["EY Assurance CI","Abidjan · Plateau",2,94,50,3.1,"M. Sangaré"],
+["KPMG Advisory CI","Abidjan · Plateau",2,93,48,3.05,"Mme Coulibaly"],
+["Mazars CI Premium","Abidjan · Cocody",2,88,45,2.85,"M. Yéo"],
+["BDO CI Growth","Abidjan · Marcory",1,85,40,2.7,"Mme Ouédraogo"],
+["Cabinet Dakar Horizon","Dakar · Sénégal",1,50,28,1.55,"M. Ndiaye"],
+["Casablanca Finance Desk","Casablanca · Maroc",2,65,38,1.9,"Mme Alaoui"],
+["Paris La Défense Audit","Paris · France",2,82,55,2.55,"M. Dupont"],
+["Lyon Part-Dieu Partners","Lyon · France",1,68,42,2.15,"Mme Martin"],
+["Genève Lac Premium","Genève · Suisse",2,85,58,2.85,"Mme Favre"],
+["Zürich Bahnhof Elite","Zürich · Suisse",2,88,60,2.95,"Herr Müller"],
+["Londres Canary Audit","Londres · Royaume-Uni",2,90,62,3.0,"Ms. Clarke"],
+["Toronto Bay Elite","Toronto · Canada",2,84,55,2.7,"Mr. Singh"],
+["New York Midtown Partners","New York · États-Unis",2,95,68,3.2,"Ms. Johnson"],
+["Dubaï DIFC Audit","Dubaï · Émirats",2,92,65,3.1,"Mr. Al Maktoum"],
+["Singapour Raffles Finance","Singapour",2,90,62,3.05,"Ms. Tan"],
+["Cabinet Bouaké Central","Bouaké",0,28,10,1.05,"M. Yao"],
+["San-Pédro Port Expertise","San-Pédro",0,26,9,1.0,"Mme Gnahoré"],
+["Yamoussoukro Capital Audit","Yamoussoukro",1,42,18,1.25,"M. Konan"]
 ];
 EXTRA_CAB.forEach(c=>{
   const intl=c[1].indexOf(" · ")>=0&&c[1].indexOf("Abidjan")<0&&c[1].indexOf("Bouaké")<0&&c[1].indexOf("Daloa")<0;
@@ -731,7 +761,7 @@ function newTasks(c){
  return[0,1,2,3,4,5].map(i=>{let q,n=0;do{q=make(ds[i%ds.length],lvl(c))}while(n++<8&&seen.indexOf(q.t)>=0);seen.push(q.t);if(seen.length>40)seen.shift();return{q:q,done:false}});
 }
 /* day = numéro de semaine */
-function fresh(){return{v:12,intro:true,day:1,cash:300000,c:0,n:0,tk:newTasks(0),cur:-1,ev:null,evd:0,fd:-99,rt:0,ex:null,won:false,out:false,lose:null,tab:6,crea:0,ch:{g:"h",sk:2,ey:0,ec:0,mo:0,ea:1,tt:[],hr:1,hc:0,ol:0,ax:[],ot:0,oc:0,nm:"",ln:"",bd:0,br:1,lp:0,es:0,ik:0,photo:""},cp:0,q:0,nf:1,hg:0,imp:0,off:pick(OFF,4),vie:{co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)},used:[],ap:100,rep:50,rel:50,md:70,ok:0,ko:0,bk:0,dr:null,pc:"tn",job:2,stg:0,fw2:0,ap2:[],of2:[],nt:[],nid:0,bo:[],dat:[],ln:null,ph:{a:"",s:-1,t:0,da:100000},ct:PERS.map(x=>({n:x[0],t:x[1],g:x[1],r:x[2],d:0,dw:0,w:-1,q:-1,m:""})).concat(orgOf(2)),log:[],gr:0,ec:0,own:null,bld:0,cv:{ce:[],cp:null,en:"",ew:-9},ens:20,n65:0,fr:null,jo:{l:[0,1,2,3,4,5],i:[12,13,14,15],c:[0,1,2],t:3},doc:{pp:-1,vs:{}},nb:0,nw:-9,cf:-99,cx:1}}
+function fresh(){return{v:12,intro:true,day:1,cash:300000,c:0,n:0,tk:newTasks(0),cur:-1,ev:null,evd:0,fd:-99,rt:0,ex:null,won:false,out:false,lose:null,tab:6,crea:0,ch:{g:"h",sk:2,ey:0,ec:0,mo:0,ea:1,tt:[],hr:1,hc:0,ol:0,ax:[],ot:0,oc:0,nm:"",ln:"",bd:0,br:1,lp:0,es:0,ik:0,photo:""},cp:0,q:0,nf:1,hg:0,imp:0,off:pick(OFF,4),vie:{co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)},used:[],ap:100,rep:50,rel:50,md:70,ok:0,ko:0,bk:0,dr:null,pc:"tn",job:2,stg:0,fw2:0,ap2:[],of2:[],nt:[],nid:0,bo:[],dat:[],ln:null,ph:{a:"",s:-1,t:0,da:100000},ct:PERS.map(x=>({n:x[0],t:x[1],g:x[1],r:x[2],d:0,dw:0,w:-1,q:-1,m:""})).concat(orgOf(2)),log:[],gr:0,ec:0,own:null,bld:0,cv:{ce:[],cp:null,en:"",ew:-9},ens:20,n65:0,fr:null,jo:{l:[0,1,2,3,4,5],i:[12,13,14,15],c:[0,1,2],t:3},doc:{pp:-1,vs:{}},nb:0,nw:-9,cf:-99,cx:1,nws:(typeof UPD!=="undefined"?UPD.map(u=>u.id):[]),newCareer:1}}
 function load(){
  try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===12&&Array.isArray(d.tk)&&Array.isArray(d.log)&&Array.isArray(d.ct)&&Array.isArray(d.nt))return d}catch(x){}
  return null;
@@ -1295,7 +1325,10 @@ function loadNews(force){
 function newsH(){
  if(s.intro||s.day<2)return"";
  const seen=s.nws||[];let h="";
- UPD.forEach(u=>{if(seen.indexOf(u.id)<0)h+='<section class="nwc"><b>📢 '+esc(u.t)+'</b><ul>'+u.l.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+pbt("nwsok",u.id,0,"Compris",false)+'</section>'});
+ // Nouveau parcours : pas d’historique des anciennes mises à jour
+ if(!s.newCareer){
+  UPD.forEach(u=>{if(seen.indexOf(u.id)<0)h+='<section class="nwc"><b>📢 '+esc(u.t)+'</b><ul>'+u.l.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>'+pbt("nwsok",u.id,0,"Compris",false)+'</section>'});
+ }
  (Array.isArray(NEWS)?NEWS:[]).forEach(n=>{if(n&&n.id&&seen.indexOf(n.id)<0)h+='<section class="nwc"><b>📢 '+esc(n.t)+'</b><p>'+esc(n.b).replace(/\n/g,"<br>")+'</p>'+pbt("nwsok",n.id,0,"Compris",false)+'</section>'});
  return h;
 }
@@ -2900,7 +2933,7 @@ function ic(a){const k=APP_ICO[a]||"home";return svgIco(k,"#fff")}
 function icEmojiFallback(a){const x=APPS.find(y=>y[0]===a);return x?x[1]:""}
 function phH(){
  const p=s.ph,A=APPS.find(x=>x[0]===p.a);
- const st='<div class="ph-st"><b>9:41</b><i class="ph-isl"></i><span>5G ▂▄▆ 🔋</span></div>';
+ const st='<div class="ph-st"><b>9:41</b><i class="ph-isl"></i><span style="letter-spacing:.02em">5G ▯▯▯ █</span></div>';
  if(!A){
   const ns=s.nt.slice(0,5);
   return'<div class="ph"><div class="ph-s">'+st+'<div class="ph-b"><p class="ph-d">Notifications</p>'
@@ -3387,7 +3420,15 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="next")nextWeek();
  else if(a==="train")train();
  else if(a==="act")act(g,k);
- else if(a==="tab"){s.tab=+k;s.cur=-1;if(+k===10||+k===9)try{syncProfile(1)}catch(e){}}
+ else if(a==="tab"){
+  const next=+k;
+  if(s.tab===9&&next!==9){
+   // Animation sortie téléphone (glisser vers le bas)
+   const el=document.querySelector(".ph");
+   if(el){el.classList.add("ph-out");setTimeout(()=>{s.tab=next;s.cur=-1;if(next===10)try{syncProfile(1)}catch(e){}save();render()},280);return}
+  }
+  s.tab=next;s.cur=-1;if(next===10||next===9)try{syncProfile(1)}catch(e){}
+ }
  else if(a==="pa"){s.ph.a=g;s.ph.s=-1;s.nt.forEach(n=>{if(n.a===g)n.u=0});s.tab=9}
  else if(a==="pb"){if(s.ph.s>=0)s.ph.s=-1;else s.ph.a=""}
  else if(a==="cs")s.ph.s=k;
