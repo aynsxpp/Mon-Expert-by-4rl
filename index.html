@@ -75,7 +75,8 @@ section{padding:.9rem;margin-bottom:.75rem;border-radius:1.15rem}
 .stk{position:sticky;top:0;z-index:3}
 .tabs button{display:flex;flex-direction:column;align-items:center}
 .tabs button span{display:inline-block;position:relative}
-.ph{max-width:25rem;margin:.4rem auto;background:#0b0b0f;border-radius:3rem;padding:.55rem;box-shadow:0 0 0 3px #1c1c1e,0 0 0 5px #3a3a42,0 16px 40px rgba(0,0,0,.45);animation:phIn .38s cubic-bezier(.22,1,.36,1) both}
+.ph{max-width:25rem;margin:.4rem auto;background:#0b0b0f;border-radius:3rem;padding:.55rem;box-shadow:0 0 0 3px #1c1c1e,0 0 0 5px #3a3a42,0 16px 40px rgba(0,0,0,.45)}
+.ph.ph-enter{animation:phIn .38s cubic-bezier(.22,1,.36,1) both}
 @keyframes phIn{from{opacity:0;transform:translateY(28%)}to{opacity:1;transform:translateY(0)}}
 @keyframes phOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(32%)}}
 .ph.ph-out{animation:phOut .28s ease-in forwards}
@@ -162,13 +163,57 @@ height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direct
 .pod .mdl{font-size:2rem}
 .tuic{font-size:3rem;text-align:center;line-height:1.1;margin:.2rem 0}
 .tul{margin:.4rem 0;padding-left:1.1rem}.tul li{margin:.4rem 0}
+
+#boot{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column}
+#boot video{width:100%;height:100%;object-fit:contain;background:#000}
+#boot .skip{position:absolute;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));right:1rem;z-index:2;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.55rem 1rem;font:600 .9rem system-ui;backdrop-filter:blur(8px);cursor:pointer}
+#boot.hidden{display:none!important}
+
 </style>
 </head>
 <body>
+<div id="boot">
+ <video id="bootv" playsinline webkit-playsinline preload="auto" src="Introgame.mp4"></video>
+ <button type="button" class="skip" id="bootskip">Passer</button>
+</div>
 <main id="app"></main>
 <div id="ov" hidden></div>
 <script>
 (()=>{
+
+/* Intro vidéo 4RL au lancement */
+(function(){
+ const boot=document.getElementById("boot");
+ const v=document.getElementById("bootv");
+ const skip=document.getElementById("bootskip");
+ if(!boot||!v)return;
+ let done=false;
+ function endBoot(){
+  if(done)return;done=true;
+  try{v.pause()}catch(e){}
+  boot.classList.add("hidden");
+  try{boot.remove()}catch(e){}
+ }
+ skip&&skip.addEventListener("click",endBoot);
+ v.addEventListener("ended",endBoot);
+ v.addEventListener("error",endBoot);
+ // Autoplay (mute d’abord si le navigateur bloque le son, puis tentative avec son)
+ const tryPlay=()=>{
+  v.muted=false;
+  const p=v.play();
+  if(p&&p.catch){
+   p.catch(()=>{
+    v.muted=true;
+    v.play().catch(()=>endBoot());
+   });
+  }
+ };
+ if(v.readyState>=2)tryPlay();
+ else v.addEventListener("loadeddata",tryPlay,{once:true});
+ // Sécurité : ne jamais bloquer le jeu
+ setTimeout(endBoot,16000);
+})();
+
 const KEY="cabinet-sim-v12",FEE=1500000;
 const A={"101":"Capital social","244":"Matériel et mobilier","401":"Fournisseurs","411":"Clients","422":"Personnel, rémunérations dues","481":"Fournisseurs d’investissements","521":"Banques","571":"Caisse","601":"Achats de marchandises","605":"Autres achats","622":"Locations et charges locatives","661":"Rémunérations directes du personnel national","701":"Ventes de marchandises","706":"Services vendus","162":"Emprunts","625":"Primes d’assurance","627":"Publicité","631":"Frais bancaires","245":"Matériel de transport"};
 const OPS=[["Achat de marchandises à crédit chez un fournisseur","601","401"],["Vente de marchandises à crédit à un client","411","701"],["Règlement par virement d’une facture fournisseur","401","521"],["Encaissement par virement de la facture d’un client","521","411"],["Paiement du loyer du mois par virement","622","521"],["Achat de fournitures de bureau payées en espèces","605","571"],["Apport en capital des associés versé en banque","521","101"],["Achat d’un ordinateur de bureau à crédit","244","481"],["Constatation des salaires du mois","661","422"],["Facturation à crédit d’une prestation de services","411","706"],["Paiement de la prime d’assurance par virement","625","521"],["Dépense de publicité réglée par virement","627","521"],["Frais bancaires prélevés par la banque","631","521"],["Obtention d’un emprunt bancaire","521","162"],["Remboursement du capital d’un emprunt par virement","162","521"],["Retrait d’espèces à la banque pour alimenter la caisse","571","521"],["Versement d’espèces en banque","521","571"],["Vente de marchandises encaissée en espèces","571","701"],["Paiement des salaires par virement","422","521"],["Achat d’un véhicule à crédit","245","481"]];
@@ -539,7 +584,7 @@ function svN(v){return v<=1.05?"bienveillant":v<=1.3?"exigeant":"très exigeant"
 const PERS=[["Maman","Famille",80],["Papa","Famille",78],["Séry (grand frère)","Famille",65],["Tantie Adjoua","Famille",60],["Kader (cousin)","Famille",50],["Awa (cousine)","Famille",48],["Désiré (ami d’enfance)","Ami",55],["Nadège (amie)","Ami",50],["Yves (ami du lycée)","Ami",48],["Clarisse (amie)","Ami",52]];
 const TZ=["Alors, on ne répond plus aux anciens ? 😅","Toujours au bureau jusqu’à minuit, l’expert-comptable ?","On te voit moins : le travail t’a avalé ?","J’ai parlé de toi à un ami : il cherche un bon comptable.","C’est quand le prochain repas en famille ? On t’attend !","Tu as vu les nouvelles ? Il paraît que les barèmes changent…","Alors, l’expert-comptable, tu as oublié ta famille ?","On t’a vu en costume… tu te prends pour le président ?","Toujours dans tes bilans ? Réponds-moi, j’ai une blague !","Tu comptes l’argent des autres, mais le tien, tu le comptes aussi ?","Les chiffres, ça ne remplace pas un bon maquis !","Quand est-ce que tu m’invites à manger ?","J’ai dit à tout le quartier que tu es bientôt expert-comptable. Ne me fais pas honte !","Papa est fier de toi, continue comme ça !","Ta mère m’a dit que tu progresses : ne la déçois pas.","On parle de toi au village : le futur expert-comptable !","N’oublie pas de téléphoner à ton père ce week-end.","Tu as l’air fatigué : dors un peu, les bilans attendront.","Un ami cherche un comptable honnête : je t’ai recommandé.","Les voisins demandent de tes nouvelles.","Félicitations pour ton sérieux au cabinet.","Pense à mettre un peu de côté pour la famille.","On prépare un repas dimanche : tu seras là ?","Ton petit frère copie ton exemple, sois un modèle.","Papa a vu ton nom sur un document : il est fier."];
 const DR={4:.0035,8:.0045,12:.0055};
-const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"],["mkt","🏪","Marché cabinets","#bf5af2"],["adr","📒","Carnet d’adresses","#a2845e"]];
+const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"],["mkt","🏪","Marché cabinets","#bf5af2"],["mus","🎵","Musique","#ff2d55"],["adr","📒","Carnet d’adresses","#a2845e"]];
 const LAW=[["Me Kouadio Brou","Défense pénale générale",1],["Me Awa Sylla","Procédure pénale",2],["Me Rachel Amon","Droit commercial OHADA",2],["Me Jean-Marc Ettien","Contentieux fiscal",3],["Me Boubacar Cissé","Droit pénal des affaires",3],["Me Hamed Traoré","Criminalité économique",4],["Me Désiré Gnahoré","Fraude comptable et fiscale",4],["Me Fatoumata Diabaté","Fraude, blanchiment et corruption",5],["Me Estelle Mbaye","Droit financier international",5]];
 const LPR=[0,250000,600000,1500000,3500000,8000000];
 const BIG=[["un petit camion pour son commerce",9000000],["un terrain à Bingerville",12000000],["la rénovation complète de la maison familiale",7500000],["un véhicule pour la famille",6000000],["une boutique au marché de Treichville",15000000],["un grand congélateur et un groupe électrogène pour son commerce",3500000]];
@@ -1917,6 +1962,92 @@ function cashSound(up){
   }
  }catch(e){}
 }
+
+/* ===== MUSIQUE DE FOND (fichiers locaux fournis par le joueur) ===== */
+const PLAYLIST=[
+ {id:"promise",t:"Promise",a:"Akira Yamaoka",src:"music/promise-akira-yamaoka.mp3"},
+ {id:"limitbreak",t:"Limit-Break x Survivor (Instrumental Type C)",a:"Dragon Ball Super",src:"music/limit-break-x-survivor-type-c.mp3"},
+ {id:"cashshit",t:"Cash Shit (Narcissist instru)",a:"Playboi Carti",src:"music/cash-shit-narcissist-instru.mp3"},
+ {id:"butterfly",t:"Butterfly Effect",a:"Travis Scott",src:"music/butterfly-effect-travis-scott.mp3"},
+ {id:"beerus",t:"Générique Beerus",a:"Dragon Ball Super",src:"music/dbs-beerus-theme.mp3"},
+ {id:"fightit",t:"FIGHT IT NOW",a:"Dragon Ball Z Kai",src:"music/fight-it-now-dbz-kai.mp3"},
+ {id:"nevergiveup",t:"NEVER GIVE UP",a:"Dragon Ball Z Kai",src:"music/never-give-up-dbz-kai.mp3"}
+];
+const MUS={on:0,i:0,vol:0.35,el:null,err:0};
+function musEnsure(){
+ if(MUS.el)return MUS.el;
+ const a=new Audio();
+ a.preload="metadata";
+ a.loop=false;
+ a.volume=MUS.vol;
+ a.addEventListener("ended",()=>{musNext(true)});
+ a.addEventListener("error",()=>{MUS.err=1;note("musique : fichier introuvable (« "+(PLAYLIST[MUS.i]&&PLAYLIST[MUS.i].src)+" »). Placez vos MP3 dans le dossier music/.");});
+ MUS.el=a;return a;
+}
+function musLoad(i){
+ const p=PLAYLIST[i];if(!p)return;
+ MUS.i=i;MUS.err=0;
+ const a=musEnsure();
+ a.src=p.src;
+ try{a.load()}catch(e){}
+}
+function musPlay(){
+ const a=musEnsure();
+ if(!a.src)musLoad(MUS.i||0);
+ MUS.on=1;
+ a.play().catch(()=>{MUS.on=0;note("musique : autorisez l’audio ou ajoutez les fichiers dans music/.");});
+}
+function musPause(){MUS.on=0;try{MUS.el&&MUS.el.pause()}catch(e){}}
+function musToggle(){if(MUS.on)musPause();else musPlay();saveMus();render()}
+function musNext(auto){
+ MUS.i=(MUS.i+1)%PLAYLIST.length;
+ musLoad(MUS.i);
+ if(MUS.on||auto)musPlay();
+ if(!auto)render();
+}
+function musPrev(){
+ MUS.i=(MUS.i-1+PLAYLIST.length)%PLAYLIST.length;
+ musLoad(MUS.i);
+ if(MUS.on)musPlay();
+ render();
+}
+function musVol(d){
+ MUS.vol=Math.max(0,Math.min(1,Math.round((MUS.vol+d)*100)/100));
+ if(MUS.el)MUS.el.volume=MUS.vol;
+ saveMus();
+}
+function saveMus(){try{localStorage.setItem("cabinet-mus-v1",JSON.stringify({on:MUS.on?1:0,i:MUS.i,vol:MUS.vol}))}catch(e){}}
+function loadMus(){
+ try{
+  const d=JSON.parse(localStorage.getItem("cabinet-mus-v1")||"null");
+  if(!d)return;
+  MUS.i=Math.max(0,Math.min(PLAYLIST.length-1,+d.i||0));
+  MUS.vol=Math.max(0,Math.min(1,d.vol!=null?+d.vol:0.35));
+  if(d.on){musLoad(MUS.i);/* play needs user gesture */}
+ }catch(e){}
+}
+function musH(){
+ const p=PLAYLIST[MUS.i]||PLAYLIST[0];
+ let h='<section><h2>Musique de fond</h2>';
+ h+='<p class="mut" style="margin:0 0 .4rem">Playlist personnelle — fichiers dans le dossier <b>music/</b> à côté de index.html. Les titres listés sont vos fichiers ; le jeu ne fournit pas les MP3.</p>';
+ h+='<p style="margin:.3rem 0"><b>'+esc(p.t)+'</b><br><span class="mut">'+esc(p.a)+'</span></p>';
+ h+='<div class="chips" style="margin:.4rem 0">';
+ h+='<button class="chip" data-a="mprev">‹</button>';
+ h+='<button class="chip" data-a="mtog">'+(MUS.on?"Pause":"Lecture")+'</button>';
+ h+='<button class="chip" data-a="mnext">›</button>';
+ h+='<button class="chip" data-a="mvol" data-k="-1">Vol −</button>';
+ h+='<button class="chip" data-a="mvol" data-k="1">Vol +</button>';
+ h+='</div>';
+ h+='<p class="mut">Volume : '+Math.round(MUS.vol*100)+' %</p>';
+ h+='<h3 style="margin-top:.6rem">Playlist</h3><ul style="padding-left:1.1rem;margin:.2rem 0">';
+ PLAYLIST.forEach((x,i)=>{
+  h+='<li style="margin:.25rem 0">'+(i===MUS.i?"▶ ":"")+'<button class="chip" data-a="mpick" data-k="'+i+'" style="font-size:.85rem">'+(i+1)+'. '+esc(x.t)+'</button><br><span class="mut">'+esc(x.a)+' · '+esc(x.src)+'</span></li>';
+ });
+ h+='</ul></section>';
+ return h;
+}
+loadMus();
+
 var _cashFxLast=0,_cashFxBuf=0,_cashFxT=null;
 function cashFx(d){
  if(!d||Math.abs(d)<1)return;
@@ -2216,9 +2347,49 @@ function trH(){const t=s.tr,fv=s.lf||[],ord=LAW.map((_,i)=>i).sort((a,b)=>(fv.in
  return'<section><h2>Devant le juge</h2><p>'+t.a+'. Si vous perdez : <b>un tiers de votre patrimoine</b> est saisi et c’est une défaite de plus ('+(s.df||0)+'/3 avant radiation). Un avocat plus compétent coûte plus cher mais augmente vos chances.</p><button class="opt" data-a="lw" data-k="-1">Me défendre seul (gratuit) · chances '+Math.round(lawPw(-1)*100)+' %</button>'+ord.map(i=>{const l=LAW[i],pr=LPR[l[2]];return'<button class="opt" data-a="lw" data-k="'+i+'"'+(pr>s.cash+s.bk?" disabled":"")+'>'+(fv.indexOf(i)>=0?"★ ":"")+l[0]+' · '+l[1]+' · niveau '+l[2]+'/5 · '+money(pr)+' · chances '+Math.round(lawPw(i)*100)+' %</button>'}).join("")+'</section>'}
 function adrH(){const fv=s.lf||[],G={};s.ct.forEach(c=>{G[c.g]=(G[c.g]||0)+1});
  return'<section><h2>Avocats</h2><p class="mut">Gardez leurs coordonnées : si une fraude est découverte, un bon avocat augmente vos chances devant le juge. Les honoraires dépendent du niveau de compétence. ★ = favori (proposé en premier).</p>'+LAW.map((l,i)=>'<div class="ph-m"><b>'+(fv.indexOf(i)>=0?"★ ":"")+l[0]+'</b><p style="margin:.2rem 0">'+l[1]+' · niveau '+l[2]+'/5 · honoraires '+money(LPR[l[2]])+'</p>'+pbt("lf",0,i,fv.indexOf(i)>=0?"Retirer des favoris":"Ajouter aux favoris",false)+'</div>').join("")+'</section><section><h2>Mes contacts</h2><p>'+Object.keys(G).map(k=>k+' : '+G[k]).join(" · ")+'</p><p class="mut">Les fiches détaillées sont dans l’application Contacts.</p></section>'}
+function kidAge(name){
+ if(!s.fam||!s.fam.kids)return null;
+ const k=s.fam.kids.find(x=>x&&x.n===name);
+ return k?((k.age!=null?k.age:0)):null;
+}
 function famWeek(){
  if(s.nt.filter(n=>n.k==="fam"&&n.st===0).length>=2||Math.random()>=famP())return;
- const f=s.ct.map((c,i)=>i).filter(i=>s.ct[i].g==="Famille"),w=s.cash+s.bk,mi=s.ct.findIndex(c=>c.n==="Maman");
+ const w=s.cash+s.bk,mi=s.ct.findIndex(c=>c.n==="Maman");
+ // Messages enfants : selon l’âge (pas de demandes d’argent absurdes)
+ if(s.fam&&s.fam.kids&&s.fam.kids.length&&Math.random()<.35){
+  const kid=s.fam.kids[rnd(s.fam.kids.length)],age=kid.age||0,n=kid.n;
+  const fi=s.ct.findIndex(c=>c.n===n);
+  let txt="";
+  if(age<=2){
+   // Trop petit pour écrire : message via le conjoint ou "via nounou"
+   if(s.fam.partner&&s.fam.partner.n){
+    const msgs=[
+     n+" a dit « papa/maman » aujourd’hui 😊",
+     n+" a bien mangé et fait une longue sieste.",
+     "Pense à acheter des couches / lait pour "+n+".",
+     n+" a un peu de fièvre, rien de grave mais surveille."
+    ];
+    ntf("msg",s.fam.partner.n,msgs[rnd(msgs.length)],{k:"fam",st:1,fi:s.ct.findIndex(c=>c.n===s.fam.partner.n)});
+    return;
+   }
+   return; // pas de message direct d’un bébé
+  }else if(age<=5){
+   txt=["Papa/Maman j’ai dessiné pour toi !","Je veux un jouet…","J’ai été sage à l’école !","Tu rentres bientôt ?"][rnd(4)];
+  }else if(age<=10){
+   txt=["J’ai une bonne note à l’école !","Tu peux m’aider pour les devoirs ce soir ?","On peut jouer ce week-end ?","L’institutrice a dit que j’ai bien travaillé."][rnd(4)];
+  }else if(age<=15){
+   txt=["J’ai besoin d’argent de poche pour la cantine.","Mes camarades organisent une sortie, tu es d’accord ?","J’ai un contrôle important cette semaine.","Tu peux venir à la réunion parents-profs ?"][rnd(4)];
+  }else{
+   txt=["Je cherche un stage, tu as des contacts ?","Les frais d’inscription arrivent bientôt.","Merci pour ton soutien, ça compte beaucoup.","Je voudrais discuter de mon orientation."][rnd(4)];
+  }
+  if(txt){ntf("msg",n,txt,{k:"fam",st:1,fi:fi>=0?fi:0});return}
+ }
+ // Adultes famille uniquement (pas les enfants < 16) pour les demandes d’argent
+ const f=s.ct.map((c,i)=>i).filter(i=>{
+  const c=s.ct[i];if(c.g!=="Famille")return false;
+  const a=kidAge(c.n);return a==null||a>=16;
+ });
+ if(!f.length)return;
  if(mi>=0&&w>=3000000&&Math.random()<.1){const b=BIG[rnd(BIG.length)],a=Math.round(Math.min(b[1],w*.6)/50000)*50000;
   ntf("msg",s.ct[mi].n,"Mon fils, ma fille… j’ai un grand besoin : "+b[0]+". Cela représente environ "+money(a)+". Je sais que c’est beaucoup, mais je n’ai personne d’autre vers qui me tourner. Si tu peux m’aider, même en partie, Dieu te le rendra.",{k:"fam",st:0,fi:mi,am:a});return}
  const i=f[rnd(f.length)],a=Math.round(cl(w*(.04+Math.random()*.08),10000,150000)/5000)*5000,r=FR[rnd(FR.length)],m=money(a),n=s.ct[i].n;
@@ -2926,7 +3097,7 @@ function svgIco(name,stroke){
  const d=p[name]||p.home;
  return '<svg viewBox="0 0 24 24" fill="none" stroke="'+s+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 }
-const APP_ICO={ctc:"contacts",msg:"messages",bnk:"bank",job:"job",act:"activity",per:"perso",car:"career",cls:"rank",pat:"wealth",ami:"friends",jrn:"news",mkt:"market",adr:"address"};
+const APP_ICO={ctc:"contacts",msg:"messages",bnk:"bank",job:"job",act:"activity",per:"perso",car:"career",cls:"rank",pat:"wealth",ami:"friends",jrn:"news",mkt:"market",mus:"activity",adr:"address"};
 const TAB_ICO={6:"home",0:"folder",9:"phone",3:"study",10:"career",11:"office"};
 function ic(a){const k=APP_ICO[a]||"home";return svgIco(k,"#fff")}
 
@@ -2936,12 +3107,12 @@ function phH(){
  const st='<div class="ph-st"><b>9:41</b><i class="ph-isl"></i><span style="letter-spacing:.02em">5G ▯▯▯ █</span></div>';
  if(!A){
   const ns=s.nt.slice(0,5);
-  return'<div class="ph"><div class="ph-s">'+st+'<div class="ph-b"><p class="ph-d">Notifications</p>'
+  return'<div class="ph'+(s.phEnter?' ph-enter':'')+'"><div class="ph-s">'+st+'<div class="ph-b"><p class="ph-d">Notifications</p>'
    +(ns.length?ns.map(n=>'<button class="ph-n" data-a="pa" data-g="'+n.a+'"><b><span style="display:inline-flex;vertical-align:middle;margin-right:.25rem">'+ic(n.a)+'</span> '+n.f+'</b>'+(n.u?' <i class="ph-dot"></i>':'')+tgH(n)+'<br><span>'+n.t+'</span></button>').join(""):'<p style="color:#ffffffcc;margin:.2rem 0 .6rem">Aucune notification.</p>')
    +'<div class="ph-g">'+APPS.map(x=>'<button class="ph-ic" data-a="pa" data-g="'+x[0]+'"><span class="ph-i" style="background:'+x[3]+'">'+ic(x[0])+'</span><small>'+x[2]+'</small>'+(unread(x[0])?'<em class="ph-bd">'+unread(x[0])+'</em>':"")+'</button>').join("")+'</div></div></div></div>';
  }
- const inner=p.a==="ctc"?ctcH():p.a==="msg"?msgH():p.a==="bnk"?bnkH():p.a==="job"?jobH():p.a==="act"?actH():p.a==="per"?persoH():p.a==="car"?carH():p.a==="cls"?clsH():p.a==="pat"?patH():p.a==="ami"?amiH():p.a==="mkt"?marketH():p.a==="adr"?adrH():jrnH();
- return'<div class="ph"><div class="ph-s ph-a">'+st+'<div class="ph-h"><button data-a="pb">‹ '+(p.a==="ctc"&&p.s>=0?"Contacts":"Accueil")+'</button><b>'+A[2]+'</b></div><div class="ph-b">'+inner+'</div></div></div>';
+ const inner=p.a==="ctc"?ctcH():p.a==="msg"?msgH():p.a==="bnk"?bnkH():p.a==="job"?jobH():p.a==="act"?actH():p.a==="per"?persoH():p.a==="car"?carH():p.a==="cls"?clsH():p.a==="pat"?patH():p.a==="ami"?amiH():p.a==="mkt"?marketH():p.a==="mus"?musH():p.a==="adr"?adrH():jrnH();
+ return'<div class="ph'+(s.phEnter?' ph-enter':'')+'"><div class="ph-s ph-a">'+st+'<div class="ph-h"><button data-a="pb">‹ '+(p.a==="ctc"&&p.s>=0?"Contacts":"Accueil")+'</button><b>'+A[2]+'</b></div><div class="ph-b">'+inner+'</div></div></div>';
 }
 function dget(){return s.dr=s.dr||{ot:s.ch.ot,oc:s.ch.oc,hr:s.ch.hr,hc:s.ch.hc,bd:s.ch.bd||0,ol:s.ch.ol,lp:s.ch.lp||0,es:s.ch.es||0,ik:s.ch.ik||0,ax:s.ch.ax.slice(),tt:s.ch.tt.slice()}}
 function dpset(g,k){dget()[g]=k}
@@ -3078,7 +3249,7 @@ function promo(){
   s.gr++;note("promotion : "+GR[s.gr][0]+".");ntf("job",CAB[s.job].chef,"Promotion : vous devenez "+GR[s.gr][0]+".");
  }
  // Offre d'association dans le cabinet actuel (Expert-comptable diplômé ou proche)
- if(!s.assocOffer&&s.gr>=7&&s.c>=78&&s.rep>=65&&s.rel>=55&&s.stg>=80){
+ if(!s.assocOffer&&!s.assoc&&s.job>=0&&s.gr>=6&&s.c>=72&&s.rep>=58&&s.rel>=50&&s.stg>=60){
   s.assocOffer=1;
   const J=CAB[s.job];
   ntf("job",J.chef,"Proposition d’association : le cabinet "+J.n+" vous propose de devenir associé. Apport demandé, part des bénéfices, et nouveau statut. Consultez Carrière.");
@@ -3392,6 +3563,7 @@ function render(){try{ensureFamily()}catch(e){}
  h+='<div><button id="acctb" type="button" data-a="acct">'+acctLabel()+'</button><button id="reset" type="button" data-a="reset">'+(armed?"Confirmer l’effacement":"Effacer la sauvegarde"+(AC?" (aussi en ligne)":""))+'</button></div>';
  app.innerHTML=h;
 bindPhotoInput("photoInPerso");
+if(s.phEnter){setTimeout(function(){s.phEnter=0},400);}
 }
 app.addEventListener("click",ev=>{
  const t=ev.target.closest("[data-a]");
@@ -3407,7 +3579,12 @@ app.addEventListener("click",ev=>{
 if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){note("prix minimum : 1 000 000 FCFA.");return}s.own.sale={price:p,day:s.day};note("annonce publiée : votre cabinet à "+money(p)+".");save();render();return}
  if(a==="mcs"){if(s.own&&s.own.sale){delete s.own.sale;note("annonce retirée.");save();render()}return}
  if(a==="sell"){if(sellAsk(1)){save();render()}return}
- if(a==="authshow"){showAuth("l");return}else if(a==="tut"){s.tutStep=(s.tutStep||0)+1;save()}else if(a==="go"){s.intro=false;s.tutStep=0;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
+ if(a==="mtog"){musToggle();return}
+ else if(a==="mnext"){musNext(false);saveMus();return}
+ else if(a==="mprev"){musPrev();saveMus();return}
+ else if(a==="mvol"){musVol(+k>0?0.05:-0.05);render();return}
+ else if(a==="mpick"){MUS.i=+k;musLoad(MUS.i);MUS.on=1;musPlay();saveMus();render();return}
+ else if(a==="authshow"){showAuth("l");return}else if(a==="tut"){s.tutStep=(s.tutStep||0)+1;save()}else if(a==="go"){s.intro=false;s.tutStep=0;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
  else if(XB.indexOf(a)>=0)xz(a,k,g);
  else if(XA.indexOf(a)>=0)xa(a,k,g);
  else if(a==="lw")lawyer(k);
@@ -3423,10 +3600,11 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="tab"){
   const next=+k;
   if(s.tab===9&&next!==9){
-   // Animation sortie téléphone (glisser vers le bas)
    const el=document.querySelector(".ph");
-   if(el){el.classList.add("ph-out");setTimeout(()=>{s.tab=next;s.cur=-1;if(next===10)try{syncProfile(1)}catch(e){}save();render()},280);return}
+   if(el){el.classList.add("ph-out");setTimeout(()=>{s.tab=next;s.cur=-1;s.phEnter=0;if(next===10)try{syncProfile(1)}catch(e){}save();render()},280);return}
   }
+  if(next===9&&s.tab!==9)s.phEnter=1;
+  else if(next!==9)s.phEnter=0;
   s.tab=next;s.cur=-1;if(next===10||next===9)try{syncProfile(1)}catch(e){}
  }
  else if(a==="pa"){s.ph.a=g;s.ph.s=-1;s.nt.forEach(n=>{if(n.a===g)n.u=0});s.tab=9}
