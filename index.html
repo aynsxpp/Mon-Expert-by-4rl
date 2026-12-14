@@ -185,7 +185,7 @@ height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direct
 <script>
 (()=>{
 
-/* Intro vidéo 4RL */
+/* Intro vidéo 4RL — robuste (ended + timeupdate + timeouts + skip) */
 (function(){
   var boot=document.getElementById("boot");
   var v=document.getElementById("bootv");
@@ -193,12 +193,27 @@ height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direct
   var playBtn=document.getElementById("bootplay");
   if(!boot||!v)return;
   var finished=false;
+  var timers=[];
+  function clearTimers(){
+    for(var i=0;i<timers.length;i++)clearTimeout(timers[i]);
+    timers=[];
+  }
   function finish(){
     if(finished)return;
     finished=true;
-    try{v.pause();}catch(e){}
-    boot.className="done";
-    try{boot.parentNode&&boot.parentNode.removeChild(boot);}catch(e){}
+    clearTimers();
+    try{
+      v.pause();
+      v.removeAttribute("src");
+      v.load();
+    }catch(e){}
+    try{boot.className="done";}catch(e){}
+    try{if(boot.parentNode)boot.parentNode.removeChild(boot);}catch(e){}
+    // Sécurité : forcer le masquage même si le DOM a bougé
+    try{
+      var el=document.getElementById("boot");
+      if(el){el.className="done";el.style.display="none";}
+    }catch(e){}
   }
   // Chemin fiable relatif à la page
   var src;
@@ -206,40 +221,66 @@ height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direct
   v.src=src;
   v.setAttribute("playsinline","true");
   v.setAttribute("webkit-playsinline","true");
+  v.setAttribute("muted","");
   v.muted=true;
   v.playsInline=true;
+  v.defaultMuted=true;
 
   function tryPlay(){
     if(finished)return;
-    var p=v.play();
-    if(p&&typeof p.then==="function"){
-      p.then(function(){
-        boot.classList.remove("show-play");
-      }).catch(function(){
-        boot.classList.add("show-play");
-      });
+    try{
+      var p=v.play();
+      if(p&&typeof p.then==="function"){
+        p.then(function(){
+          if(boot)boot.classList.remove("show-play");
+        }).catch(function(){
+          if(boot&&!finished)boot.classList.add("show-play");
+        });
+      }
+    }catch(e){
+      if(boot&&!finished)boot.classList.add("show-play");
     }
   }
 
-  if(skip)skip.onclick=function(e){e.preventDefault();finish();};
+  if(skip)skip.onclick=function(e){e.preventDefault();e.stopPropagation();finish();};
   if(playBtn)playBtn.onclick=function(e){
     e.preventDefault();
+    e.stopPropagation();
     v.muted=true;
     tryPlay();
   };
-  v.onended=finish;
-  v.onerror=function(){
-    boot.classList.add("show-play");
-    setTimeout(finish, 5000);
-  };
-  // Lancer dès que possible
-  v.oncanplay=function(){tryPlay();};
-  v.onloadeddata=function(){tryPlay();};
-  // Charge
+
+  // Plusieurs chemins pour garantir la fin (certains navigateurs mobiles ne tirent pas "ended")
+  v.addEventListener("ended", finish);
+  v.addEventListener("error", function(){
+    if(boot)boot.classList.add("show-play");
+    timers.push(setTimeout(finish, 2500));
+  });
+  v.addEventListener("timeupdate", function(){
+    if(finished)return;
+    try{
+      if(v.duration && isFinite(v.duration) && v.currentTime >= v.duration - 0.35){
+        finish();
+      }
+    }catch(e){}
+  });
+  v.addEventListener("canplay", function(){tryPlay();}, {once:true});
+  v.addEventListener("loadeddata", function(){tryPlay();}, {once:true});
+
   try{v.load();}catch(e){}
-  setTimeout(tryPlay, 300);
-  setTimeout(function(){if(!finished && v.paused)boot.classList.add("show-play");}, 1200);
-  setTimeout(finish, 20000);
+  timers.push(setTimeout(tryPlay, 200));
+  timers.push(setTimeout(tryPlay, 800));
+  timers.push(setTimeout(function(){
+    if(!finished && v.paused){if(boot)boot.classList.add("show-play");}
+  }, 1500));
+  // Timeout de sécurité (vidéo ~14.6 s)
+  timers.push(setTimeout(finish, 18000));
+  // Si l’onglet revient au premier plan et que la vidéo est bloquée
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState==="visible" && !finished && v.paused && v.readyState>=2){
+      tryPlay();
+    }
+  });
 })();
 
 const KEY="cabinet-sim-v12",FEE=1500000;
