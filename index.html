@@ -76,7 +76,12 @@ section{padding:.9rem;margin-bottom:.75rem;border-radius:1.15rem}
 .tabs button{display:flex;flex-direction:column;align-items:center}
 .tabs button span{display:inline-block;position:relative}
 .ph{max-width:25rem;margin:.4rem auto;background:#0b0b0f;border-radius:3rem;padding:.55rem;box-shadow:0 0 0 2px #3a3a42,0 12px 30px rgba(0,0,0,.35)}
-.ph-s{position:relative;border-radius:2.5rem;overflow:hidden;background:linear-gradient(160deg,#2b4a7a,#6a3d9a 55%,#e0701a);height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direction:column;color:#fff}
+.ph-s{position:relative;border-radius:2.5rem;overflow:hidden;background:
+  linear-gradient(160deg,rgba(20,24,48,.55),rgba(60,30,90,.65) 50%,rgba(180,80,20,.55)),
+  url("icon-512.png") center 42%/min(58%,14rem) no-repeat,
+  linear-gradient(160deg,#1a2744,#4a2a6e 55%,#c45a12);
+height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direction:column;color:#fff}
+.ph-s::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
 .ph-s.ph-a{background:var(--bg);color:var(--ink)}
 .ph-st{position:relative;display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.6rem .35rem;font-size:.85rem}
 .ph-isl{position:absolute;left:50%;top:.5rem;transform:translateX(-50%);width:6.2rem;height:1.6rem;border-radius:1rem;background:#000}
@@ -2889,7 +2894,7 @@ function svgIco(name,stroke){
  return '<svg viewBox="0 0 24 24" fill="none" stroke="'+s+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 }
 const APP_ICO={ctc:"contacts",msg:"messages",bnk:"bank",job:"job",act:"activity",per:"perso",car:"career",cls:"rank",pat:"wealth",ami:"friends",jrn:"news",mkt:"market",adr:"address"};
-const TAB_ICO={0:"folder",9:"phone",3:"study",10:"career",11:"office",6:"home"};
+const TAB_ICO={6:"home",0:"folder",9:"phone",3:"study",10:"career",11:"office"};
 function ic(a){const k=APP_ICO[a]||"home";return svgIco(k,"#fff")}
 
 function icEmojiFallback(a){const x=APPS.find(y=>y[0]===a);return x?x[1]:""}
@@ -2962,7 +2967,7 @@ function persoH(){
 }
 function tabsH(){
  const u=unread();
- return'<nav class="tabs">'+[["🏠","Accueil",6],["Dossiers",0],["Téléphone",9],["Études",3],["Carrière",10]].concat(s.own?[["Cabinet",11]]:[]).map(x=>'<button data-a="tab" data-k="'+x[1]+'" class="'+(s.tab===x[1]?"on":"")+'"><span class="tab-ic">'+(svgIco(TAB_ICO[x[1]]||"home",s.tab===x[1]?"var(--accent)":"currentColor"))+(x[1]===9&&u?'<em class="ph-bd">'+u+'</em>':'')+'</span><span class="tab-lab">'+x[0]+'</span></button>').join("")+'</nav>';
+ return'<nav class="tabs">'+[["Accueil",6],["Dossiers",0],["Téléphone",9],["Études",3],["Carrière",10]].concat(s.own?[["Cabinet",11]]:[]).map(x=>'<button data-a="tab" data-k="'+x[1]+'" class="'+(s.tab===x[1]?"on":"")+'"><span class="tab-ic">'+(svgIco(TAB_ICO[x[1]]||"home",s.tab===x[1]?"var(--accent)":"currentColor"))+(x[1]===9&&u?'<em class="ph-bd">'+u+'</em>':'')+'</span><span class="tab-lab">'+x[0]+'</span></button>').join("")+'</nav>';
 }
 function lifeH(){
  if(!s.vie)return'<p class="mut">Pas d’interactions au cabinet cette semaine. Revenez plus tard.</p>';
@@ -3382,7 +3387,7 @@ if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){
  else if(a==="next")nextWeek();
  else if(a==="train")train();
  else if(a==="act")act(g,k);
- else if(a==="tab"){s.tab=k;s.cur=-1}
+ else if(a==="tab"){s.tab=+k;s.cur=-1;if(+k===10||+k===9)try{syncProfile(1)}catch(e){}}
  else if(a==="pa"){s.ph.a=g;s.ph.s=-1;s.nt.forEach(n=>{if(n.a===g)n.u=0});s.tab=9}
  else if(a==="pb"){if(s.ph.s>=0)s.ph.s=-1;else s.ph.a=""}
  else if(a==="cs")s.ph.s=k;
