@@ -88,7 +88,10 @@ section{padding:.9rem;margin-bottom:.75rem;border-radius:1.15rem}
 .ph-dot{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:#e0261c;vertical-align:middle}
 .ph-g{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem .2rem;margin-top:.8rem}
 .ph-ic{position:relative;background:none;border:0;color:#fff;text-align:center;padding:0}
-.ph-i{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:1.05rem;font-size:1.9rem;margin:0 auto .2rem}
+.ph-i{display:grid;place-items:center;width:3.6rem;height:3.6rem;border-radius:1.05rem;font-size:1.9rem;margin:0 auto .2rem;box-shadow:0 2px 8px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25)}
+.ph-i svg,.tab-ic svg{width:1.55rem;height:1.55rem;display:block}.ph-n b svg{width:1rem;height:1rem;display:inline-block;vertical-align:middle}
+.tabs button .tab-ic{display:grid;place-items:center;width:1.7rem;height:1.7rem;margin:0 auto .15rem}
+.tabs button span.tab-lab{display:block;font-size:.72rem;line-height:1.1}
 .ph-ic small{display:block;font-size:.75rem}
 .ph-bd{position:absolute;top:-.3rem;right:-.35rem;background:#e0261c;color:#fff;border-radius:1rem;font-size:.7rem;font-style:normal;min-width:1.2rem;padding:0 .3rem;line-height:1.2rem}
 .ph-ic .ph-bd{right:.25rem}
@@ -527,7 +530,7 @@ function svN(v){return v<=1.05?"bienveillant":v<=1.3?"exigeant":"très exigeant"
 const PERS=[["Maman","Famille",80],["Papa","Famille",78],["Séry (grand frère)","Famille",65],["Tantie Adjoua","Famille",60],["Kader (cousin)","Famille",50],["Awa (cousine)","Famille",48],["Désiré (ami d’enfance)","Ami",55],["Nadège (amie)","Ami",50],["Yves (ami du lycée)","Ami",48],["Clarisse (amie)","Ami",52]];
 const TZ=["Alors, on ne répond plus aux anciens ? 😅","Toujours au bureau jusqu’à minuit, l’expert-comptable ?","On te voit moins : le travail t’a avalé ?","J’ai parlé de toi à un ami : il cherche un bon comptable.","C’est quand le prochain repas en famille ? On t’attend !","Tu as vu les nouvelles ? Il paraît que les barèmes changent…","Alors, l’expert-comptable, tu as oublié ta famille ?","On t’a vu en costume… tu te prends pour le président ?","Toujours dans tes bilans ? Réponds-moi, j’ai une blague !","Tu comptes l’argent des autres, mais le tien, tu le comptes aussi ?","Les chiffres, ça ne remplace pas un bon maquis !","Quand est-ce que tu m’invites à manger ?","J’ai dit à tout le quartier que tu es bientôt expert-comptable. Ne me fais pas honte !","Papa est fier de toi, continue comme ça !","Ta mère m’a dit que tu progresses : ne la déçois pas.","On parle de toi au village : le futur expert-comptable !","N’oublie pas de téléphoner à ton père ce week-end.","Tu as l’air fatigué : dors un peu, les bilans attendront.","Un ami cherche un comptable honnête : je t’ai recommandé.","Les voisins demandent de tes nouvelles.","Félicitations pour ton sérieux au cabinet.","Pense à mettre un peu de côté pour la famille.","On prépare un repas dimanche : tu seras là ?","Ton petit frère copie ton exemple, sois un modèle.","Papa a vu ton nom sur un document : il est fier."];
 const DR={4:.0035,8:.0045,12:.0055};
-const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"],["adr","📒","Carnet d’adresses","#a2845e"]];
+const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["pat","🚗","Patrimoine","#0a84ff"],["ami","🤝","Amis","#32ade6"],["jrn","📰","Journal","#8e8e93"],["mkt","🏪","Marché cabinets","#bf5af2"],["adr","📒","Carnet d’adresses","#a2845e"]];
 const LAW=[["Me Kouadio Brou","Défense pénale générale",1],["Me Awa Sylla","Procédure pénale",2],["Me Rachel Amon","Droit commercial OHADA",2],["Me Jean-Marc Ettien","Contentieux fiscal",3],["Me Boubacar Cissé","Droit pénal des affaires",3],["Me Hamed Traoré","Criminalité économique",4],["Me Désiré Gnahoré","Fraude comptable et fiscale",4],["Me Fatoumata Diabaté","Fraude, blanchiment et corruption",5],["Me Estelle Mbaye","Droit financier international",5]];
 const LPR=[0,250000,600000,1500000,3500000,8000000];
 const BIG=[["un petit camion pour son commerce",9000000],["un terrain à Bingerville",12000000],["la rénovation complète de la maison familiale",7500000],["un véhicule pour la famille",6000000],["une boutique au marché de Treichville",15000000],["un grand congélateur et un groupe électrogène pour son commerce",3500000]];
@@ -1494,7 +1497,8 @@ function ctrShowIfNew(){
 }
 function showContract(){
  const c=s.ctr;if(!c)return;
- const J=CAB[s.job]||{n:c.e,chef:"La direction",q:c.l},nm=((s.ch.nm||"")+" "+(s.ch.ln||"")).trim()||"Le salarié";
+ const ji=(c.pendingJob!=null?c.pendingJob:s.job);
+ const J=CAB[ji]||CAB[s.job]||{n:c.e,chef:"La direction",q:c.l},nm=((s.ch.nm||"")+" "+(s.ch.ln||"")).trim()||"Le salarié";
  const cdi=c.t==="CDI",sa=ctrSal();
  const art=(t,x)=>h("div",{style:"margin:.5rem 0"},[h("b",{text:t}),h("p",{style:"margin:.15rem 0",text:x})]);
  const m=h("p",{class:"ovmsg",role:"alert",text:""});
@@ -2111,15 +2115,16 @@ function japp(i){
 }
 function jacc(i){
  const o=s.of2[i];if(!o)return;
- const C=CAB[o.c];
- // Ne pas embaucher tout de suite : on ouvre le contrat (signer / négocier / plus tard)
+ const ci=(o.c!=null?o.c:o.i);
+ if(ci==null||!CAB[ci]){note("offre invalide.");return}
+ const C=CAB[ci];
  const cdi=(o.t==="CDI")||(o.t!=="CDD"&&((s.rep>=60&&s.c>=20)||Math.random()<.25));
  const av=CT_AV.slice().sort(()=>Math.random()-.5).slice(0,1+rnd(2));
- const pending=o.c;
- s.of2.splice(i,1); // retire l'offre de la liste une fois ouverte
- s.ctr={st:0,g:s.gr||0,t:cdi?"CDI":"CDD",e:C.n,l:C.q,f:s.day,end:cdi?0:s.day+52,ess:cdi?"3 mois":"1 mois",av:av.map(x=>[x[0],x[1]]),nego:0,rd:0,shown:0,pct:0,fromOffer:1,pendingJob:pending,exp:o.exp||(s.day+3)};
+ const pending=ci;
+ s.of2.splice(i,1);
+ s.ctr={st:0,g:s.gr||0,t:cdi?"CDI":"CDD",e:C.n,l:C.q||"",f:s.day,end:cdi?0:s.day+52,ess:cdi?"3 mois":"1 mois",av:av.map(x=>[x[0],x[1]]),nego:0,rd:0,shown:0,pct:0,fromOffer:1,pendingJob:pending,exp:o.exp||(s.day+3)};
  note("offre de "+(cdi?"CDI":"CDD")+" chez "+C.n+" : lisez le contrat avant de signer.");
- showContract();
+ try{showContract()}catch(e){note("contrat prêt : ouvrez-le depuis Carrière ou Offres.");}
 }
 function jref(i){s.of2.splice(i,1);note("vous refusez l’offre d’emploi.");}
 function bankOffer(p){
@@ -2832,7 +2837,7 @@ function jobH(){
  const q=(s.ph.jq||"").trim().toLowerCase();
  let h=tabs+'<p class="mut">'+(s.own?"Vous dirigez votre cabinet. Postuler ailleurs impose de l’abandonner : il serait vendu "+money(cabPrice())+" (selon sa réputation, sa taille et votre compétence).":s.job>=0?"Vous travaillez chez "+CAB[s.job].n+".":"Vous n’avez pas de cabinet : postulez.")+' Les réponses arrivent après une à quatre semaines et dépendent de votre compétence. Trois candidatures en même temps au maximum.</p>'+(s.own?pbt("sell",0,0,"Vendre mon cabinet · "+money(cabPrice()),false):"");
  h+='<label class="mut">Rechercher un cabinet local (ex. Deloitte Côte d’Ivoire, Cocody, Bouaké…)</label><input id="jobq" type="search" placeholder="Nom ou ville (Abidjan, Cocody, Deloitte…)" value="'+(s.ph.jq||"").replace(/"/g,"&quot;")+'" style="width:100%;font-size:16px;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.2rem 0 .5rem" autocomplete="off" data-a="jq">';
- if(s.of2.length)h+='<h3>Propositions reçues</h3>'+s.of2.map((o,i)=>{const tt=o.t||"poste";return'<section><b>'+CAB[o.c].n+'</b><p class="mut" style="margin:.2rem 0">Proposition de <b>'+tt+'</b> · valable jusqu’à la semaine '+o.exp+'.</p>'+pbt("jy",0,i,"Voir le contrat ("+tt+")",false)+pbt("jn",0,i,"Refuser l’offre",false)+'</section>'}).join("");
+ if(s.of2.length)h+='<h3>Propositions reçues</h3>'+s.of2.map((o,i)=>{const ci=(o.c!=null?o.c:o.i),C=CAB[ci],tt=o.t||"poste";if(!C)return"";return'<section><b>'+esc(C.n)+'</b><p class="mut" style="margin:.2rem 0">Proposition de <b>'+tt+'</b> · valable jusqu’à la semaine '+(o.exp||(s.day+3))+'.'+(o.from==="in"?" <span class=\"mut\">(contact entrant)</span>":"")+'</p>'+pbt("jy",0,i,"Voir le contrat ("+tt+")",false)+pbt("jn",0,i,"Refuser l’offre",false)+'</section>'}).join("");
  if(s.ap2.length)h+='<h3>Candidatures en cours</h3>'+s.ap2.map(a=>'<p>'+CAB[a.c].n+' · réponse attendue vers la semaine '+a.rw+'</p>').join("");
  const shown=new Set();
  let listHtml='';
@@ -2856,15 +2861,46 @@ function jobH(){
  return h;
 }
 function jrnH(){return'<ul style="padding-left:1.1rem;margin:0">'+(s.log.length?s.log.map(l=>'<li style="margin-bottom:.3rem">'+l+'</li>').join(""):"<li>Rien à signaler pour l’instant.</li>")+'</ul>'}
-function ic(a){const x=APPS.find(y=>y[0]===a);return x?x[1]:""}
+
+/* Icônes SVG style iOS (apps téléphone + barre) */
+function svgIco(name,stroke){
+ const s=stroke||"#fff";
+ const p={
+  contacts:'<circle cx="12" cy="8" r="3.5"/><path d="M5 19c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/>',
+  messages:'<path d="M5 6.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H10l-4 3v-3H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/>',
+  bank:'<rect x="4" y="9" width="16" height="10" rx="1.5"/><path d="M3 9l9-5 9 5"/><path d="M8 13h8M8 16h5"/>',
+  job:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/><path d="M3 13h18"/>',
+  activity:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>',
+  perso:'<circle cx="12" cy="9" r="3.5"/><path d="M6 19c0-3 2.5-5 6-5s6 2 6 5"/>',
+  career:'<path d="M4 18V8l8-4 8 4v10"/><path d="M4 18l8-3 8 3"/><path d="M12 5v10"/>',
+  rank:'<path d="M7 18V11h3v7H7zm4 0V7h3v11h-3zm4 0v-5h3v5h-3z"/>',
+  wealth:'<rect x="4" y="7" width="16" height="12" rx="2"/><path d="M4 11h16"/><circle cx="12" cy="14.5" r="1.5"/>',
+  friends:'<circle cx="9" cy="9" r="3"/><circle cx="16" cy="10" r="2.5"/><path d="M3 19c0-2.8 2.2-4.5 6-4.5s6 1.7 6 4.5"/><path d="M15 14.5c2.5.2 4.5 1.4 4.5 3.5"/>',
+  news:'<path d="M5 5h11a2 2 0 0 1 2 2v12H7a2 2 0 0 1-2-2V5z"/><path d="M18 7h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1"/><path d="M8 10h7M8 13h7M8 16h4"/>',
+  market:'<path d="M4 9h16l-1 10H5L4 9z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/><path d="M9 13v3M15 13v3"/>',
+  address:'<path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2z"/><path d="M9 9h6M9 12h6M9 15h3"/>',
+  folder:'<path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z"/>',
+  phone:'<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+  study:'<path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11.5v4.5c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 9v6"/>',
+  office:'<path d="M4 20V6a2 2 0 0 1 2-2h7v16H4z"/><path d="M13 10h5a2 2 0 0 1 2 2v8h-7"/><path d="M7 8h3M7 11h3M7 14h3M16 13h2M16 16h2"/>',
+  home:'<path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9z"/>'
+ };
+ const d=p[name]||p.home;
+ return '<svg viewBox="0 0 24 24" fill="none" stroke="'+s+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+}
+const APP_ICO={ctc:"contacts",msg:"messages",bnk:"bank",job:"job",act:"activity",per:"perso",car:"career",cls:"rank",pat:"wealth",ami:"friends",jrn:"news",mkt:"market",adr:"address"};
+const TAB_ICO={0:"folder",9:"phone",3:"study",10:"career",11:"office",6:"home"};
+function ic(a){const k=APP_ICO[a]||"home";return svgIco(k,"#fff")}
+
+function icEmojiFallback(a){const x=APPS.find(y=>y[0]===a);return x?x[1]:""}
 function phH(){
  const p=s.ph,A=APPS.find(x=>x[0]===p.a);
  const st='<div class="ph-st"><b>9:41</b><i class="ph-isl"></i><span>5G ▂▄▆ 🔋</span></div>';
  if(!A){
   const ns=s.nt.slice(0,5);
   return'<div class="ph"><div class="ph-s">'+st+'<div class="ph-b"><p class="ph-d">Notifications</p>'
-   +(ns.length?ns.map(n=>'<button class="ph-n" data-a="pa" data-g="'+n.a+'"><b>'+ic(n.a)+' '+n.f+'</b>'+(n.u?' <i class="ph-dot"></i>':'')+tgH(n)+'<br><span>'+n.t+'</span></button>').join(""):'<p style="color:#ffffffcc;margin:.2rem 0 .6rem">Aucune notification.</p>')
-   +'<div class="ph-g">'+APPS.map(x=>'<button class="ph-ic" data-a="pa" data-g="'+x[0]+'"><span class="ph-i" style="background:'+x[3]+'">'+x[1]+'</span><small>'+x[2]+'</small>'+(unread(x[0])?'<em class="ph-bd">'+unread(x[0])+'</em>':"")+'</button>').join("")+'</div></div></div></div>';
+   +(ns.length?ns.map(n=>'<button class="ph-n" data-a="pa" data-g="'+n.a+'"><b><span style="display:inline-flex;vertical-align:middle;margin-right:.25rem">'+ic(n.a)+'</span> '+n.f+'</b>'+(n.u?' <i class="ph-dot"></i>':'')+tgH(n)+'<br><span>'+n.t+'</span></button>').join(""):'<p style="color:#ffffffcc;margin:.2rem 0 .6rem">Aucune notification.</p>')
+   +'<div class="ph-g">'+APPS.map(x=>'<button class="ph-ic" data-a="pa" data-g="'+x[0]+'"><span class="ph-i" style="background:'+x[3]+'">'+ic(x[0])+'</span><small>'+x[2]+'</small>'+(unread(x[0])?'<em class="ph-bd">'+unread(x[0])+'</em>':"")+'</button>').join("")+'</div></div></div></div>';
  }
  const inner=p.a==="ctc"?ctcH():p.a==="msg"?msgH():p.a==="bnk"?bnkH():p.a==="job"?jobH():p.a==="act"?actH():p.a==="per"?persoH():p.a==="car"?carH():p.a==="cls"?clsH():p.a==="pat"?patH():p.a==="ami"?amiH():p.a==="mkt"?marketH():p.a==="adr"?adrH():jrnH();
  return'<div class="ph"><div class="ph-s ph-a">'+st+'<div class="ph-h"><button data-a="pb">‹ '+(p.a==="ctc"&&p.s>=0?"Contacts":"Accueil")+'</button><b>'+A[2]+'</b></div><div class="ph-b">'+inner+'</div></div></div>';
@@ -2926,7 +2962,7 @@ function persoH(){
 }
 function tabsH(){
  const u=unread();
- return'<nav class="tabs">'+[["🏠","Accueil",6],["📁","Dossiers",0],["📱","Téléphone",9],["📚","Études",3],["📈","Carrière",10]].concat(s.own?[["🏢","Cabinet",11]]:[]).map(x=>'<button data-a="tab" data-k="'+x[2]+'" class="'+(s.tab===x[2]?"on":"")+'"><span>'+x[0]+(x[2]===9&&u?'<em class="ph-bd">'+u+'</em>':'')+'</span>'+x[1]+'</button>').join("")+'</nav>';
+ return'<nav class="tabs">'+[["🏠","Accueil",6],["Dossiers",0],["Téléphone",9],["Études",3],["Carrière",10]].concat(s.own?[["Cabinet",11]]:[]).map(x=>'<button data-a="tab" data-k="'+x[1]+'" class="'+(s.tab===x[1]?"on":"")+'"><span class="tab-ic">'+(svgIco(TAB_ICO[x[1]]||"home",s.tab===x[1]?"var(--accent)":"currentColor"))+(x[1]===9&&u?'<em class="ph-bd">'+u+'</em>':'')+'</span><span class="tab-lab">'+x[0]+'</span></button>').join("")+'</nav>';
 }
 function lifeH(){
  if(!s.vie)return'<p class="mut">Pas d’interactions au cabinet cette semaine. Revenez plus tard.</p>';
@@ -3254,7 +3290,7 @@ function render(){try{ensureFamily()}catch(e){}
  if(s.out){app.innerHTML=screen("Carrière brisée","Trois défaites devant le juge ou une corruption découverte : vous êtes radié de la profession à la semaine "+s.day+".","Recommencer","restart");return}
  if(s.lose){app.innerHTML=screen(s.lose[0],s.lose[1],"Recommencer","restart");return}
  // Connexion obligatoire avant le tutoriel (version en ligne)
- if(ON&&!AC){showAuth("l");return}
+ if(ON&&!AC){app.innerHTML='<section style="padding:1.5rem;text-align:center"><h1>Mon Expert by 4RL</h1><p class="mut">Connexion requise pour jouer en ligne.</p><button class="btn" data-a="authshow">Se connecter</button></section>';return}
  if(s.intro){
   const step=s.tutStep||0;
   const pages=[
@@ -3333,7 +3369,7 @@ app.addEventListener("click",ev=>{
 if(a==="msp"){if(!s.own)return;const p=Math.round(+(s.ph.msp||0));if(p<1000000){note("prix minimum : 1 000 000 FCFA.");return}s.own.sale={price:p,day:s.day};note("annonce publiée : votre cabinet à "+money(p)+".");save();render();return}
  if(a==="mcs"){if(s.own&&s.own.sale){delete s.own.sale;note("annonce retirée.");save();render()}return}
  if(a==="sell"){if(sellAsk(1)){save();render()}return}
- if(a==="tut"){s.tutStep=(s.tutStep||0)+1;save()}else if(a==="go"){s.intro=false;s.tutStep=0;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
+ if(a==="authshow"){showAuth("l");return}else if(a==="tut"){s.tutStep=(s.tutStep||0)+1;save()}else if(a==="go"){s.intro=false;s.tutStep=0;s.crea=1}else if(PA.indexOf(a)>=0)pa(a,k,g);
  else if(XB.indexOf(a)>=0)xz(a,k,g);
  else if(XA.indexOf(a)>=0)xa(a,k,g);
  else if(a==="lw")lawyer(k);
