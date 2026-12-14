@@ -164,85 +164,82 @@ height:min(44rem,calc(100dvh - 11rem));min-height:26rem;display:flex;flex-direct
 .tuic{font-size:3rem;text-align:center;line-height:1.1;margin:.2rem 0}
 .tul{margin:.4rem 0;padding-left:1.1rem}.tul li{margin:.4rem 0}
 
-#boot{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;justify-content:center;flex-direction:column;-webkit-tap-highlight-color:transparent}
-#boot video{width:100%;height:100%;max-height:100dvh;object-fit:contain;background:#000;display:block}
-#boot .skip,#boot .tap{position:absolute;z-index:2;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.6rem 1.1rem;font:600 .9rem system-ui,sans-serif;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer}
-#boot .skip{bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));right:1rem}
-#boot .tap{left:50%;top:50%;transform:translate(-50%,-50%);padding:.9rem 1.4rem;font-size:1rem;display:none}
-#boot.need-tap .tap{display:block}
-#boot.hidden{display:none!important;pointer-events:none}
+#boot{position:fixed;inset:0;z-index:99999;background:#000;display:flex;align-items:center;justify-content:center}
+#boot video{width:100%;height:100%;object-fit:contain;background:#000}
+#boot button{position:absolute;z-index:3;border:0;border-radius:999px;padding:.65rem 1.15rem;font:600 .9rem system-ui,sans-serif;cursor:pointer;color:#fff;background:rgba(255,255,255,.18)}
+#boot #bootskip{bottom:1.25rem;right:1rem}
+#boot #bootplay{left:50%;top:50%;transform:translate(-50%,-50%);display:none;padding:.9rem 1.5rem;font-size:1.05rem}
+#boot.show-play #bootplay{display:block}
+#boot.done{display:none!important}
 
 </style>
 </head>
 <body>
 <div id="boot">
- <video id="bootv" playsinline webkit-playsinline muted autoplay preload="auto" src="Introgame.mp4" x-webkit-airplay="deny" disablepictureinpicture></video>
- <button type="button" class="tap" id="boottap">▶ Lancer l’intro</button>
- <button type="button" class="skip" id="bootskip">Passer</button>
+ <video id="bootv" muted playsinline webkit-playsinline preload="auto"></video>
+ <button type="button" id="bootplay">▶ Voir l’intro</button>
+ <button type="button" id="bootskip">Passer</button>
 </div>
 <main id="app"></main>
 <div id="ov" hidden></div>
 <script>
 (()=>{
 
-/* Intro vidéo 4RL au lancement (mobile-friendly) */
+/* Intro vidéo 4RL */
 (function(){
- const boot=document.getElementById("boot");
- const v=document.getElementById("bootv");
- const skip=document.getElementById("bootskip");
- const tap=document.getElementById("boottap");
- if(!boot||!v)return;
- let done=false, started=false;
- function endBoot(){
-  if(done)return;done=true;
-  try{v.pause()}catch(e){}
-  boot.classList.add("hidden");
-  setTimeout(function(){try{boot.remove()}catch(e){}},50);
- }
- function startPlay(){
-  if(done||started)return;
-  started=true;
-  boot.classList.remove("need-tap");
-  v.muted=true; // requis pour autoplay iOS/Android
-  v.setAttribute("playsinline","");
-  v.setAttribute("webkit-playsinline","");
-  const p=v.play();
-  if(p&&p.catch){
-   p.then(function(){
-    // Essayer le son après démarrage réussi (peut rester muet sur iOS)
-    try{v.muted=false}catch(e){}
-   }).catch(function(){
-    started=false;
-    boot.classList.add("need-tap");
-   });
+  var boot=document.getElementById("boot");
+  var v=document.getElementById("bootv");
+  var skip=document.getElementById("bootskip");
+  var playBtn=document.getElementById("bootplay");
+  if(!boot||!v)return;
+  var finished=false;
+  function finish(){
+    if(finished)return;
+    finished=true;
+    try{v.pause();}catch(e){}
+    boot.className="done";
+    try{boot.parentNode&&boot.parentNode.removeChild(boot);}catch(e){}
   }
- }
- skip&&skip.addEventListener("click",function(e){e.preventDefault();endBoot()});
- tap&&tap.addEventListener("click",function(e){
-  e.preventDefault();
-  started=false;
-  startPlay();
- });
- // Toucher n’importe où pour débloquer sur mobile
- boot.addEventListener("touchstart",function once(){
-  if(!done&&!started)startPlay();
- },{passive:true});
- v.addEventListener("ended",endBoot);
- v.addEventListener("error",function(){
-  // Ne pas fermer immédiatement : proposer le bouton
-  boot.classList.add("need-tap");
-  setTimeout(function(){if(!started)endBoot()},8000);
- });
- // Tentative autoplay muet
- if(v.readyState>=2)startPlay();
- else{
-  v.addEventListener("loadeddata",startPlay,{once:true});
-  v.addEventListener("canplay",startPlay,{once:true});
- }
- // Si rien après 1.5s → bouton Lancer
- setTimeout(function(){if(!done&&!started)boot.classList.add("need-tap")},1500);
- // Sécurité max
- setTimeout(endBoot,20000);
+  // Chemin fiable relatif à la page
+  var src;
+  try{src=new URL("Introgame.mp4", window.location.href).href;}catch(e){src="Introgame.mp4";}
+  v.src=src;
+  v.setAttribute("playsinline","true");
+  v.setAttribute("webkit-playsinline","true");
+  v.muted=true;
+  v.playsInline=true;
+
+  function tryPlay(){
+    if(finished)return;
+    var p=v.play();
+    if(p&&typeof p.then==="function"){
+      p.then(function(){
+        boot.classList.remove("show-play");
+      }).catch(function(){
+        boot.classList.add("show-play");
+      });
+    }
+  }
+
+  if(skip)skip.onclick=function(e){e.preventDefault();finish();};
+  if(playBtn)playBtn.onclick=function(e){
+    e.preventDefault();
+    v.muted=true;
+    tryPlay();
+  };
+  v.onended=finish;
+  v.onerror=function(){
+    boot.classList.add("show-play");
+    setTimeout(finish, 5000);
+  };
+  // Lancer dès que possible
+  v.oncanplay=function(){tryPlay();};
+  v.onloadeddata=function(){tryPlay();};
+  // Charge
+  try{v.load();}catch(e){}
+  setTimeout(tryPlay, 300);
+  setTimeout(function(){if(!finished && v.paused)boot.classList.add("show-play");}, 1200);
+  setTimeout(finish, 20000);
 })();
 
 const KEY="cabinet-sim-v12",FEE=1500000;
